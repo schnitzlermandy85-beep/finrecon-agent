@@ -1,0 +1,10 @@
+{
+  "id": "event_direction",
+  "type": "choice",
+  "instructions": "按明确披露内容判断盈利指标变化方向，传闻或无变化为neutral。",
+  "criteria": {
+    "positive": "盈利指标明确改善",
+    "negative": "盈利指标明确下降",
+    "neutral": "没有确认变化或是传闻"
+  }
+}

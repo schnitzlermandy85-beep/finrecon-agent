@@ -1,0 +1,119 @@
+running bdist_wheel
+running build
+running build_py
+copying src\ashare_agent\cli.py -> build\lib\ashare_agent
+copying src\ashare_agent\demo.py -> build\lib\ashare_agent
+copying src\ashare_agent\backtest\engine.py -> build\lib\ashare_agent\backtest
+copying src\ashare_agent\models\features.py -> build\lib\ashare_agent\models
+copying src\ashare_agent\reasoning\graph.py -> build\lib\ashare_agent\reasoning
+copying src\ashare_agent\workflow\analysis.py -> build\lib\ashare_agent\workflow
+running egg_info
+writing src\ashare_evidence_agent.egg-info\PKG-INFO
+writing dependency_links to src\ashare_evidence_agent.egg-info\dependency_links.txt
+writing entry points to src\ashare_evidence_agent.egg-info\entry_points.txt
+writing requirements to src\ashare_evidence_agent.egg-info\requires.txt
+writing top-level names to src\ashare_evidence_agent.egg-info\top_level.txt
+reading manifest file 'src\ashare_evidence_agent.egg-info\SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src\ashare_evidence_agent.egg-info\SOURCES.txt'
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\ashare_agent
+creating build\bdist.win-amd64\wheel\ashare_agent\audit
+copying build\lib\ashare_agent\audit\ledger.py -> build\bdist.win-amd64\wheel\.\ashare_agent\audit
+copying build\lib\ashare_agent\audit\__init__.py -> build\bdist.win-amd64\wheel\.\ashare_agent\audit
+creating build\bdist.win-amd64\wheel\ashare_agent\backtest
+copying build\lib\ashare_agent\backtest\engine.py -> build\bdist.win-amd64\wheel\.\ashare_agent\backtest
+copying build\lib\ashare_agent\backtest\__init__.py -> build\bdist.win-amd64\wheel\.\ashare_agent\backtest
+copying build\lib\ashare_agent\cli.py -> build\bdist.win-amd64\wheel\.\ashare_agent
+creating build\bdist.win-amd64\wheel\ashare_agent\data
+copying build\lib\ashare_agent\data\baostock_worker.py -> build\bdist.win-amd64\wheel\.\ashare_agent\data
+copying build\lib\ashare_agent\data\bars.py -> build\bdist.win-amd64\wheel\.\ashare_agent\data
+copying build\lib\ashare_agent\data\providers.py -> build\bdist.win-amd64\wheel\.\ashare_agent\data
+copying build\lib\ashare_agent\data\store.py -> build\bdist.win-amd64\wheel\.\ashare_agent\data
+copying build\lib\ashare_agent\data\__init__.py -> build\bdist.win-amd64\wheel\.\ashare_agent\data
+copying build\lib\ashare_agent\demo.py -> build\bdist.win-amd64\wheel\.\ashare_agent
+copying build\lib\ashare_agent\domain.py -> build\bdist.win-amd64\wheel\.\ashare_agent
+creating build\bdist.win-amd64\wheel\ashare_agent\evidence
+copying build\lib\ashare_agent\evidence\extraction.py -> build\bdist.win-amd64\wheel\.\ashare_agent\evidence
+copying build\lib\ashare_agent\evidence\reliability.py -> build\bdist.win-amd64\wheel\.\ashare_agent\evidence
+copying build\lib\ashare_agent\evidence\retrieval.py -> build\bdist.win-amd64\wheel\.\ashare_agent\evidence
+copying build\lib\ashare_agent\evidence\temporal.py -> build\bdist.win-amd64\wheel\.\ashare_agent\evidence
+copying build\lib\ashare_agent\evidence\__init__.py -> build\bdist.win-amd64\wheel\.\ashare_agent\evidence
+creating build\bdist.win-amd64\wheel\ashare_agent\judge
+copying build\lib\ashare_agent\judge\core.py -> build\bdist.win-amd64\wheel\.\ashare_agent\judge
+copying build\lib\ashare_agent\judge\laya.py -> build\bdist.win-amd64\wheel\.\ashare_agent\judge
+copying build\lib\ashare_agent\judge\local.py -> build\bdist.win-amd64\wheel\.\ashare_agent\judge
+copying build\lib\ashare_agent\judge\__init__.py -> build\bdist.win-amd64\wheel\.\ashare_agent\judge
+creating build\bdist.win-amd64\wheel\ashare_agent\models
+copying build\lib\ashare_agent\models\features.py -> build\bdist.win-amd64\wheel\.\ashare_agent\models
+copying build\lib\ashare_agent\models\forecast.py -> build\bdist.win-amd64\wheel\.\ashare_agent\models
+copying build\lib\ashare_agent\models\fundamentals.py -> build\bdist.win-amd64\wheel\.\ashare_agent\models
+copying build\lib\ashare_agent\models\metrics.py -> build\bdist.win-amd64\wheel\.\ashare_agent\models
+copying build\lib\ashare_agent\models\__init__.py -> build\bdist.win-amd64\wheel\.\ashare_agent\models
+creating build\bdist.win-amd64\wheel\ashare_agent\reasoning
+copying build\lib\ashare_agent\reasoning\graph.py -> build\bdist.win-amd64\wheel\.\ashare_agent\reasoning
+copying build\lib\ashare_agent\reasoning\templates.py -> build\bdist.win-amd64\wheel\.\ashare_agent\reasoning
+copying build\lib\ashare_agent\reasoning\__init__.py -> build\bdist.win-amd64\wheel\.\ashare_agent\reasoning
+creating build\bdist.win-amd64\wheel\ashare_agent\risk
+copying build\lib\ashare_agent\risk\execution.py -> build\bdist.win-amd64\wheel\.\ashare_agent\risk
+copying build\lib\ashare_agent\risk\policy.py -> build\bdist.win-amd64\wheel\.\ashare_agent\risk
+copying build\lib\ashare_agent\risk\__init__.py -> build\bdist.win-amd64\wheel\.\ashare_agent\risk
+creating build\bdist.win-amd64\wheel\ashare_agent\workflow
+copying build\lib\ashare_agent\workflow\analysis.py -> build\bdist.win-amd64\wheel\.\ashare_agent\workflow
+copying build\lib\ashare_agent\workflow\state.py -> build\bdist.win-amd64\wheel\.\ashare_agent\workflow
+copying build\lib\ashare_agent\workflow\__init__.py -> build\bdist.win-amd64\wheel\.\ashare_agent\workflow
+copying build\lib\ashare_agent\__init__.py -> build\bdist.win-amd64\wheel\.\ashare_agent
+copying build\lib\ashare_agent\__main__.py -> build\bdist.win-amd64\wheel\.\ashare_agent
+running install_egg_info
+Copying src\ashare_evidence_agent.egg-info to build\bdist.win-amd64\wheel\.\ashare_evidence_agent-0.3.0-py3.12.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\ashare_evidence_agent-0.3.0.dist-info\WHEEL
+creating '<temporary wheel build directory>'
+adding 'ashare_agent/__init__.py'
+adding 'ashare_agent/__main__.py'
+adding 'ashare_agent/cli.py'
+adding 'ashare_agent/demo.py'
+adding 'ashare_agent/domain.py'
+adding 'ashare_agent/audit/__init__.py'
+adding 'ashare_agent/audit/ledger.py'
+adding 'ashare_agent/backtest/__init__.py'
+adding 'ashare_agent/backtest/engine.py'
+adding 'ashare_agent/data/__init__.py'
+adding 'ashare_agent/data/baostock_worker.py'
+adding 'ashare_agent/data/bars.py'
+adding 'ashare_agent/data/providers.py'
+adding 'ashare_agent/data/store.py'
+adding 'ashare_agent/evidence/__init__.py'
+adding 'ashare_agent/evidence/extraction.py'
+adding 'ashare_agent/evidence/reliability.py'
+adding 'ashare_agent/evidence/retrieval.py'
+adding 'ashare_agent/evidence/temporal.py'
+adding 'ashare_agent/judge/__init__.py'
+adding 'ashare_agent/judge/core.py'
+adding 'ashare_agent/judge/laya.py'
+adding 'ashare_agent/judge/local.py'
+adding 'ashare_agent/models/__init__.py'
+adding 'ashare_agent/models/features.py'
+adding 'ashare_agent/models/forecast.py'
+adding 'ashare_agent/models/fundamentals.py'
+adding 'ashare_agent/models/metrics.py'
+adding 'ashare_agent/reasoning/__init__.py'
+adding 'ashare_agent/reasoning/graph.py'
+adding 'ashare_agent/reasoning/templates.py'
+adding 'ashare_agent/risk/__init__.py'
+adding 'ashare_agent/risk/execution.py'
+adding 'ashare_agent/risk/policy.py'
+adding 'ashare_agent/workflow/__init__.py'
+adding 'ashare_agent/workflow/analysis.py'
+adding 'ashare_agent/workflow/state.py'
+adding 'ashare_evidence_agent-0.3.0.dist-info/licenses/LICENSE'
+adding 'ashare_evidence_agent-0.3.0.dist-info/METADATA'
+adding 'ashare_evidence_agent-0.3.0.dist-info/WHEEL'
+adding 'ashare_evidence_agent-0.3.0.dist-info/entry_points.txt'
+adding 'ashare_evidence_agent-0.3.0.dist-info/top_level.txt'
+adding 'ashare_evidence_agent-0.3.0.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+ashare_evidence_agent-0.3.0-py3-none-any.whl

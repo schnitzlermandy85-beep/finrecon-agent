@@ -1,0 +1,21 @@
+{
+  "version": "research-v0.3",
+  "analysis_cutoff_local": "18:00 Asia/Shanghai",
+  "horizons": [5, 20, 60],
+  "decision_horizon": 20,
+  "accepted_claim_min": 0.95,
+  "candidate_claim_min": 0.60,
+  "extraction_min": 0.95,
+  "financial_half_life_days": 90,
+  "strategy": {
+    "buy_probability": 0.60,
+    "exit_probability": 0.48,
+    "max_position": 0.20,
+    "max_total_exposure": 0.80,
+    "max_positions": 4,
+    "max_drawdown": 0.15,
+    "stop_loss": 0.10,
+    "candidate_weight_cap": 0.05
+  },
+  "note": "Initial research defaults, not market-validated optimum. Executable defaults are defined in typed constructors; this file documents the frozen demo configuration."
+}

@@ -1,0 +1,512 @@
+{
+  "synthetic": true,
+  "seed": 42,
+  "code_version": "0.3.0",
+  "bars_sha256": "e34a25a2650548083b2a71fc0971da679948159aa0d4daedfe94ae18af2fbb28",
+  "row_count": 4680,
+  "sessions": 780,
+  "assets": 6,
+  "artifact_hashes": {
+    "bars.csv": "e34a25a2650548083b2a71fc0971da679948159aa0d4daedfe94ae18af2fbb28",
+    "equity-fundamental-quant.csv": "dda071f7cb49c3b69c172f0829f4c35dcc75d88a959e8cd83519d2737cda743a",
+    "equity-price-only.csv": "dda071f7cb49c3b69c172f0829f4c35dcc75d88a959e8cd83519d2737cda743a",
+    "equity.csv": "dda071f7cb49c3b69c172f0829f4c35dcc75d88a959e8cd83519d2737cda743a",
+    "forecast-20.joblib": "1327db05baa031c7ef672dcae3345c106c55287afdc96475ef9de32d32fc1627",
+    "forecast-5.joblib": "ee442abe0c20a0536c580fbf10f32f0b61c1cc70e4599198b2e59bd589348232",
+    "forecast-60.joblib": "5aadbba051ab7a72dad2635930737e73791a3c5f107ccec60f2efea99ba00de0",
+    "forecast-price-only-20.joblib": "9d87c287bdaf304b61215e4ef935643b9337740e96cb4f0e199591d10894e9a0",
+    "predictions-20.csv": "3bf0291934f7e60d6057d9c7615104923e12b5d8d0831e46fd97f5f835c79cbd",
+    "predictions-5.csv": "338527afb48723b880cb1170186168fe2f9afd11be0c1997417556d7ec8cb058",
+    "predictions-60.csv": "4a4ee27f23d1525b4d75c9decd32c3832a36281ec75d356e2c39e601ee9479e1",
+    "predictions-price-only-20.csv": "f9042e9cb41147a3107be358baef41c2e852bf884d85ac04d1ae0803389047b6",
+    "predictions.csv": "f3a7c13546b3fda0587a9d9707e73c66b4539c9f2ea8870b1989b6aea7b2188a",
+    "prepared-features.csv": "094961c688adcc52b520af7ba4d5473b09c7c030901a3d9c2c3d713ac1dbd0c1",
+    "raw.jsonl": "65a6c10337b3fb80519b196a6aeabf4e4a32e403c1065d0e59281be9bbfe474e"
+  },
+  "experiments": {
+    "5": {
+      "scored_rows": 816,
+      "predicted_rows": 846,
+      "metadata": {
+        "backend": "lightgbm+chronological_oof_logistic+platt",
+        "model_version": "forecast-v2",
+        "seed": 7,
+        "horizon": 5,
+        "target": "close(t+h)/open(t+1)-1 > threshold",
+        "threshold": 0.0,
+        "price_basis": "caller_supplied_consistent_prices; costs excluded from labels",
+        "calendar": "union_of_supplied_exchange_session_dates",
+        "windows": {
+          "train_start": "2023-08-29 00:00:00",
+          "fusion_start": "2024-11-07 00:00:00",
+          "calibration_start": "2025-08-18 00:00:00",
+          "test_start": "2026-02-09 00:00:00",
+          "test_end": "2026-08-25 00:00:00"
+        },
+        "quant_features": [
+          "return_1",
+          "return_5",
+          "return_20",
+          "volatility_5",
+          "volatility_20",
+          "ma_ratio_5",
+          "ma_ratio_20",
+          "volume_ratio_5",
+          "volume_ratio_20",
+          "fundamental_revenue_log",
+          "fundamental_revenue_missing",
+          "fundamental_operating_cost_log",
+          "fundamental_operating_cost_missing",
+          "fundamental_net_profit_parent_log",
+          "fundamental_net_profit_parent_missing"
+        ],
+        "fundamental_features": [
+          "fundamental_revenue_log",
+          "fundamental_revenue_missing",
+          "fundamental_operating_cost_log",
+          "fundamental_operating_cost_missing",
+          "fundamental_net_profit_parent_log",
+          "fundamental_net_profit_parent_missing"
+        ],
+        "fusion_features": [
+          "quant_logit",
+          "market_trend_5",
+          "market_volatility_20"
+        ],
+        "oof_folds": [
+          {
+            "fold": 0,
+            "prediction_start": "2024-11-07",
+            "prediction_end_exclusive": "2025-03-28",
+            "train_rows": 1722,
+            "prediction_rows": 606,
+            "train_max_date": "2024-10-30",
+            "train_max_label_end": "2024-11-06",
+            "prediction_min_date": "2024-11-07",
+            "prediction_max_date": "2025-03-27"
+          },
+          {
+            "fold": 1,
+            "prediction_start": "2025-03-28",
+            "prediction_end_exclusive": "2025-08-18",
+            "train_rows": 2328,
+            "prediction_rows": 576,
+            "train_max_date": "2025-03-20",
+            "train_max_label_end": "2025-03-27",
+            "prediction_min_date": "2025-03-28",
+            "prediction_max_date": "2025-08-08"
+          }
+        ],
+        "fusion_rows": 1182,
+        "fusion_max_label_end": "2025-08-15",
+        "final_base_rows": 2934,
+        "base_max_label_end": "2025-08-15",
+        "calibration_rows": 720,
+        "calibration_max_label_end": "2026-02-06",
+        "quant_calibration_rows": 720,
+        "quant_calibration_max_label_end": "2026-02-06",
+        "quant_calibration_prediction_start": "2026-02-09",
+        "test_rows": 846,
+        "test_scored_rows": 816,
+        "test_metrics": {
+          "brier": 0.24964413352141324,
+          "log_loss": 0.6924353826603229,
+          "auc": 0.526110415261586,
+          "ece": 0.016210792403684338
+        },
+        "quant_calibrated_test_metrics": {
+          "brier": 0.249631484986425,
+          "log_loss": 0.6924100794521205,
+          "auc": 0.5255293139994219,
+          "ece": 0.016146402619684197
+        },
+        "financial_validity": "unestablished; synthetic inputs only demonstrate execution"
+      },
+      "quant_raw": {
+        "brier": 0.26576020576041093,
+        "log_loss": 0.7314765591020069,
+        "auc": 0.5255293139994219,
+        "ece": 0.10402472885091178
+      },
+      "quant_calibrated": {
+        "brier": 0.249631484986425,
+        "log_loss": 0.6924100794521205,
+        "auc": 0.5255293139994219,
+        "ece": 0.016146402619684197
+      },
+      "fusion": {
+        "brier": 0.24964413352141324,
+        "log_loss": 0.6924353826603229,
+        "auc": 0.526110415261586,
+        "ece": 0.016210792403684338
+      }
+    },
+    "20": {
+      "scored_rows": 726,
+      "predicted_rows": 846,
+      "metadata": {
+        "backend": "lightgbm+chronological_oof_logistic+platt",
+        "model_version": "forecast-v2",
+        "seed": 7,
+        "horizon": 20,
+        "target": "close(t+h)/open(t+1)-1 > threshold",
+        "threshold": 0.0,
+        "price_basis": "caller_supplied_consistent_prices; costs excluded from labels",
+        "calendar": "union_of_supplied_exchange_session_dates",
+        "windows": {
+          "train_start": "2023-08-29 00:00:00",
+          "fusion_start": "2024-11-07 00:00:00",
+          "calibration_start": "2025-08-18 00:00:00",
+          "test_start": "2026-02-09 00:00:00",
+          "test_end": "2026-08-25 00:00:00"
+        },
+        "quant_features": [
+          "return_1",
+          "return_5",
+          "return_20",
+          "volatility_5",
+          "volatility_20",
+          "ma_ratio_5",
+          "ma_ratio_20",
+          "volume_ratio_5",
+          "volume_ratio_20",
+          "fundamental_revenue_log",
+          "fundamental_revenue_missing",
+          "fundamental_operating_cost_log",
+          "fundamental_operating_cost_missing",
+          "fundamental_net_profit_parent_log",
+          "fundamental_net_profit_parent_missing"
+        ],
+        "fundamental_features": [
+          "fundamental_revenue_log",
+          "fundamental_revenue_missing",
+          "fundamental_operating_cost_log",
+          "fundamental_operating_cost_missing",
+          "fundamental_net_profit_parent_log",
+          "fundamental_net_profit_parent_missing"
+        ],
+        "fusion_features": [
+          "quant_logit",
+          "market_trend_5",
+          "market_volatility_20",
+          "graph_0",
+          "graph_1",
+          "graph_2",
+          "graph_3",
+          "graph_4",
+          "graph_5",
+          "graph_6",
+          "graph_7"
+        ],
+        "oof_folds": [
+          {
+            "fold": 0,
+            "prediction_start": "2024-11-07",
+            "prediction_end_exclusive": "2025-03-28",
+            "train_rows": 1632,
+            "prediction_rows": 606,
+            "train_max_date": "2024-10-09",
+            "train_max_label_end": "2024-11-06",
+            "prediction_min_date": "2024-11-07",
+            "prediction_max_date": "2025-03-27"
+          },
+          {
+            "fold": 1,
+            "prediction_start": "2025-03-28",
+            "prediction_end_exclusive": "2025-08-18",
+            "train_rows": 2238,
+            "prediction_rows": 486,
+            "train_max_date": "2025-02-27",
+            "train_max_label_end": "2025-03-27",
+            "prediction_min_date": "2025-03-28",
+            "prediction_max_date": "2025-07-18"
+          }
+        ],
+        "fusion_rows": 1092,
+        "fusion_max_label_end": "2025-08-15",
+        "final_base_rows": 2844,
+        "base_max_label_end": "2025-08-15",
+        "calibration_rows": 630,
+        "calibration_max_label_end": "2026-02-06",
+        "quant_calibration_rows": 630,
+        "quant_calibration_max_label_end": "2026-02-06",
+        "quant_calibration_prediction_start": "2026-02-09",
+        "test_rows": 846,
+        "test_scored_rows": 726,
+        "test_metrics": {
+          "brier": 0.2710873202790476,
+          "log_loss": 0.7484658647339572,
+          "auc": 0.5207284265710147,
+          "ece": 0.152680124616517
+        },
+        "quant_calibrated_test_metrics": {
+          "brier": 0.24793728652681987,
+          "log_loss": 0.6889894440948303,
+          "auc": 0.5308109723850911,
+          "ece": 0.0235981855122417
+        },
+        "financial_validity": "unestablished; synthetic inputs only demonstrate execution"
+      },
+      "quant_raw": {
+        "brier": 0.31468837241052594,
+        "log_loss": 0.8726124727896308,
+        "auc": 0.4691890276149088,
+        "ece": 0.243008319358965
+      },
+      "quant_calibrated": {
+        "brier": 0.24793728652681987,
+        "log_loss": 0.6889894440948303,
+        "auc": 0.5308109723850911,
+        "ece": 0.0235981855122417
+      },
+      "fusion": {
+        "brier": 0.2710873202790476,
+        "log_loss": 0.7484658647339572,
+        "auc": 0.5207284265710147,
+        "ece": 0.152680124616517
+      }
+    },
+    "60": {
+      "scored_rows": 486,
+      "predicted_rows": 846,
+      "metadata": {
+        "backend": "lightgbm+chronological_oof_logistic+platt",
+        "model_version": "forecast-v2",
+        "seed": 7,
+        "horizon": 60,
+        "target": "close(t+h)/open(t+1)-1 > threshold",
+        "threshold": 0.0,
+        "price_basis": "caller_supplied_consistent_prices; costs excluded from labels",
+        "calendar": "union_of_supplied_exchange_session_dates",
+        "windows": {
+          "train_start": "2023-08-29 00:00:00",
+          "fusion_start": "2024-11-07 00:00:00",
+          "calibration_start": "2025-08-18 00:00:00",
+          "test_start": "2026-02-09 00:00:00",
+          "test_end": "2026-08-25 00:00:00"
+        },
+        "quant_features": [
+          "return_1",
+          "return_5",
+          "return_20",
+          "volatility_5",
+          "volatility_20",
+          "ma_ratio_5",
+          "ma_ratio_20",
+          "volume_ratio_5",
+          "volume_ratio_20",
+          "fundamental_revenue_log",
+          "fundamental_revenue_missing",
+          "fundamental_operating_cost_log",
+          "fundamental_operating_cost_missing",
+          "fundamental_net_profit_parent_log",
+          "fundamental_net_profit_parent_missing"
+        ],
+        "fundamental_features": [
+          "fundamental_revenue_log",
+          "fundamental_revenue_missing",
+          "fundamental_operating_cost_log",
+          "fundamental_operating_cost_missing",
+          "fundamental_net_profit_parent_log",
+          "fundamental_net_profit_parent_missing"
+        ],
+        "fusion_features": [
+          "quant_logit",
+          "market_trend_5",
+          "market_volatility_20"
+        ],
+        "oof_folds": [
+          {
+            "fold": 0,
+            "prediction_start": "2024-11-07",
+            "prediction_end_exclusive": "2025-03-28",
+            "train_rows": 1392,
+            "prediction_rows": 606,
+            "train_max_date": "2024-08-14",
+            "train_max_label_end": "2024-11-06",
+            "prediction_min_date": "2024-11-07",
+            "prediction_max_date": "2025-03-27"
+          },
+          {
+            "fold": 1,
+            "prediction_start": "2025-03-28",
+            "prediction_end_exclusive": "2025-08-18",
+            "train_rows": 1998,
+            "prediction_rows": 246,
+            "train_max_date": "2025-01-02",
+            "train_max_label_end": "2025-03-27",
+            "prediction_min_date": "2025-03-28",
+            "prediction_max_date": "2025-05-23"
+          }
+        ],
+        "fusion_rows": 852,
+        "fusion_max_label_end": "2025-08-15",
+        "final_base_rows": 2604,
+        "base_max_label_end": "2025-08-15",
+        "calibration_rows": 390,
+        "calibration_max_label_end": "2026-02-06",
+        "quant_calibration_rows": 390,
+        "quant_calibration_max_label_end": "2026-02-06",
+        "quant_calibration_prediction_start": "2026-02-09",
+        "test_rows": 846,
+        "test_scored_rows": 486,
+        "test_metrics": {
+          "brier": 0.24542835107869124,
+          "log_loss": 0.6847858335076785,
+          "auc": 0.4932824562960334,
+          "ece": 0.10085646327992677
+        },
+        "quant_calibrated_test_metrics": {
+          "brier": 0.24458399812863568,
+          "log_loss": 0.6829994077825784,
+          "auc": 0.47777087585411304,
+          "ece": 0.08807120411564254
+        },
+        "financial_validity": "unestablished; synthetic inputs only demonstrate execution"
+      },
+      "quant_raw": {
+        "brier": 0.2524578951380749,
+        "log_loss": 0.7078850884263654,
+        "auc": 0.522229124145887,
+        "ece": 0.0933692471386967
+      },
+      "quant_calibrated": {
+        "brier": 0.24458399812863568,
+        "log_loss": 0.6829994077825784,
+        "auc": 0.47777087585411304,
+        "ece": 0.08807120411564254
+      },
+      "fusion": {
+        "brier": 0.24542835107869124,
+        "log_loss": 0.6847858335076785,
+        "auc": 0.4932824562960334,
+        "ece": 0.10085646327992677
+      }
+    }
+  },
+  "portfolio_fusion": {
+    "annualized_return": 0.0,
+    "total_return": 0.0,
+    "sharpe_zero_rf": 0.0,
+    "max_drawdown": 0.0,
+    "turnover": 0.0,
+    "transaction_cost": 0.0,
+    "fill_ratio": 0.0
+  },
+  "portfolio_quant": {
+    "annualized_return": 0.0,
+    "total_return": 0.0,
+    "sharpe_zero_rf": 0.0,
+    "max_drawdown": 0.0,
+    "turnover": 0.0,
+    "transaction_cost": 0.0,
+    "fill_ratio": 0.0
+  },
+  "portfolio_fundamental_quant": {
+    "annualized_return": 0.0,
+    "total_return": 0.0,
+    "sharpe_zero_rf": 0.0,
+    "max_drawdown": 0.0,
+    "turnover": 0.0,
+    "transaction_cost": 0.0,
+    "fill_ratio": 0.0
+  },
+  "price_only_20": {
+    "metadata": {
+      "backend": "lightgbm+chronological_oof_logistic+platt",
+      "model_version": "forecast-v2",
+      "seed": 7,
+      "horizon": 20,
+      "target": "close(t+h)/open(t+1)-1 > threshold",
+      "threshold": 0.0,
+      "price_basis": "caller_supplied_consistent_prices; costs excluded from labels",
+      "calendar": "union_of_supplied_exchange_session_dates",
+      "windows": {
+        "train_start": "2023-08-29 00:00:00",
+        "fusion_start": "2024-11-07 00:00:00",
+        "calibration_start": "2025-08-18 00:00:00",
+        "test_start": "2026-02-09 00:00:00",
+        "test_end": "2026-08-25 00:00:00"
+      },
+      "quant_features": [
+        "return_1",
+        "return_5",
+        "return_20",
+        "volatility_5",
+        "volatility_20",
+        "ma_ratio_5",
+        "ma_ratio_20",
+        "volume_ratio_5",
+        "volume_ratio_20"
+      ],
+      "fundamental_features": [],
+      "fusion_features": [
+        "quant_logit",
+        "market_trend_5",
+        "market_volatility_20"
+      ],
+      "oof_folds": [
+        {
+          "fold": 0,
+          "prediction_start": "2024-11-07",
+          "prediction_end_exclusive": "2025-03-28",
+          "train_rows": 1632,
+          "prediction_rows": 606,
+          "train_max_date": "2024-10-09",
+          "train_max_label_end": "2024-11-06",
+          "prediction_min_date": "2024-11-07",
+          "prediction_max_date": "2025-03-27"
+        },
+        {
+          "fold": 1,
+          "prediction_start": "2025-03-28",
+          "prediction_end_exclusive": "2025-08-18",
+          "train_rows": 2238,
+          "prediction_rows": 486,
+          "train_max_date": "2025-02-27",
+          "train_max_label_end": "2025-03-27",
+          "prediction_min_date": "2025-03-28",
+          "prediction_max_date": "2025-07-18"
+        }
+      ],
+      "fusion_rows": 1092,
+      "fusion_max_label_end": "2025-08-15",
+      "final_base_rows": 2844,
+      "base_max_label_end": "2025-08-15",
+      "calibration_rows": 630,
+      "calibration_max_label_end": "2026-02-06",
+      "quant_calibration_rows": 630,
+      "quant_calibration_max_label_end": "2026-02-06",
+      "quant_calibration_prediction_start": "2026-02-09",
+      "test_rows": 846,
+      "test_scored_rows": 726,
+      "test_metrics": {
+        "brier": 0.24741085345780833,
+        "log_loss": 0.6884685604059984,
+        "auc": 0.5656879201060756,
+        "ece": 0.03316435009727548
+      },
+      "quant_calibrated_test_metrics": {
+        "brier": 0.24772453639457861,
+        "log_loss": 0.6885871547319387,
+        "auc": 0.5237558728625846,
+        "ece": 0.02417026961720542
+      },
+      "financial_validity": "unestablished; synthetic inputs only demonstrate execution"
+    },
+    "calibrated_metrics": {
+      "brier": 0.24772453639457861,
+      "log_loss": 0.6885871547319387,
+      "auc": 0.5237558728625846,
+      "ece": 0.02417026961720542
+    }
+  },
+  "facts_calibrated": false,
+  "limitations": [
+    "Synthetic calendar and prices; not investment performance evidence",
+    "Uncalibrated claims remain hypothetical",
+    "Evidence-fusion portfolio cannot open positions without assessed usable claims",
+    "Laya weights not loaded in this demo"
+  ],
+  "audit_events": 85
+}

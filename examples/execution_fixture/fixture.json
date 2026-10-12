@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "description": "Manually constructed probabilities, not model performance. Day 2 exit blocked at limit-down; actual holdings prohibit a fifth position until the exit fills.",
+  "dates": [
+    "2024-01-02",
+    "2024-01-03",
+    "2024-01-04",
+    "2024-01-05",
+    "2024-01-08",
+    "2024-01-09",
+    "2024-01-10",
+    "2024-01-11"
+  ]
+}

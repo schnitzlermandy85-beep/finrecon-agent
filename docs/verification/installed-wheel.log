@@ -1,0 +1,7 @@
+model_5: 846 identical predictions
+model_20: 846 identical predictions
+model_60: 846 identical predictions
+starting independent backtest
+{"backtest_seconds": 0.27530439995462075, "metrics": {"annualized_return": 0.0, "total_return": 0.0, "sharpe_zero_rf": 0.0, "max_drawdown": 0.0, "turnover": 0.0, "transaction_cost": 0.0, "fill_ratio": 0.0}}
+manifest: 36 verified artifacts
+audit: 85 verified events
