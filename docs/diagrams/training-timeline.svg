@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="509" height="1324" viewBox="0 0 509 1324" role="img">
+<title>training-timeline</title>
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 Z" fill="#466184"/></marker></defs>
+<polyline points="246.20,89.00 246.20,124.00 246.20,159.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="246.20,250.80 246.20,285.80 246.20,320.80" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="246.20,400.80 246.20,435.80 246.20,470.80" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="246.20,562.60 246.20,597.60 246.20,632.60" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="246.20,712.60 246.20,747.60 246.20,782.60" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="246.20,836.60 246.20,871.60 246.20,906.60" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="246.20,998.40 246.20,1033.40 246.20,1068.40" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="246.20,1148.40 246.20,1183.40 246.20,1218.40" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="181.2" y="35.0" width="130" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="246.2" y="62.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">初始训练段</text>
+<polygon points="246.2,159.0 445.84999999999997,204.9 246.2,250.8 46.55000000000001,204.9" fill="#eef8f2" stroke="#6882ae" stroke-width="1.5"/>
+<text x="246.2" y="204.9" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">标签结束早于OOF折起点</text>
+<rect x="113.69999999999999" y="320.8" width="265" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="246.2" y="347.8" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">融合段: 按日期至少两折生成</text>
+<text x="246.2" y="373.8" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">基础模型OOF概率</text>
+<polygon points="246.2,470.80000000000007 457.4,516.7 246.2,562.6 35.0,516.7" fill="#eef8f2" stroke="#6882ae" stroke-width="1.5"/>
+<text x="246.2" y="516.7" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">融合标签结束早于校准起点</text>
+<rect x="117.19999999999999" y="632.6" width="258" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="246.2" y="659.6" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">Logistic融合拟合/重拟合并</text>
+<text x="246.2" y="685.6" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">冻结基础模型</text>
+<rect x="113.69999999999999" y="782.6" width="265" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="246.2" y="809.6" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">独立校准段: 冻结基础与融合</text>
+<polygon points="246.2,906.6 457.4,952.5 246.2,998.4 35.0,952.5" fill="#eef8f2" stroke="#6882ae" stroke-width="1.5"/>
+<text x="246.2" y="952.5" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">校准标签结束早于测试起点</text>
+<rect x="116.19999999999999" y="1068.4" width="260" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="246.2" y="1095.4" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">分别拟合基础与融合的Platt</text>
+<text x="246.2" y="1121.4" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">校准器</text>
+<rect x="113.69999999999999" y="1218.4" width="265" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="246.2" y="1245.4" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">冻结最终测试: 只预测与评价</text>
+</svg>

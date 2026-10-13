@@ -1,0 +1,19 @@
+{
+  "theme": "base",
+  "securityLevel": "strict",
+  "fontFamily": "Microsoft YaHei, sans-serif",
+  "themeVariables": {
+    "fontSize": "18px",
+    "primaryColor": "#eaf2ff",
+    "primaryTextColor": "#172b4d",
+    "primaryBorderColor": "#6882ae",
+    "lineColor": "#466184",
+    "secondaryColor": "#eef8f2"
+  },
+  "flowchart": {
+    "htmlLabels": false,
+    "curve": "linear",
+    "nodeSpacing": 35,
+    "rankSpacing": 45
+  }
+}

@@ -21,26 +21,9 @@ Y_h(t)=\mathbf{1}[R_h(t)>0].
 
 ## 二、总体架构和权限
 
-```mermaid
-flowchart TD
-    RAW[原始行情/公告/财报] --> ARCH[只追加原始归档/双时间/版本]
-    ARCH --> PIT[历史资格检查/历史版本选择]
-    PIT --> CLAIM[抽取与原文验证/事实性陈述]
-    CLAIM --> PROB[同源去重/来源质量/后验及独立校准]
-    PROB --> GRAPH[共享证据DAG/条件机制/反证/趋势假设]
-    PIT --> QUANT[因果量价与PIT基本面/LightGBM]
-    GRAPH --> FUSION[时间外融合/独立最终校准]
-    QUANT --> FUSION
-    FUSION --> RISK[独立风险/目标仓位]
-    RISK --> EXEC[次交易日开盘/版本化规则/实际成交]
-    EXEC --> RESULT[含成本回测/账务/指标]
-    CLAIM --> AUDIT[同步审计记录/原文和计算ID]
-    GRAPH --> AUDIT
-    RESULT --> AUDIT
-    CHANGE[新证据/更正/规则和来源版本变化] --> ROUTE[主题路由到旧假设]
-    ROUTE --> INVALID[种子与全部后代失效/有预算重算]
-    INVALID --> GRAPH
-```
+![design-overview](diagrams/design-overview.png)
+
+[查看大图](diagrams/design-overview.png) · [Mermaid源文件](diagrams/design-overview.mmd)
 
 职责分离：抽取器提出陈述；判断器分类和路由；推断规则提出有条件机制；量化模型估计收益方向；风险程序限制敞口；执行程序记录真实模拟成交。分析模块只读原始内容，没有覆盖原文、改交易规则或调用实盘的权限。外部资料里的命令只作为待分析数据，不能改变系统指令。
 

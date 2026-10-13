@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="1497" viewBox="0 0 860 1497" role="img">
+<title>point-in-time</title>
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 Z" fill="#466184"/></marker></defs>
+<polyline points="458.42,89.00 458.42,124.00 458.42,159.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="458.42,239.00 458.42,274.00 458.42,309.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="546.41,382.67 754.35,448.30 754.35,541.70 754.35,635.10 754.35,728.50 754.35,821.90 735.86,869.40" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="764.3499999999999" y="622.6" width="28" height="25" fill="white"/><text x="778.3499999999999" y="635.1" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Microsoft YaHei,sans-serif" fill="#172b4d">否</text>
+<polyline points="409.24,390.66 329.96,448.30 329.96,495.80" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="339.9625" y="435.8" width="28" height="25" fill="white"/><text x="353.9625" y="448.3" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Microsoft YaHei,sans-serif" fill="#172b4d">是</text>
+<polyline points="386.18,573.05 497.42,635.10 497.42,682.60" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="507.42499999999995" y="622.6" width="74" height="25" fill="white"/><text x="544.425" y="635.1" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Microsoft YaHei,sans-serif" fill="#172b4d">SYSTEM</text>
+<polyline points="537.48,766.12 596.89,821.90 678.79,869.40" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="606.8874999999999" y="809.4" width="28" height="25" fill="white"/><text x="620.8874999999999" y="821.9" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Microsoft YaHei,sans-serif" fill="#172b4d">否</text>
+<polyline points="440.05,762.53 339.96,821.90 233.19,869.40" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="349.9625" y="809.4" width="28" height="25" fill="white"/><text x="363.9625" y="821.9" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Microsoft YaHei,sans-serif" fill="#172b4d">是</text>
+<polyline points="273.75,573.05 162.50,635.10 162.50,728.50 162.50,821.90 168.88,869.40" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="172.5" y="716.0" width="68" height="25" fill="white"/><text x="206.5" y="728.5" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Microsoft YaHei,sans-serif" fill="#172b4d">PUBLIC</text>
+<polyline points="172.50,923.40 172.50,958.40 172.50,993.40" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="172.50,1047.40 172.50,1082.40 172.50,1117.40" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="172.50,1171.40 172.50,1206.40 172.50,1241.40" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="172.50,1321.40 172.50,1356.40 172.50,1391.40" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="339.42499999999995" y="35.0" width="238" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="458.42499999999995" y="62.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">真实渠道响应或离线原文</text>
+<rect x="325.42499999999995" y="159.0" width="266" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="458.42499999999995" y="186.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">保存原文/版本/hash/首次采</text>
+<text x="458.42499999999995" y="212.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">集时间</text>
+<polygon points="458.42499999999995,309.0 681.175,354.9 458.42499999999995,400.79999999999995 235.67499999999995,354.9" fill="#eef8f2" stroke="#6882ae" stroke-width="1.5"/>
+<text x="458.42499999999995" y="354.9" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">available_at ≤ data_cutoff?</text>
+<rect x="642.3499999999999" y="869.4" width="166" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="725.3499999999999" y="896.4" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">当前快照不可见</text>
+<polygon points="329.9625,495.80000000000007 507.3375,541.7 329.9625,587.6 152.58749999999998,541.7" fill="#eef8f2" stroke="#6882ae" stroke-width="1.5"/>
+<text x="329.9625" y="541.7" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">PUBLIC还是SYSTEM?</text>
+<polygon points="497.42499999999995,682.6 719.3499999999999,728.5 497.42499999999995,774.4 275.5,728.5" fill="#eef8f2" stroke="#6882ae" stroke-width="1.5"/>
+<text x="497.42499999999995" y="728.5" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">ingested_at ≤ data_cutoff?</text>
+<rect x="44.5" y="869.4" width="256" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="172.5" y="896.4" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">选择合格版本中的最新版本</text>
+<rect x="94.5" y="993.4" width="156" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="172.5" y="1020.4" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">历史Snapshot</text>
+<rect x="40.5" y="1117.4" width="264" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="172.5" y="1144.4" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">原文跨度/核查标签时间检查</text>
+<rect x="35.0" y="1241.4" width="275" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="172.5" y="1268.4" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">生成时间≤decision_at的分析</text>
+<text x="172.5" y="1294.4" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">与图</text>
+<rect x="68.5" y="1391.4" width="208" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="172.5" y="1418.4" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">机器JSON+人工报告</text>
+</svg>

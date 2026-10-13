@@ -4,23 +4,9 @@
 
 ## 数据流程
 
-```mermaid
-flowchart TD
-    A[本地 JSONL / CSV] --> D[字段、哈希、时区、单位校验]
-    B[AKShare: 行情 / 公告目录] --> C[来源适配与显式失败]
-    E[BaoStock: 行情 / 财务指标] --> C
-    F[Tushare HTTP: daily / income] --> C
-    C --> D
-    D --> G[RawStore: 数据集 + 来源 + 记录 + 版本]
-    G --> H[过滤 available_at 小于等于 data_cutoff]
-    H --> I{回放模式}
-    I -->|system| J[再检查 ingested_at 小于等于 data_cutoff]
-    I -->|public| K[保留公开信息历史研究资格]
-    J --> L[每条来源记录选合格版本中的最高版本]
-    K --> L
-    L --> M[Snapshot: 原始资料 + 截止时间 + 决策时间 + 模式]
-    D --> N[MarketBar: OHLCV + 可选交易状态 / 价格限制]
-```
+![data-pipeline](../diagrams/data-pipeline.png)
+
+[查看大图](../diagrams/data-pipeline.png) · [Mermaid源文件](../diagrams/data-pipeline.mmd)
 
 过滤版本资格必须在选择最新版本之前执行。例如财报更正 3 日才公开，1 日的快照仍须返回原版；今天才采集的旧公告可以用于 public 研究，但不会出现在更早的 system 实际回放中。`decision_at` 允许晚于 `data_cutoff`，不能令截止后收到的原始数据获得资格。
 

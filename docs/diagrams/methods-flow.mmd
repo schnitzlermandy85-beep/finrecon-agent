@@ -1,0 +1,19 @@
+flowchart TD
+    A["公告/财报原文 JSONL + 未复权 OHLCV"] --> B["Data: 哈希与单位校验/只追加归档"]
+    B --> C{"PIT关卡: 先过滤时间/版本资格"}
+    C --> D["Evidence: 中文规则或财报JSON白名单/逐字跨度验证"]
+    D --> E["Claim: 概率未知为null/状态与用途分开"]
+    E --> F["双Beta来源质量+同源去重+log-odds后验"]
+    F --> G{"核查标签resolved_at及独立校准关卡"}
+    G --> H["校准概率/用途等级/时效权重"]
+    E --> I["Reasoning: 条件模板+共享叶DAG/8维图特征"]
+    H --> I
+    A --> J["Models: 因果量价+PIT披露基本面/LightGBM"]
+    I --> K["OOF Logistic融合: 基础概率logit+市场+图"]
+    J --> K
+    K --> L["独立时间段Platt校准: P5/P20/P60"]
+    L --> M["Risk: 概率阈值+仓位/回撤/止损"]
+    M --> N["Execution: 次交易日开盘/Decimal账务/受阻订单"]
+    D --> O["Audit: 步骤JSONL/哈希链/原文ID及跨度"]
+    I --> O
+    N --> O

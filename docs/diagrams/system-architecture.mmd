@@ -1,0 +1,14 @@
+flowchart TD
+    CLI["CLI/可信本地文件"] --> DATA["数据适配器+RawStore SQLite"]
+    DATA --> WF["自定义 bounded Workflow"]
+    WF --> EV["抽取/检索/可信度库"]
+    WF --> GR["受控推断图"]
+    LOCAL["独立调用的本地TF-IDF判断器"] -.->|"人工标签核查后可接入评估记录"| EV
+    LAYA["独立调用的可选Laya HTTP服务"] -.->|"未加载权重/需独立校准"| EV
+    DATA --> ML["LightGBM+OOF融合+Platt"]
+    GR --> ML
+    ML --> RISK["独立Strategy"]
+    RISK --> EX["Decimal ExecutionEngine"]
+    EX --> BT["本地BacktestResult"]
+    WF --> AUDIT["JSONL哈希链/报告"]
+    BT --> AUDIT

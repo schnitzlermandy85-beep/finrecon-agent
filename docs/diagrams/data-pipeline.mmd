@@ -1,0 +1,15 @@
+flowchart TD
+    A["本地 JSONL / CSV"] --> D["字段、哈希、时区、单位校验"]
+    B["AKShare: 行情 / 公告目录"] --> C["来源适配与显式失败"]
+    E["BaoStock: 行情 / 财务指标"] --> C
+    F["Tushare HTTP: daily / income"] --> C
+    C --> D
+    D --> G["RawStore: 数据集 + 来源 + 记录 + 版本"]
+    G --> H["过滤 available_at 小于等于 data_cutoff"]
+    H --> I{"回放模式"}
+    I -->|system| J["再检查 ingested_at 小于等于 data_cutoff"]
+    I -->|public| K["保留公开信息历史研究资格"]
+    J --> L["每条来源记录选合格版本中的最高版本"]
+    K --> L
+    L --> M["Snapshot: 原始资料 + 截止时间 + 决策时间 + 模式"]
+    D --> N["MarketBar: OHLCV + 可选交易状态 / 价格限制"]

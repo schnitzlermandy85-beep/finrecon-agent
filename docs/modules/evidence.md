@@ -4,23 +4,9 @@
 
 ## 方法与调用流程
 
-```mermaid
-flowchart TD
-    RAW[不可变 RawDocument<br/>原文哈希/版本/来源/时间] --> EX[中文规则/供应商 JSON 白名单<br/>金额/同比/订单/财报]
-    EX --> SPAN[逐字符 quote + span 验证]
-    SPAN --> CLAIM[Claim<br/>抽取概率与真假概率分离]
-    RAW --> PIT[先按 data_cutoff/PUBLIC 或 SYSTEM 过滤]
-    PIT --> INDEX[仅用可见语料构建 BM25 + 字符 TF-IDF]
-    INDEX --> RET[混合排序 + 同源组去重]
-    RET --> STANCE[可比数值陈述<br/>support / oppose / unknown]
-    LABEL[人工/权威证据核查<br/>明确表态 + resolved_at] --> RATE[来源双 Beta<br/>TPR a / FPR b]
-    RATE --> ODDS[origin group 去重<br/>先验 + 似然比 log-odds]
-    STANCE --> ODDS
-    ODDS --> UNCAL[未校准陈述后验]
-    HOLDOUT[独立保留的历史预测<br/>标签已在截止前解决] --> PLATT[Platt logit 校准器]
-    UNCAL --> PLATT
-    PLATT --> CAL[标记 calibrated 的后验]
-```
+![evidence-pipeline](../diagrams/evidence-pipeline.png)
+
+[查看大图](../diagrams/evidence-pipeline.png) · [Mermaid源文件](../diagrams/evidence-pipeline.mmd)
 
 ## 文件和职责
 

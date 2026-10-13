@@ -4,26 +4,9 @@
 
 ## 架构和职责
 
-```mermaid
-flowchart LR
-    C1[Claim：已披露收入] --> S1[Step：毛盈余代理规则 v1]
-    C2[Claim：已披露营业成本] --> S1
-    A1[Assumption：会计口径/传导条件] --> S1
-    S1 --> N1[InferredNode：盈利空间假设]
-    C3[Claim：合同/订单金额] --> S2[Step：订单转收入规则 v1]
-    A2[Assumption：履约/交付/产能条件] --> S2
-    S2 --> N2[InferredNode：订单转收入假设]
-    N1 --> S3[Step：预期变化影响收益 v1]
-    A3[Assumption：未充分计价/估值/折现率] --> S3
-    S3 --> N3[InferredNode：收益预期假设]
-    N2 --> F[按资产/窗口/期间收集唯一叶证据]
-    N3 --> F
-    F --> X[8 维图特征<br/>共享原点去重，不按链数加权]
-    NEW[新证据/更正] --> ROUTE[资产+事件+主题路由]
-    ROUTE --> INVALID[种子及全部后代标记失效]
-    CONFIG[规则版本/来源评分版本变化] --> INVALID
-    INVALID --> RECHECK[重跑受影响规则<br/>显式确认后恢复使用]
-```
+![reasoning-network](../diagrams/reasoning-network.png)
+
+[查看大图](../diagrams/reasoning-network.png) · [Mermaid源文件](../diagrams/reasoning-network.mmd)
 
 `graph.py` 实现存储、DAG 验证、PIT 特征、依赖遍历与失效；`templates.py` 提供受控经济机制模板。示意图展示模型关系，实际记录中 `Step` 是带输入 ID 的推理操作，`InferredNode` 是它的输出。原始文档由 evidence/storage 保存，本图只引用 Claim ID。
 

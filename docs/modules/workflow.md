@@ -2,19 +2,9 @@
 
 入口为 `workflow.analyze_snapshot`，CLI为 `analyze`。输入归档、证券、数据截止 `data_cutoff`、决策完成 `decision_at`、周期、实验模式及人工核查记录；输出快照、陈述、图特征、状态与对应 Markdown 报告。
 
-```mermaid
-flowchart TD
-  A[显式截止与决策时刻] --> B[load_snapshot 时间与版本筛选]
-  B --> C[受控规则抽取与原文位置核验]
-  C --> D[检查人工核查和校准版本时刻]
-  D --> E[保存陈述与用途等级]
-  E --> F[收入成本与订单机制模板]
-  F --> G[DAG及前提有效性检查]
-  G --> H[固定8维图特征]
-  H --> I[JSON审计及人工报告]
-  C --> J[预算耗尽 ABSTAIN]
-  B --> K[数据错误 明确失败]
-```
+![analysis-workflow](../diagrams/analysis-workflow.png)
+
+[查看大图](../diagrams/analysis-workflow.png) · [Mermaid源文件](../diagrams/analysis-workflow.mmd)
 
 每日18:00是数据截止，分析可在18:15完成。SYSTEM 原始数据须同时满足 available_at、ingested_at≤截止；派生分析可在 decision_at 前完成。PUBLIC 可以今天重新处理当时已公开的资料，但必须保持历史校准截止和标签可用性。`analyze` 是对选中历史原始快照的重新分析，不是声称系统历史上实际运行；实际旧结果从保存的 audit.jsonl 回放。
 

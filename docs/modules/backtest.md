@@ -2,17 +2,9 @@
 
 入口 `run_backtest(bars,predictions,initial_cash=100000,strategy=...,rules=...)`。输出 equity DataFrame、订单对象、风险诊断和指标。所有行为是本地模拟。
 
-```mermaid
-flowchart LR
-  A[t日收盘前已知行情及资格] --> B[t日18时模型预测]
-  B --> C[以t日收盘信息生成目标及订单]
-  C --> D[t加1日开盘执行原订单]
-  D --> E[停牌 涨跌停 交收 现金 成交量约束]
-  E --> F[卖出实际成交后重新检查买入额度]
-  F --> G[Decimal账务及未成交订单状态]
-  G --> H[t加1日收盘估值与风险高点]
-  H --> A
-```
+![backtest-execution](../diagrams/backtest-execution.png)
+
+[查看大图](../diagrams/backtest-execution.png) · [Mermaid源文件](../diagrams/backtest-execution.mmd)
 
 bars 必须有 date、asset_id、open、close、volume、eligible、suspended。资产必须共享显式市场交易日历，停牌保持估值但 volume=0、suspended=true；不把下一次有行情的日期误当下一交易日。eligible 必须来自已核对的历史证券状态，今天名单不能回填过去。采集CLI输出历史资格未验证，不能直接当完整可投资股票池。
 

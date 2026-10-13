@@ -1,0 +1,13 @@
+flowchart TD
+    SOURCE["真实渠道响应或离线原文"] --> RAW["保存原文/版本/hash/首次采集时间"]
+    RAW --> TIME{"available_at ≤ data_cutoff?"}
+    TIME -->|否| OUT["当前快照不可见"]
+    TIME -->|是| MODE{"PUBLIC还是SYSTEM?"}
+    MODE -->|SYSTEM| ING{"ingested_at ≤ data_cutoff?"}
+    ING -->|否| OUT
+    ING -->|是| VER["选择合格版本中的最新版本"]
+    MODE -->|PUBLIC| VER
+    VER --> SNAP["历史Snapshot"]
+    SNAP --> EXTRACT["原文跨度/核查标签时间检查"]
+    EXTRACT --> GRAPH["生成时间≤decision_at的分析与图"]
+    GRAPH --> REPORT["机器JSON+人工报告"]

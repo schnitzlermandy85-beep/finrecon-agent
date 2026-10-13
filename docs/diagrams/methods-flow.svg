@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="924" height="2202" viewBox="0 0 924 2202" role="img">
+<title>methods-flow</title>
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 Z" fill="#466184"/></marker></defs>
+<polyline points="583.14,115.00 655.48,150.00 655.48,185.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="655.48,265.00 655.48,300.00 655.48,335.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="655.48,471.00 655.48,506.00 655.48,541.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="610.94,621.00 571.98,656.00 571.98,691.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="504.78,771.00 445.99,806.00 445.99,841.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="445.99,921.00 445.99,956.00 445.99,991.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="445.99,1127.00 445.99,1162.00 445.99,1197.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="639.17,771.00 697.96,806.00 697.96,881.00 697.96,956.00 697.96,1059.00 697.96,1162.00 697.96,1224.00 697.96,1286.00 639.17,1321.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="445.99,1251.00 445.99,1286.00 504.78,1321.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="371.48,103.84 165.00,150.00 165.00,225.00 165.00,300.00 165.00,403.00 165.00,506.00 165.00,581.00 165.00,656.00 165.00,731.00 165.00,806.00 165.00,881.00 165.00,956.00 165.00,1059.00 165.00,1162.00 165.00,1224.00 165.00,1286.00 165.00,1321.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="442.92,1401.00 330.00,1436.00 257.67,1471.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="165.00,1401.00 165.00,1436.00 169.67,1471.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="175.00,1551.00 175.00,1586.00 175.00,1621.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="175.00,1701.00 175.00,1736.00 175.00,1771.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="175.00,1851.00 175.00,1886.00 175.00,1921.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="728.00,621.00 791.46,656.00 791.46,731.00 791.46,806.00 791.46,881.00 791.46,956.00 791.46,1059.00 791.46,1162.00 791.46,1224.00 791.46,1286.00 791.46,1361.00 791.46,1436.00 791.46,1511.00 791.46,1586.00 791.46,1661.00 791.46,1736.00 791.46,1811.00 791.46,1886.00 791.46,1961.00 791.46,2036.00 747.83,2071.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="639.17,1401.00 697.96,1436.00 697.96,1511.00 697.96,1586.00 697.96,1661.00 697.96,1736.00 697.96,1811.00 697.96,1886.00 697.96,1961.00 697.96,2036.00 697.96,2071.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="175.00,2001.00 175.00,2036.00 568.46,2092.43" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="371.475" y="35.0" width="258" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="500.475" y="62.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">公告/财报原文 JSONL + 未</text>
+<text x="500.475" y="88.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">复权 OHLCV</text>
+<rect x="525.475" y="185.0" width="260" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="655.475" y="212.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">Data: 哈希与单位校验/只追</text>
+<text x="655.475" y="238.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">加归档</text>
+<polygon points="655.475,335.0 872.45,403 655.475,471.0 438.5,403" fill="#eef8f2" stroke="#6882ae" stroke-width="1.5"/>
+<text x="655.475" y="390.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">PIT关卡: 先过滤时间/版本资</text>
+<text x="655.475" y="416.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">格</text>
+<rect x="526.975" y="541.0" width="257" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="655.475" y="568.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">Evidence: 中文规则或财报</text>
+<text x="655.475" y="594.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">JSON白名单/逐字跨度验证</text>
+<rect x="439.975" y="691.0" width="264" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="571.975" y="718.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">Claim: 概率未知为null/状态</text>
+<text x="571.975" y="744.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">与用途分开</text>
+<rect x="312.9875" y="841.0" width="266" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="445.9875" y="868.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">双Beta来源质量+同源去重+</text>
+<text x="445.9875" y="894.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">log-odds后验</text>
+<polygon points="445.9875,991.0 662.9625,1059 445.9875,1127.0 229.01250000000002,1059" fill="#eef8f2" stroke="#6882ae" stroke-width="1.5"/>
+<text x="445.9875" y="1046.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">核查标签resolved_at及独立</text>
+<text x="445.9875" y="1072.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">校准关卡</text>
+<rect x="309.9875" y="1197.0" width="272" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="445.9875" y="1224.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">校准概率/用途等级/时效权重</text>
+<rect x="441.975" y="1321.0" width="260" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="571.975" y="1348.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">Reasoning: 条件模板+共享</text>
+<text x="571.975" y="1374.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">叶DAG/8维图特征</text>
+<rect x="35.0" y="1321.0" width="260" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="165" y="1348.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">Models: 因果量价+PIT披露</text>
+<text x="165" y="1374.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">基本面/LightGBM</text>
+<rect x="41.0" y="1471.0" width="268" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="175" y="1498.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">OOF Logistic融合: 基础概率</text>
+<text x="175" y="1524.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">logit+市场+图</text>
+<rect x="52.5" y="1621.0" width="245" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="175" y="1648.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">独立时间段Platt校准: P5/</text>
+<text x="175" y="1674.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">P20/P60</text>
+<rect x="46.4921875" y="1771.0" width="257.015625" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="175" y="1798.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">Risk: 概率阈值+仓位/回撤/</text>
+<text x="175" y="1824.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">止损</text>
+<rect x="51.0" y="1921.0" width="248" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="175" y="1948.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">Execution: 次交易日开盘/</text>
+<text x="175" y="1974.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">Decimal账务/受阻订单</text>
+<rect x="568.4625000000001" y="2071.0" width="259" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="697.9625000000001" y="2098.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">Audit: 步骤JSONL/哈希链/</text>
+<text x="697.9625000000001" y="2124.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">原文ID及跨度</text>
+</svg>

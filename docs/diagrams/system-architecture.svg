@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1126" height="1209" viewBox="0 0 1126 1209" role="img">
+<title>system-architecture</title>
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 Z" fill="#466184"/></marker></defs>
+<polyline points="883.25,89.00 883.25,124.00 883.25,159.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="838.58,239.00 799.50,274.00 799.50,322.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="789.32,376.00 766.50,436.50 561.50,486.57" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="799.50,376.00 799.50,436.50 799.50,484.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="487.50,389.00 487.50,436.50 470.92,484.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<rect x="497.5" y="424.0" width="236" height="25" fill="white"/><text x="615.5" y="436.5" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Microsoft YaHei,sans-serif" fill="#172b4d">人工标签核查后可接入评估记录</text>
+<polyline points="171.50,389.00 171.50,436.50 361.50,485.31" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<rect x="181.5" y="424.0" width="179" height="25" fill="white"/><text x="271" y="436.5" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Microsoft YaHei,sans-serif" fill="#172b4d">未加载权重/需独立校准</text>
+<polyline points="927.92,239.00 967.00,274.00 967.00,349.00 967.00,436.50 967.00,511.00 967.00,573.00 924.94,608.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="799.50,538.00 799.50,573.00 852.00,608.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="892.50,662.00 892.50,697.00 892.50,732.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="892.50,786.00 892.50,821.00 892.50,856.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="892.50,910.00 892.50,945.00 892.50,980.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="880.35,376.00 1061.50,436.50 1061.50,511.00 1061.50,573.00 1061.50,635.00 1061.50,697.00 1061.50,759.00 1061.50,821.00 1061.50,883.00 1061.50,945.00 1061.50,1007.00 1061.50,1069.00 1014.22,1104.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="892.50,1034.00 892.50,1069.00 940.62,1104.00" fill="none" stroke="#466184" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="792.25" y="35.0" width="182" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="883.25" y="62.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">CLI/可信本地文件</text>
+<rect x="771.25" y="159.0" width="224" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="883.25" y="186.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">数据适配器+RawStore</text>
+<text x="883.25" y="212.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">SQLite</text>
+<rect x="667.0" y="322.0" width="265" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="799.5" y="349.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">自定义 bounded Workflow</text>
+<rect x="361.5" y="484.0" width="200" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="461.5" y="511.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">抽取/检索/可信度库</text>
+<rect x="734.5" y="484.0" width="130" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="799.5" y="511.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">受控推断图</text>
+<rect x="358.0" y="309.0" width="259" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="487.5" y="336.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">独立调用的本地TF-IDF判断</text>
+<text x="487.5" y="362.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">器</text>
+<rect x="35.0" y="309.0" width="273" height="80" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="171.5" y="336.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">独立调用的可选Laya HTTP服</text>
+<text x="171.5" y="362.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">务</text>
+<rect x="758.5" y="608.0" width="268" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="892.5" y="635.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">LightGBM+OOF融合+Platt</text>
+<rect x="818.0" y="732.0" width="149" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="892.5" y="759.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">独立Strategy</text>
+<rect x="764.0" y="856.0" width="257" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="892.5" y="883.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">Decimal ExecutionEngine</text>
+<rect x="792.0" y="980.0" width="201" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="892.5" y="1007.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">本地BacktestResult</text>
+<rect x="880.75" y="1104.0" width="194" height="54" rx="7" fill="#eaf2ff" stroke="#6882ae" stroke-width="1.5"/>
+<text x="977.75" y="1131.0" text-anchor="middle" dominant-baseline="central" font-size="18" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#172b4d">JSONL哈希链/报告</text>
+</svg>

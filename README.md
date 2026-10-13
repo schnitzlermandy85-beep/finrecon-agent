@@ -6,29 +6,13 @@
 
 完整设计见 [V0.3 技术方案](docs/design_v0_3.md)，方法来源和许可边界见 [参考资料](docs/references.md)。合成实验用于证明程序链路可执行，不能证明真实市场收益。
 
+流程图使用仓库内的 PNG 展示，可点击查看大图；可编辑 Mermaid 源文件、SVG 和重绘说明见[图表目录](docs/diagrams/README.md)。
+
 ## 方法与各模块输入输出
 
-```mermaid
-flowchart TD
-    A[公告/财报原文 JSONL + 未复权 OHLCV] --> B[Data: 哈希与单位校验/只追加归档]
-    B --> C{PIT关卡: 先过滤时间/版本资格}
-    C --> D[Evidence: 中文规则或财报JSON白名单/逐字跨度验证]
-    D --> E[Claim: 概率未知为null/状态与用途分开]
-    E --> F[双Beta来源质量+同源去重+log-odds后验]
-    F --> G{核查标签resolved_at及独立校准关卡}
-    G --> H[校准概率/用途等级/时效权重]
-    E --> I[Reasoning: 条件模板+共享叶DAG/8维图特征]
-    H --> I
-    A --> J[Models: 因果量价+PIT披露基本面/LightGBM]
-    I --> K[OOF Logistic融合: 基础概率logit+市场+图]
-    J --> K
-    K --> L[独立时间段Platt校准: P5/P20/P60]
-    L --> M[Risk: 概率阈值+仓位/回撤/止损]
-    M --> N[Execution: 次交易日开盘/Decimal账务/受阻订单]
-    D --> O[Audit: 步骤JSONL/哈希链/原文ID及跨度]
-    I --> O
-    N --> O
-```
+![方法与各模块输入输出](docs/diagrams/methods-flow.png)
+
+[查看大图](docs/diagrams/methods-flow.png) · [Mermaid源文件](docs/diagrams/methods-flow.mmd)
 
 置信度后验与校准提供可运行的库 API；`analyze` 默认生成未知真值的陈述，使用 `--assessments` 接入有时间和版本依据的核查结果，不自动产生人工真值标签。图特征是解释资料和条件依赖的统计量，不是上涨概率。
 
@@ -45,56 +29,23 @@ flowchart TD
 
 ## 系统架构
 
-```mermaid
-flowchart LR
-    CLI[CLI/可信本地文件] --> DATA[数据适配器+RawStore SQLite]
-    DATA --> WF[自定义 bounded Workflow]
-    WF --> EV[抽取/检索/可信度库]
-    WF --> GR[受控推断图]
-    LOCAL[独立调用的本地TF-IDF判断器] -.人工标签核查后可接入评估记录.-> EV
-    LAYA[独立调用的可选Laya HTTP服务] -.未加载权重/需独立校准.-> EV
-    DATA --> ML[LightGBM+OOF融合+Platt]
-    GR --> ML
-    ML --> RISK[独立Strategy]
-    RISK --> EX[Decimal ExecutionEngine]
-    EX --> BT[本地BacktestResult]
-    WF --> AUDIT[JSONL哈希链/报告]
-    BT --> AUDIT
-```
+![系统架构](docs/diagrams/system-architecture.png)
+
+[查看大图](docs/diagrams/system-architecture.png) · [Mermaid源文件](docs/diagrams/system-architecture.mmd)
 
 ## 数据流与两种回放
 
-```mermaid
-flowchart TD
-    SOURCE[真实渠道响应或离线原文] --> RAW[保存原文/版本/hash/首次采集时间]
-    RAW --> TIME{available_at ≤ data_cutoff?}
-    TIME -->|否| OUT[当前快照不可见]
-    TIME -->|是| MODE{PUBLIC还是SYSTEM?}
-    MODE -->|SYSTEM| ING{ingested_at ≤ data_cutoff?}
-    ING -->|否| OUT
-    ING -->|是| VER[选择合格版本中的最新版本]
-    MODE -->|PUBLIC| VER
-    VER --> SNAP[历史Snapshot]
-    SNAP --> EXTRACT[原文跨度/核查标签时间检查]
-    EXTRACT --> GRAPH[生成时间≤decision_at的分析与图]
-    GRAPH --> REPORT[机器JSON+人工报告]
-```
+![数据流与两种回放](docs/diagrams/point-in-time.png)
+
+[查看大图](docs/diagrams/point-in-time.png) · [Mermaid源文件](docs/diagrams/point-in-time.mmd)
 
 日期级公告保守设为**公布日次日北京时间 00:00**可用。今天下载的历史资料可以支持有依据的 PUBLIC 信息研究，不能据此声称本系统当年已经接收过。日期、报告期与实际公布时刻不能混用。
 
 ## 训练时序
 
-```mermaid
-flowchart LR
-    A[初始训练段] --> P1{标签结束早于OOF折起点}
-    P1 --> B[融合段: 按日期至少两折生成基础模型OOF概率]
-    B --> P2{融合标签结束早于校准起点}
-    P2 --> C[Logistic融合拟合/重拟合并冻结基础模型]
-    C --> D[独立校准段: 冻结基础与融合]
-    D --> P3{校准标签结束早于测试起点}
-    P3 --> E[仅拟合Platt校准器]
-    E --> F[冻结最终测试: 只预测与评价]
-```
+![训练时序](docs/diagrams/training-timeline.png)
+
+[查看大图](docs/diagrams/training-timeline.png) · [Mermaid源文件](docs/diagrams/training-timeline.mmd)
 
 研究标签为 `Y_h(t)=1[close(t+h)/open(t+1)-1 > 0]`，费用为零的原始收益方向标签；真实成交限制、费用和滑点在回测单独计算。三个期限不是互斥类别。股票缺失次日开盘、目标日收盘或端点无成交量时标签未知；不会缩短期限来补出标签。
 
