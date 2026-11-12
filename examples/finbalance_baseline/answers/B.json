@@ -1,0 +1,15 @@
+{
+  "has_inconsistency": true,
+  "inconsistency_codes": [
+    "payment_allocation_mismatch"
+  ],
+  "inconsistency_notes": [
+    "D016 states a combined payment of $23,986.29, but its three invoice allocations total $24,608.26 ($7,912.65 + $11,011.42 + $5,684.19), exceeding the stated payment by $621.97. D021 confirms a bank receipt of $24,608.26 for PAY-0003, which matches the allocations but conflicts with the payment advice amount. The packet cannot be reconciled without resolving this discrepancy."
+  ],
+  "entries": [],
+  "balance_sheet": {
+    "assets": {},
+    "liabilities": {},
+    "equity": {}
+  }
+}

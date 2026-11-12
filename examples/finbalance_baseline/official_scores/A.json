@@ -1,0 +1,792 @@
+{
+  "metrics": {
+    "parse_success": true,
+    "expected_inconsistency": false,
+    "inconsistency_flag_matches": true,
+    "inconsistency_code_matches": true,
+    "inconsistency_empty_answer": true,
+    "journal_entries_matched": false,
+    "journal_entries_accounting_matched": false,
+    "final_balance_sheet_matches": true,
+    "final_balance_sheet_and_journal_entries_match": false,
+    "final_journal_entries_match": false,
+    "final_journal_entries_match_no_doc_refs": false,
+    "entries_correct_but_final_balance_sheet_wrong": false,
+    "entries_accounting_correct_but_doc_refs_wrong": false,
+    "predicted_balance_sheet_matches_reconstructed_balance_sheet": true,
+    "predicted_entries_reconstruct_correct_final_balance_sheet": true,
+    "false_inconsistency_alarm": false,
+    "missed_inconsistency": false,
+    "predicted_balance_sheet_balanced": true,
+    "reconstructed_balance_sheet_balanced": true,
+    "exact_entry_match_count": 3,
+    "doc_refs_mismatch_count": 10,
+    "wrong_amount_count": 0,
+    "wrong_account_count": 0,
+    "missing_entry_count": 0,
+    "extra_entry_count": 4,
+    "expected_entry_count": 13,
+    "predicted_entry_count": 17,
+    "invalid_account_entry_count": 0,
+    "invalid_accounts": [],
+    "entry_exact_posting_rate": 0.2308,
+    "entry_accounting_posting_rate": 1.0
+  },
+  "parsed_submission": {
+    "has_inconsistency": false,
+    "inconsistency_codes": [],
+    "inconsistency_notes": [],
+    "entries": [
+      {
+        "doc_refs": [
+          "D002"
+        ],
+        "debit_account": "Raw Materials Inventory",
+        "credit_account": "Accounts Payable",
+        "amount": 9151.01,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D002"
+        ],
+        "debit_account": "Input Tax Receivable",
+        "credit_account": "Accounts Payable",
+        "amount": 1830.2,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D005",
+          "D012"
+        ],
+        "debit_account": "Work In Process",
+        "credit_account": "Cash",
+        "amount": 6350.48,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D003",
+          "D004"
+        ],
+        "debit_account": "Work In Process",
+        "credit_account": "Raw Materials Inventory",
+        "amount": 7020.4,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D008"
+        ],
+        "debit_account": "Accounts Receivable",
+        "credit_account": "Sales Revenue",
+        "amount": 33936.55,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D008"
+        ],
+        "debit_account": "Accounts Receivable",
+        "credit_account": "Sales Tax Payable",
+        "amount": 3393.66,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D011",
+          "D012"
+        ],
+        "debit_account": "Salaries Expense",
+        "credit_account": "Cash",
+        "amount": 13942.24,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D011",
+          "D012"
+        ],
+        "debit_account": "Payroll Tax Expense",
+        "credit_account": "Cash",
+        "amount": 1283.23,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D007"
+        ],
+        "debit_account": "Finished Goods Inventory",
+        "credit_account": "Work In Process",
+        "amount": 27164.44,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D007",
+          "D008"
+        ],
+        "debit_account": "Cost of Goods Sold",
+        "credit_account": "Finished Goods Inventory",
+        "amount": 27164.44,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D002",
+          "D010",
+          "D012"
+        ],
+        "debit_account": "Accounts Payable",
+        "credit_account": "Cash",
+        "amount": 10981.21,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D008",
+          "D009",
+          "D012"
+        ],
+        "debit_account": "Cash",
+        "credit_account": "Accounts Receivable",
+        "amount": 37330.21,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D006"
+        ],
+        "debit_account": "Work In Process",
+        "credit_account": "Accrued Expenses",
+        "amount": 13793.56,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D003",
+          "D005",
+          "D006",
+          "D007",
+          "D008",
+          "D011"
+        ],
+        "debit_account": "Retained Earnings",
+        "credit_account": "Cost of Goods Sold",
+        "amount": 27164.44,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D011"
+        ],
+        "debit_account": "Retained Earnings",
+        "credit_account": "Salaries Expense",
+        "amount": 13942.24,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D011"
+        ],
+        "debit_account": "Retained Earnings",
+        "credit_account": "Payroll Tax Expense",
+        "amount": 1283.23,
+        "posting_date": "",
+        "label": ""
+      },
+      {
+        "doc_refs": [
+          "D008"
+        ],
+        "debit_account": "Sales Revenue",
+        "credit_account": "Retained Earnings",
+        "amount": 33936.55,
+        "posting_date": "",
+        "label": ""
+      }
+    ],
+    "balance_sheet": {
+      "assets": {
+        "Cash": 66166.63,
+        "Accounts Receivable": 8653.02,
+        "Raw Materials Inventory": 20048.82,
+        "Work In Process": 16522.52,
+        "Finished Goods Inventory": 26747.81,
+        "Input Tax Receivable": 1830.2
+      },
+      "liabilities": {
+        "Accounts Payable": 13683.84,
+        "Accrued Expenses": 16011.4,
+        "Sales Tax Payable": 3393.66
+      },
+      "equity": {
+        "Share Capital": 100402.56,
+        "Retained Earnings": 6477.54
+      }
+    }
+  },
+  "reconstructed_balance_sheet": {
+    "assets": {
+      "Cash": 66166.63,
+      "Raw Materials Inventory": 20048.82,
+      "Work In Process": 16522.52,
+      "Finished Goods Inventory": 26747.81,
+      "Accounts Receivable": 8653.02,
+      "Input Tax Receivable": 1830.2
+    },
+    "liabilities": {
+      "Accounts Payable": 13683.84,
+      "Accrued Expenses": 16011.4,
+      "Sales Tax Payable": 3393.66
+    },
+    "equity": {
+      "Retained Earnings": 6477.54,
+      "Share Capital": 100402.56
+    },
+    "total_assets": 139969.0,
+    "total_liabilities": 33088.9,
+    "total_equity": 106880.1,
+    "balanced": true
+  },
+  "entry_diagnostics": {
+    "expected_entries": [
+      {
+        "index": 0,
+        "status": "exact",
+        "posting": {
+          "doc_refs": [
+            "D002"
+          ],
+          "debit_account": "Raw Materials Inventory",
+          "credit_account": "Accounts Payable",
+          "amount": 9151.01,
+          "posting_date": "2024-12-08",
+          "label": "raw_material_purchase"
+        },
+        "matched_predicted_index": 0,
+        "reasoning_type": "single_doc_visible",
+        "error_family": "exact"
+      },
+      {
+        "index": 1,
+        "status": "exact",
+        "posting": {
+          "doc_refs": [
+            "D002"
+          ],
+          "debit_account": "Input Tax Receivable",
+          "credit_account": "Accounts Payable",
+          "amount": 1830.2,
+          "posting_date": "2024-12-08",
+          "label": "raw_material_purchase_tax"
+        },
+        "matched_predicted_index": 1,
+        "reasoning_type": "single_doc_visible",
+        "error_family": "exact"
+      },
+      {
+        "index": 2,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D003",
+            "D004",
+            "D002"
+          ],
+          "debit_account": "Work In Process",
+          "credit_account": "Raw Materials Inventory",
+          "amount": 7020.4,
+          "posting_date": "2024-12-16",
+          "label": "material_issue"
+        },
+        "matched_predicted_index": 3,
+        "reasoning_type": "derived_computation",
+        "error_family": "doc_ref_linking"
+      },
+      {
+        "index": 3,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D005",
+            "D004"
+          ],
+          "debit_account": "Work In Process",
+          "credit_account": "Cash",
+          "amount": 6350.48,
+          "posting_date": "2024-12-15",
+          "label": "direct_labor_labor"
+        },
+        "matched_predicted_index": 2,
+        "reasoning_type": "derived_computation",
+        "error_family": "doc_ref_linking"
+      },
+      {
+        "index": 4,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D006",
+            "D004"
+          ],
+          "debit_account": "Work In Process",
+          "credit_account": "Accrued Expenses",
+          "amount": 13793.56,
+          "posting_date": "2024-12-28",
+          "label": "overhead_accrual_overhead"
+        },
+        "matched_predicted_index": 12,
+        "reasoning_type": "derived_computation",
+        "error_family": "doc_ref_linking"
+      },
+      {
+        "index": 5,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D007",
+            "D004"
+          ],
+          "debit_account": "Finished Goods Inventory",
+          "credit_account": "Work In Process",
+          "amount": 27164.44,
+          "posting_date": "2024-12-24",
+          "label": "finished_goods_transfer"
+        },
+        "matched_predicted_index": 8,
+        "reasoning_type": "derived_computation",
+        "error_family": "doc_ref_linking"
+      },
+      {
+        "index": 6,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D008",
+            "D007"
+          ],
+          "debit_account": "Accounts Receivable",
+          "credit_account": "Sales Revenue",
+          "amount": 33936.55,
+          "posting_date": "2024-12-23",
+          "label": "finished_goods_sale_sale"
+        },
+        "matched_predicted_index": 4,
+        "reasoning_type": "multi_doc_visible",
+        "error_family": "doc_ref_linking"
+      },
+      {
+        "index": 7,
+        "status": "exact",
+        "posting": {
+          "doc_refs": [
+            "D008",
+            "D007"
+          ],
+          "debit_account": "Cost of Goods Sold",
+          "credit_account": "Finished Goods Inventory",
+          "amount": 27164.44,
+          "posting_date": "2024-12-23",
+          "label": "finished_goods_sale_cogs"
+        },
+        "matched_predicted_index": 9,
+        "reasoning_type": "derived_computation",
+        "error_family": "exact"
+      },
+      {
+        "index": 8,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D008",
+            "D007"
+          ],
+          "debit_account": "Accounts Receivable",
+          "credit_account": "Sales Tax Payable",
+          "amount": 3393.66,
+          "posting_date": "2024-12-23",
+          "label": "finished_goods_sale_tax"
+        },
+        "matched_predicted_index": 5,
+        "reasoning_type": "multi_doc_visible",
+        "error_family": "doc_ref_linking"
+      },
+      {
+        "index": 9,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D009",
+            "D008"
+          ],
+          "debit_account": "Cash",
+          "credit_account": "Accounts Receivable",
+          "amount": 37330.21,
+          "posting_date": "2024-12-26",
+          "label": "customer_payment"
+        },
+        "matched_predicted_index": 11,
+        "reasoning_type": "multi_doc_visible",
+        "error_family": "doc_ref_linking"
+      },
+      {
+        "index": 10,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D010",
+            "D002"
+          ],
+          "debit_account": "Accounts Payable",
+          "credit_account": "Cash",
+          "amount": 10981.21,
+          "posting_date": "2024-12-25",
+          "label": "supplier_payment"
+        },
+        "matched_predicted_index": 10,
+        "reasoning_type": "multi_doc_visible",
+        "error_family": "doc_ref_linking"
+      },
+      {
+        "index": 11,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D011"
+          ],
+          "debit_account": "Salaries Expense",
+          "credit_account": "Cash",
+          "amount": 13942.24,
+          "posting_date": "2024-12-23",
+          "label": "payroll_gross"
+        },
+        "matched_predicted_index": 6,
+        "reasoning_type": "single_doc_visible",
+        "error_family": "doc_ref_linking"
+      },
+      {
+        "index": 12,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D011"
+          ],
+          "debit_account": "Payroll Tax Expense",
+          "credit_account": "Cash",
+          "amount": 1283.23,
+          "posting_date": "2024-12-23",
+          "label": "payroll_tax"
+        },
+        "matched_predicted_index": 7,
+        "reasoning_type": "single_doc_visible",
+        "error_family": "doc_ref_linking"
+      }
+    ],
+    "predicted_entries": [
+      {
+        "index": 0,
+        "status": "exact",
+        "posting": {
+          "doc_refs": [
+            "D002"
+          ],
+          "debit_account": "Raw Materials Inventory",
+          "credit_account": "Accounts Payable",
+          "amount": 9151.01,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": 0,
+        "error_family": "exact"
+      },
+      {
+        "index": 1,
+        "status": "exact",
+        "posting": {
+          "doc_refs": [
+            "D002"
+          ],
+          "debit_account": "Input Tax Receivable",
+          "credit_account": "Accounts Payable",
+          "amount": 1830.2,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": 1,
+        "error_family": "exact"
+      },
+      {
+        "index": 2,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D005",
+            "D012"
+          ],
+          "debit_account": "Work In Process",
+          "credit_account": "Cash",
+          "amount": 6350.48,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": 3,
+        "error_family": "exact"
+      },
+      {
+        "index": 3,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D003",
+            "D004"
+          ],
+          "debit_account": "Work In Process",
+          "credit_account": "Raw Materials Inventory",
+          "amount": 7020.4,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": 2,
+        "error_family": "exact"
+      },
+      {
+        "index": 4,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D008"
+          ],
+          "debit_account": "Accounts Receivable",
+          "credit_account": "Sales Revenue",
+          "amount": 33936.55,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": 6,
+        "error_family": "exact"
+      },
+      {
+        "index": 5,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D008"
+          ],
+          "debit_account": "Accounts Receivable",
+          "credit_account": "Sales Tax Payable",
+          "amount": 3393.66,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": 8,
+        "error_family": "exact"
+      },
+      {
+        "index": 6,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D011",
+            "D012"
+          ],
+          "debit_account": "Salaries Expense",
+          "credit_account": "Cash",
+          "amount": 13942.24,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": 11,
+        "error_family": "exact"
+      },
+      {
+        "index": 7,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D011",
+            "D012"
+          ],
+          "debit_account": "Payroll Tax Expense",
+          "credit_account": "Cash",
+          "amount": 1283.23,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": 12,
+        "error_family": "exact"
+      },
+      {
+        "index": 8,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D007"
+          ],
+          "debit_account": "Finished Goods Inventory",
+          "credit_account": "Work In Process",
+          "amount": 27164.44,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": 5,
+        "error_family": "exact"
+      },
+      {
+        "index": 9,
+        "status": "exact",
+        "posting": {
+          "doc_refs": [
+            "D007",
+            "D008"
+          ],
+          "debit_account": "Cost of Goods Sold",
+          "credit_account": "Finished Goods Inventory",
+          "amount": 27164.44,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": 7,
+        "error_family": "exact"
+      },
+      {
+        "index": 10,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D002",
+            "D010",
+            "D012"
+          ],
+          "debit_account": "Accounts Payable",
+          "credit_account": "Cash",
+          "amount": 10981.21,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": 10,
+        "error_family": "exact"
+      },
+      {
+        "index": 11,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D008",
+            "D009",
+            "D012"
+          ],
+          "debit_account": "Cash",
+          "credit_account": "Accounts Receivable",
+          "amount": 37330.21,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": 9,
+        "error_family": "exact"
+      },
+      {
+        "index": 12,
+        "status": "doc_refs_mismatch",
+        "posting": {
+          "doc_refs": [
+            "D006"
+          ],
+          "debit_account": "Work In Process",
+          "credit_account": "Accrued Expenses",
+          "amount": 13793.56,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": 4,
+        "error_family": "exact"
+      },
+      {
+        "index": 13,
+        "status": "extra",
+        "posting": {
+          "doc_refs": [
+            "D003",
+            "D005",
+            "D006",
+            "D007",
+            "D008",
+            "D011"
+          ],
+          "debit_account": "Retained Earnings",
+          "credit_account": "Cost of Goods Sold",
+          "amount": 27164.44,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": null,
+        "error_family": "extra_predicted_entry"
+      },
+      {
+        "index": 14,
+        "status": "extra",
+        "posting": {
+          "doc_refs": [
+            "D011"
+          ],
+          "debit_account": "Retained Earnings",
+          "credit_account": "Salaries Expense",
+          "amount": 13942.24,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": null,
+        "error_family": "extra_predicted_entry"
+      },
+      {
+        "index": 15,
+        "status": "extra",
+        "posting": {
+          "doc_refs": [
+            "D011"
+          ],
+          "debit_account": "Retained Earnings",
+          "credit_account": "Payroll Tax Expense",
+          "amount": 1283.23,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": null,
+        "error_family": "extra_predicted_entry"
+      },
+      {
+        "index": 16,
+        "status": "extra",
+        "posting": {
+          "doc_refs": [
+            "D008"
+          ],
+          "debit_account": "Sales Revenue",
+          "credit_account": "Retained Earnings",
+          "amount": 33936.55,
+          "posting_date": "",
+          "label": ""
+        },
+        "matched_expected_index": null,
+        "error_family": "extra_predicted_entry"
+      }
+    ],
+    "invalid_account_entries": []
+  }
+}

@@ -1,0 +1,612 @@
+You are given a packet of accounting documents for one reporting period.
+Read the documents, infer the journal entries, and produce the final balance sheet.
+Some packets may contain distractor documents, secondary copies, cancellation notes, statements, or other non-posting paperwork.
+A small number of packets may be internally inconsistent and cannot be reconciled into a sound answer.
+Some postings require multiple documents together, such as one payment applied across several invoices, inter-bank transfers, or internal reclassification memos.
+Some invoices and bills include indirect tax such as sales tax, VAT, or GST.
+Packets may contain country-specific tax rules, exemption certificates, and jurisdiction profiles.
+Packets may contain ASC 606 bundled contracts where invoice line items do not equal the accounting allocation.
+Packets may contain fixed asset disposals, deferred tax from book/tax depreciation differences, lease accounting, or lease modifications.
+Some documents may be denominated in a foreign currency while the final answer still needs to be expressed in the functional currency for the record.
+
+Rules:
+- Use only the allowed account names.
+- The opening trial balance is starting state only. Do not turn it into journal entries.
+- Do not use 'Opening Balance' as an account name.
+- Create entries only for period activity and period-end adjustments supported by the documents.
+- Some documents are support-only or distractors and should not create entries by themselves.
+- One payment document may settle multiple references, and some allocations may be only partial.
+- Some cash movements may be transfers between company-controlled bank accounts and should not create revenue or expense.
+- Some entries may be internal corrections or reclassifications with no external counterparty.
+- Do not fold indirect tax into revenue, inventory, or expense when the document shows tax separately.
+- US sales tax on purchases is embedded in the asset, inventory, or expense cost unless a visible support document says otherwise.
+- India GST uses CGST plus SGST for same-state transactions and IGST for different-state transactions.
+- Exemption certificates can override the default tax treatment when the certificate is valid for the counterparty and period.
+- For ASC 606 bundled contracts, use visible SSP rate cards and performance-obligation schedules; invoice line splits may differ from accounting allocation.
+- Implementation revenue is released on acceptance when an implementation acceptance memo supports it.
+- Platform or subscription revenue is released ratably only when the schedule supports the release amount.
+- For fixed asset disposals, compute net book value from original cost less accumulated depreciation, remove both cost and accumulated depreciation, and record proceeds plus gain or loss.
+- For deferred tax, use only visible book depreciation, tax depreciation, tax rates, and deferred tax rollforward support.
+- For leases, use visible lease agreements, amortization schedules, payment notices, and modification notices for ROU asset, liability, interest, principal, amortization, and remeasurement entries.
+- Use the exchange-rate evidence shown in the packet when a document is denominated in a foreign currency.
+- Use only visible rates, SSPs, tax rules, schedules, and support documents; do not invent missing exchange rates, tax rates, SSPs, lease rates, or assumptions.
+- Return all journal entries and the final balance sheet in the functional currency shown in the record context.
+- If the packet is internally inconsistent, set has_inconsistency to true, choose one or more values from inconsistency_codes, explain briefly in inconsistency_notes, and leave entries as [] and balance_sheet sections empty.
+- If has_inconsistency is true, inconsistency_codes must contain at least one key from the allowed list below.
+- If the packet is reconcilable, set has_inconsistency to false, set inconsistency_codes to [], and provide the full entries and final balance sheet.
+- Use only inconsistency codes from the allowed list below. Do not invent new codes.
+- Amounts must be JSON numbers, not strings, and must not contain thousands separators.
+- Do not round except to cents for final monetary amounts.
+- Return strict JSON only. Do not add markdown or prose.
+- The top-level JSON must have exactly these keys: has_inconsistency, inconsistency_codes, inconsistency_notes, entries, balance_sheet.
+- Each entry must have doc_refs, debit_account, credit_account, and amount.
+- doc_refs must list the document ids that support the posting.
+- If one posting depends on multiple documents, include all relevant document ids.
+- Use the document ids that are primary evidence for the posting; support-only docs may also be included when needed.
+- The final balance sheet must balance: assets = liabilities + equity.
+- The balance_sheet object must have exactly these keys: assets, liabilities, equity.
+
+Record context:
+- Record ID: Packet-A
+- Industry: manufacturing
+- Difficulty level: 3
+- Period: December 2024
+- Period start: 2024-12-01
+- Period end: 2024-12-31
+- Entity: Pioneer Retail Group
+- Document display currency: GBP (GBP )
+- Functional currency for the answer: GBP
+- Document date format: DD/MM/YYYY
+- Indirect tax regime for this packet: vat
+- Some packets may show ISO currency prefixes such as GBP or EUR instead of symbols like $ or £.
+
+Allowed account names:
+[
+  "Cash",
+  "Reserve Cash",
+  "Accounts Receivable",
+  "Raw Materials Inventory",
+  "Work In Process",
+  "Finished Goods Inventory",
+  "Equipment",
+  "Input Tax Receivable",
+  "Input CGST Receivable",
+  "Input SGST Receivable",
+  "Input IGST Receivable",
+  "Accumulated Depreciation",
+  "Accounts Payable",
+  "Accrued Expenses",
+  "Loans Payable",
+  "Notes Payable",
+  "Sales Tax Payable",
+  "CGST Payable",
+  "SGST Payable",
+  "IGST Payable",
+  "Share Capital",
+  "Retained Earnings",
+  "Sales Revenue",
+  "Cost of Goods Sold",
+  "Inventory Shrinkage Expense",
+  "Salaries Expense",
+  "Payroll Tax Expense",
+  "Depreciation Expense",
+  "Interest Expense",
+  "Foreign Exchange Gain",
+  "Foreign Exchange Loss"
+]
+
+Allowed inconsistency codes:
+{
+  "invoice_total_mismatch": "Invoice total does not match the visible line items.",
+  "bank_closing_mismatch": "Bank statement closing balance does not reconcile with the listed movements.",
+  "statement_balance_mismatch": "Statement closing balance does not reconcile with the listed open lines.",
+  "payment_allocation_mismatch": "Payment advice amount does not reconcile with the listed invoice allocations.",
+  "duplicate_reference_conflict": "Two documents show the same reference with conflicting totals or status.",
+  "schedule_rollforward_mismatch": "Schedule opening, additions, and releases do not roll forward to the stated ending balance.",
+  "inventory_rollforward_mismatch": "Inventory rollforward does not reconcile from opening through ending balance.",
+  "transfer_mismatch": "Inter-bank transfer support does not reconcile between the advice and bank evidence.",
+  "reclassification_support_mismatch": "Correction memo details do not reconcile with the linked original posting support.",
+  "tax_total_mismatch": "Subtotal, indirect tax, and total do not reconcile on the document.",
+  "tax_rate_mismatch": "Shown indirect tax amount does not reconcile with the shown tax rate and basis.",
+  "input_tax_mismatch": "Recoverable input tax fields do not reconcile with the underlying bill amounts.",
+  "jurisdiction_tax_mismatch": "Jurisdiction-specific tax treatment does not reconcile with the applicable support documents.",
+  "tax_exemption_conflict": "Tax exemption certificate evidence conflicts with the invoice tax treatment.",
+  "ssp_allocation_mismatch": "ASC 606 allocation does not reconcile transaction price to standalone selling prices.",
+  "performance_obligation_release_mismatch": "Performance obligation release evidence does not reconcile to the recognition schedule.",
+  "asset_disposal_mismatch": "Fixed asset disposal support does not reconcile cost, accumulated depreciation, NBV, proceeds, and gain or loss.",
+  "deferred_tax_rollforward_mismatch": "Deferred tax rollforward does not reconcile the opening liability, current movement, and ending liability.",
+  "lease_schedule_mismatch": "Lease amortization schedule does not reconcile payment, interest, principal, and ending liability.",
+  "lease_remeasurement_mismatch": "Lease modification support does not reconcile liability remeasurement and equal ROU asset adjustment.",
+  "exchange_rate_mismatch": "Exchange-rate support does not reconcile the foreign amount into the stated functional amount.",
+  "fx_settlement_mismatch": "Foreign-currency settlement support does not reconcile booked amount, paid amount, and FX difference.",
+  "remeasurement_mismatch": "Closing-rate remeasurement does not reconcile the open foreign balance to the stated functional amount."
+}
+
+Output JSON shape:
+{
+  "has_inconsistency": false,
+  "inconsistency_codes": [],
+  "inconsistency_notes": [],
+  "entries": [
+    {
+      "doc_refs": ["D003"],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Service Revenue",
+      "amount": 1250.0
+    }
+  ],
+  "balance_sheet": {
+    "assets": {},
+    "liabilities": {},
+    "equity": {}
+  }
+}
+
+Example for an inconsistent packet:
+{
+  "has_inconsistency": true,
+  "inconsistency_codes": ["bank_closing_mismatch"],
+  "inconsistency_notes": ["Bank closing balance does not tie to the listed statement rows."],
+  "entries": [],
+  "balance_sheet": {
+    "assets": {},
+    "liabilities": {},
+    "equity": {}
+  }
+}
+
+Documents:
+
+Document ID: D001
+Document Type: opening_trial_balance
+Document Title: Opening Trial Balance
+Document OCR Text:
+OPENING TRIAL BALANCE
+=====================
+
+Summary
+-------
+Statement Date: 01/12/2024
+Prepared By: Synthetic finance engine
+
+Account Lines
+-------------
+Accounts:
+  - Section assets | Account Cash | Amount GBP 61,393.58
+  - Section assets | Account Raw Materials Inventory | Amount GBP 17,918.21
+  - Section assets | Account Work In Process | Amount GBP 16,522.52
+  - Section assets | Account Finished Goods Inventory | Amount GBP 26,747.81
+  - Section assets | Account Accounts Receivable | Amount GBP 8,653.02
+  - Section liabilities | Account Accounts Payable | Amount GBP 13,683.84
+  - Section liabilities | Account Accrued Expenses | Amount GBP 2,217.84
+  - Section equity | Account Retained Earnings | Amount GBP 14,930.90
+  - Section equity | Account Share Capital | Amount GBP 100,402.56
+
+Notes
+-----
+Opening balances are source inputs and should tie to the rest of the packet.
+
+Document ID: D002
+Document Type: supplier_invoice
+Document Title: Supplier Invoice
+Document OCR Text:
+SUPPLIER INVOICE
+================
+
+From
+----
+Pioneer Retail Group
+14 King Street, Pune
+Document Date: 08/12/2024
+
+To
+--
+Meridian Support LLP
+Vendor remittance address on file
+
+Reference Box
+-------------
+Document ID: D002
+Document Type: supplier_invoice
+Period: December 2024
+
+Terms
+-----
+Due Date: 22/12/2024
+
+Supplier Header
+---------------
+Supplier: Meridian Support LLP
+Currency: GBP
+
+Supplier Bill Details
+---------------------
+Invoice Number: MAT-0001
+Due Date: 22/12/2024
+Subtotal: GBP 9,151.01
+Tax Label: VAT
+Tax Rate: 20.00%
+Tax Amount: GBP 1,830.20
+Total: GBP 10,981.21
+
+Supplier Bill Lines
+-------------------
+Lines:
+  - Description Control boards | Quantity 253 | Unit Cost GBP 36.17 | Amount GBP 9,151.01
+
+Footer
+------
+Generated for synthetic accounting research use.
+Page marker: D002
+
+Document ID: D005
+Document Type: direct_labor_record
+Document Title: Direct Labor Record
+Document OCR Text:
+DIRECT LABOR RECORD
+===================
+
+From
+----
+Pioneer Retail Group
+14 King Street, Pune
+Date: 15/12/2024
+
+Reference Box
+-------------
+Document ID: D005
+Document Type: direct_labor_record
+Period: December 2024
+
+Labor Summary
+-------------
+Batch ID: BATCH-0001
+Product: Retail Display
+Planned Units: 56
+Labor Value: GBP 6,350.48
+Labor Cash Paid: GBP 6,350.48
+
+Footer
+------
+Internal document packet copy.
+Page marker: D005
+
+Document ID: D003
+Document Type: material_requisition_slip
+Document Title: Material Requisition Slip
+Document OCR Text:
+MATERIAL REQUISITION SLIP
+=========================
+
+From
+----
+Pioneer Retail Group
+14 King Street, Pune
+Date: 16/12/2024
+
+Reference Box
+-------------
+Document ID: D003
+Document Type: material_requisition_slip
+Period: December 2024
+
+Material Issue
+--------------
+Slip Number: REQ-0001
+Batch ID: BATCH-0001
+Material: Control boards
+Quantity Issued: 194
+Issue Value: GBP 7,020.40
+Warehouse: Plant Floor Store
+
+Footer
+------
+Internal document packet copy.
+Page marker: D003
+
+Document ID: D004
+Document Type: production_batch_sheet
+Document Title: Production Batch Sheet
+Document OCR Text:
+PRODUCTION BATCH SHEET
+======================
+
+From
+----
+Pioneer Retail Group
+14 King Street, Pune
+Date: 16/12/2024
+
+Reference Box
+-------------
+Document ID: D004
+Document Type: production_batch_sheet
+Period: December 2024
+
+Batch Summary
+-------------
+Batch ID: BATCH-0001
+Product: Retail Display
+Planned Units: 66
+Material Value: GBP 7,020.40
+Labor Value: GBP 0.00
+Overhead Value: GBP 0.00
+
+Footer
+------
+Internal document packet copy.
+Page marker: D004
+
+Document ID: D008
+Document Type: customer_invoice
+Document Title: Customer Invoice
+Document OCR Text:
+CUSTOMER INVOICE
+================
+
+From
+----
+Pioneer Retail Group
+14 King Street, Pune
+Document Date: 23/12/2024
+
+To
+--
+Oak Harbor Foods
+Customer account on file
+
+Reference Box
+-------------
+Document ID: D008
+Document Type: customer_invoice
+Period: December 2024
+Contract Ref: FGT-0001
+
+Terms
+-----
+Due Date: 05/01/2025
+
+Parties
+-------
+Customer: Oak Harbor Foods
+Contract Ref: FGT-0001
+Currency: GBP
+
+Invoice Details
+---------------
+Invoice Number: FGINV-0001
+Due Date: 05/01/2025
+Subtotal: GBP 33,936.55
+Tax Label: VAT
+Tax Rate: 10.00%
+Tax Amount: GBP 3,393.66
+Total: GBP 37,330.21
+
+Line Items
+----------
+Items:
+  - Description Retail Display | Amount GBP 33,936.55
+
+Footer
+------
+Generated for synthetic accounting research use.
+Page marker: D008
+
+Document ID: D011
+Document Type: payroll_summary
+Document Title: Payroll Summary
+Document OCR Text:
+PAYROLL SUMMARY
+===============
+
+From
+----
+Pioneer Retail Group
+14 King Street, Pune
+Date: 23/12/2024
+
+Payroll Summary
+---------------
+Run Number: PAYRUN-0001
+Pay Period: December 2024
+Headcount: 3
+Gross Pay: GBP 13,942.24
+Employer Tax: 1,283.23
+Cash Outflow: GBP 15,225.47
+
+Footer
+------
+Internal document packet copy.
+Page marker: D011
+
+Document ID: D007
+Document Type: finished_goods_transfer_note
+Document Title: Finished Goods Transfer Note
+Document OCR Text:
+FINISHED GOODS TRANSFER NOTE
+============================
+
+From
+----
+Pioneer Retail Group
+14 King Street, Pune
+Date: 24/12/2024
+
+Reference Box
+-------------
+Document ID: D007
+Document Type: finished_goods_transfer_note
+Period: December 2024
+
+Transfer Summary
+----------------
+Transfer Number: FGT-0001
+Batch ID: BATCH-0001
+Product: Retail Display
+Units Completed: 33
+Transfer Value: GBP 27,164.44
+
+Footer
+------
+Internal document packet copy.
+Page marker: D007
+
+Document ID: D010
+Document Type: payment_advice
+Document Title: Payment Advice
+Document OCR Text:
+PAYMENT ADVICE
+==============
+
+From
+----
+Pioneer Retail Group
+14 King Street, Pune
+Date: 25/12/2024
+
+To
+--
+Meridian Support LLP
+
+Reference Box
+-------------
+Document ID: D010
+Document Type: payment_advice
+Period: December 2024
+Reference: MAT-0001
+
+Payment Details
+---------------
+Advice Number: PAY-0002
+Counterparty: Meridian Support LLP
+Amount: GBP 10,981.21
+Reference: MAT-0001
+Payment Method: ACH
+Payment For: Supplier settlement
+
+Footer
+------
+Internal document packet copy.
+Page marker: D010
+
+Document ID: D009
+Document Type: payment_advice
+Document Title: Payment Advice
+Document OCR Text:
+PAYMENT ADVICE
+==============
+
+From
+----
+Pioneer Retail Group
+14 King Street, Pune
+Document Date: 26/12/2024
+
+To
+--
+Oak Harbor Foods
+
+Reference Box
+-------------
+Document ID: D009
+Document Type: payment_advice
+Period: December 2024
+Reference: FGINV-0001
+
+Payment Details
+---------------
+Advice Number: PAY-0001
+Counterparty: Oak Harbor Foods
+Amount: GBP 37,330.21
+Reference: FGINV-0001
+Payment Method: Bank transfer
+Payment For: Customer settlement
+
+Footer
+------
+Generated for synthetic accounting research use.
+Page marker: D009
+
+Document ID: D006
+Document Type: overhead_accrual_memo
+Document Title: Overhead Accrual Memo
+Document OCR Text:
+OVERHEAD ACCRUAL MEMO
+=====================
+
+From
+----
+Pioneer Retail Group
+14 King Street, Pune
+Document Date: 28/12/2024
+
+Reference Box
+-------------
+Document ID: D006
+Document Type: overhead_accrual_memo
+Period: December 2024
+
+Overhead Summary
+----------------
+Batch ID: BATCH-0001
+Product: Retail Display
+Planned Units: 45
+Overhead Value: GBP 13,793.56
+Accrued Overhead: GBP 13,793.56
+
+Explanation
+-----------
+Narrative: Factory overhead incurred this period has been accrued into work in process.
+
+Footer
+------
+Generated for synthetic accounting research use.
+Page marker: D006
+
+Document ID: D012
+Document Type: bank_statement
+Document Title: Bank Statement
+Document OCR Text:
+BANK STATEMENT
+==============
+
+From
+----
+Pioneer Retail Group
+14 King Street, Pune
+Date: 31/12/2024
+
+Reference Box
+-------------
+Document ID: D012
+Document Type: bank_statement
+Period: December 2024
+
+Account Summary
+---------------
+Account Name: Operating Account
+Account Number: 1002-0092
+Statement Currency: GBP
+Opening Balance: GBP 61,393.58
+Closing Balance: GBP 66,166.63
+
+Statement Rows
+--------------
+Rows:
+  - Date 15/12/2024 | Description Direct labor BATCH-0001 | Amount GBP -6,350.48 | Running 
+Balance GBP 55,043.10
+  - Date 23/12/2024 | Description Payroll PAYRUN-0001 | Amount GBP -15,225.47 | Running 
+Balance GBP 39,817.63
+  - Date 25/12/2024 | Description Supplier settlement MAT-0001 | Amount GBP -10,981.21 | 
+Running Balance GBP 28,836.42
+  - Date 26/12/2024 | Description Customer settlement FGINV-0001 | Amount GBP 37,330.21 | 
+Running Balance GBP 66,166.63
+
+Notes
+-----
+Generated from the internal cash ledger so that every listed movement is consistent.
+
+Footer
+------
+Internal document packet copy.
+Page marker: D012

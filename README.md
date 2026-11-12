@@ -198,3 +198,7 @@ ashare-evidence-agent/
 - [执行验收记录](docs/testing_report.md)
 
 研究参数是首版可复现默认值，不是已经优化的金融配置。真实市场实验应先冻结股票池、数据口径、训练窗口、试验矩阵和成本，再报告概率覆盖率、校准、风险收益与失败样本；具体实施和未验证功能见 V0.3 的阶段边界。
+
+## 金融对账实验
+
+[FinBalance 完整单据包、网页版 ChatGPT 基线与百分制评分规范](examples/finbalance_baseline/README.md)

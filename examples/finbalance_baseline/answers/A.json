@@ -1,0 +1,176 @@
+{
+  "has_inconsistency": false,
+  "inconsistency_codes": [],
+  "inconsistency_notes": [],
+  "entries": [
+    {
+      "doc_refs": [
+        "D002"
+      ],
+      "debit_account": "Raw Materials Inventory",
+      "credit_account": "Accounts Payable",
+      "amount": 9151.01
+    },
+    {
+      "doc_refs": [
+        "D002"
+      ],
+      "debit_account": "Input Tax Receivable",
+      "credit_account": "Accounts Payable",
+      "amount": 1830.2
+    },
+    {
+      "doc_refs": [
+        "D005",
+        "D012"
+      ],
+      "debit_account": "Work In Process",
+      "credit_account": "Cash",
+      "amount": 6350.48
+    },
+    {
+      "doc_refs": [
+        "D003",
+        "D004"
+      ],
+      "debit_account": "Work In Process",
+      "credit_account": "Raw Materials Inventory",
+      "amount": 7020.4
+    },
+    {
+      "doc_refs": [
+        "D008"
+      ],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Sales Revenue",
+      "amount": 33936.55
+    },
+    {
+      "doc_refs": [
+        "D008"
+      ],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Sales Tax Payable",
+      "amount": 3393.66
+    },
+    {
+      "doc_refs": [
+        "D011",
+        "D012"
+      ],
+      "debit_account": "Salaries Expense",
+      "credit_account": "Cash",
+      "amount": 13942.24
+    },
+    {
+      "doc_refs": [
+        "D011",
+        "D012"
+      ],
+      "debit_account": "Payroll Tax Expense",
+      "credit_account": "Cash",
+      "amount": 1283.23
+    },
+    {
+      "doc_refs": [
+        "D007"
+      ],
+      "debit_account": "Finished Goods Inventory",
+      "credit_account": "Work In Process",
+      "amount": 27164.44
+    },
+    {
+      "doc_refs": [
+        "D007",
+        "D008"
+      ],
+      "debit_account": "Cost of Goods Sold",
+      "credit_account": "Finished Goods Inventory",
+      "amount": 27164.44
+    },
+    {
+      "doc_refs": [
+        "D002",
+        "D010",
+        "D012"
+      ],
+      "debit_account": "Accounts Payable",
+      "credit_account": "Cash",
+      "amount": 10981.21
+    },
+    {
+      "doc_refs": [
+        "D008",
+        "D009",
+        "D012"
+      ],
+      "debit_account": "Cash",
+      "credit_account": "Accounts Receivable",
+      "amount": 37330.21
+    },
+    {
+      "doc_refs": [
+        "D006"
+      ],
+      "debit_account": "Work In Process",
+      "credit_account": "Accrued Expenses",
+      "amount": 13793.56
+    },
+    {
+      "doc_refs": [
+        "D003",
+        "D005",
+        "D006",
+        "D007",
+        "D008",
+        "D011"
+      ],
+      "debit_account": "Retained Earnings",
+      "credit_account": "Cost of Goods Sold",
+      "amount": 27164.44
+    },
+    {
+      "doc_refs": [
+        "D011"
+      ],
+      "debit_account": "Retained Earnings",
+      "credit_account": "Salaries Expense",
+      "amount": 13942.24
+    },
+    {
+      "doc_refs": [
+        "D011"
+      ],
+      "debit_account": "Retained Earnings",
+      "credit_account": "Payroll Tax Expense",
+      "amount": 1283.23
+    },
+    {
+      "doc_refs": [
+        "D008"
+      ],
+      "debit_account": "Sales Revenue",
+      "credit_account": "Retained Earnings",
+      "amount": 33936.55
+    }
+  ],
+  "balance_sheet": {
+    "assets": {
+      "Cash": 66166.63,
+      "Accounts Receivable": 8653.02,
+      "Raw Materials Inventory": 20048.82,
+      "Work In Process": 16522.52,
+      "Finished Goods Inventory": 26747.81,
+      "Input Tax Receivable": 1830.2
+    },
+    "liabilities": {
+      "Accounts Payable": 13683.84,
+      "Accrued Expenses": 16011.4,
+      "Sales Tax Payable": 3393.66
+    },
+    "equity": {
+      "Share Capital": 100402.56,
+      "Retained Earnings": 6477.54
+    }
+  }
+}

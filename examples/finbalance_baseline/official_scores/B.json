@@ -1,0 +1,77 @@
+{
+  "metrics": {
+    "parse_success": true,
+    "expected_inconsistency": true,
+    "inconsistency_flag_matches": true,
+    "inconsistency_code_matches": true,
+    "inconsistency_empty_answer": true,
+    "journal_entries_matched": false,
+    "journal_entries_accounting_matched": false,
+    "final_balance_sheet_matches": false,
+    "final_balance_sheet_and_journal_entries_match": false,
+    "final_journal_entries_match": false,
+    "final_journal_entries_match_no_doc_refs": false,
+    "entries_correct_but_final_balance_sheet_wrong": false,
+    "entries_accounting_correct_but_doc_refs_wrong": false,
+    "predicted_balance_sheet_matches_reconstructed_balance_sheet": false,
+    "predicted_entries_reconstruct_correct_final_balance_sheet": false,
+    "false_inconsistency_alarm": false,
+    "missed_inconsistency": false,
+    "predicted_balance_sheet_balanced": true,
+    "reconstructed_balance_sheet_balanced": true,
+    "exact_entry_match_count": 0,
+    "doc_refs_mismatch_count": 0,
+    "wrong_amount_count": 0,
+    "wrong_account_count": 0,
+    "missing_entry_count": 0,
+    "extra_entry_count": 0,
+    "expected_entry_count": 0,
+    "predicted_entry_count": 0,
+    "invalid_account_entry_count": 0,
+    "invalid_accounts": [],
+    "entry_exact_posting_rate": 0.0,
+    "entry_accounting_posting_rate": 0.0
+  },
+  "parsed_submission": {
+    "has_inconsistency": true,
+    "inconsistency_codes": [
+      "payment_allocation_mismatch"
+    ],
+    "inconsistency_notes": [
+      "D016 states a combined payment of $23,986.29, but its three invoice allocations total $24,608.26 ($7,912.65 + $11,011.42 + $5,684.19), exceeding the stated payment by $621.97. D021 confirms a bank receipt of $24,608.26 for PAY-0003, which matches the allocations but conflicts with the payment advice amount. The packet cannot be reconciled without resolving this discrepancy."
+    ],
+    "entries": [],
+    "balance_sheet": {
+      "assets": {},
+      "liabilities": {},
+      "equity": {}
+    }
+  },
+  "reconstructed_balance_sheet": {
+    "assets": {
+      "Cash": 50804.14,
+      "Accounts Receivable": 4636.34,
+      "Prepaid Rent": 1966.95,
+      "Prepaid Insurance": 1681.97,
+      "Office Supplies": 495.58
+    },
+    "liabilities": {
+      "Accounts Payable": 2613.05,
+      "Accrued Expenses": 669.1,
+      "Unearned Revenue": 1189.91
+    },
+    "equity": {
+      "Retained Earnings": 3034.44,
+      "Owner's Equity": 52078.48
+    },
+    "total_assets": 59584.98,
+    "total_liabilities": 4472.06,
+    "total_equity": 55112.92,
+    "balanced": true
+  },
+  "entry_diagnostics": {
+    "expected_entries": [],
+    "predicted_entries": [],
+    "invalid_account_entries": []
+  }
+}

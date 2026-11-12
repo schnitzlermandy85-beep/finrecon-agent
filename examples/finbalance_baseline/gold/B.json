@@ -1,0 +1,21 @@
+{
+  "record_id": "COV_NEG_00_PAYMENT_ALLOCATION_MISMATCH",
+  "expected_entries": [],
+  "expected_balance_sheet": {
+    "date": "2025-06-30",
+    "assets": {},
+    "liabilities": {},
+    "equity": {},
+    "total_assets": 0.0,
+    "total_liabilities": 0.0,
+    "total_equity": 0.0,
+    "balanced": true
+  },
+  "expected_inconsistency": true,
+  "expected_inconsistency_codes": [
+    "payment_allocation_mismatch"
+  ],
+  "inconsistency_reasons": [
+    "Payment advice amount does not reconcile with the listed invoice allocations."
+  ]
+}

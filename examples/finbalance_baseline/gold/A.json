@@ -1,0 +1,172 @@
+{
+  "record_id": "COV_MAN_M3_0092",
+  "expected_entries": [
+    {
+      "doc_refs": [
+        "D002"
+      ],
+      "debit_account": "Raw Materials Inventory",
+      "credit_account": "Accounts Payable",
+      "amount": 9151.01,
+      "posting_date": "2024-12-08",
+      "label": "raw_material_purchase"
+    },
+    {
+      "doc_refs": [
+        "D002"
+      ],
+      "debit_account": "Input Tax Receivable",
+      "credit_account": "Accounts Payable",
+      "amount": 1830.2,
+      "posting_date": "2024-12-08",
+      "label": "raw_material_purchase_tax"
+    },
+    {
+      "doc_refs": [
+        "D003",
+        "D004",
+        "D002"
+      ],
+      "debit_account": "Work In Process",
+      "credit_account": "Raw Materials Inventory",
+      "amount": 7020.4,
+      "posting_date": "2024-12-16",
+      "label": "material_issue"
+    },
+    {
+      "doc_refs": [
+        "D005",
+        "D004"
+      ],
+      "debit_account": "Work In Process",
+      "credit_account": "Cash",
+      "amount": 6350.48,
+      "posting_date": "2024-12-15",
+      "label": "direct_labor_labor"
+    },
+    {
+      "doc_refs": [
+        "D006",
+        "D004"
+      ],
+      "debit_account": "Work In Process",
+      "credit_account": "Accrued Expenses",
+      "amount": 13793.56,
+      "posting_date": "2024-12-28",
+      "label": "overhead_accrual_overhead"
+    },
+    {
+      "doc_refs": [
+        "D007",
+        "D004"
+      ],
+      "debit_account": "Finished Goods Inventory",
+      "credit_account": "Work In Process",
+      "amount": 27164.44,
+      "posting_date": "2024-12-24",
+      "label": "finished_goods_transfer"
+    },
+    {
+      "doc_refs": [
+        "D008",
+        "D007"
+      ],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Sales Revenue",
+      "amount": 33936.55,
+      "posting_date": "2024-12-23",
+      "label": "finished_goods_sale_sale"
+    },
+    {
+      "doc_refs": [
+        "D008",
+        "D007"
+      ],
+      "debit_account": "Cost of Goods Sold",
+      "credit_account": "Finished Goods Inventory",
+      "amount": 27164.44,
+      "posting_date": "2024-12-23",
+      "label": "finished_goods_sale_cogs"
+    },
+    {
+      "doc_refs": [
+        "D008",
+        "D007"
+      ],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Sales Tax Payable",
+      "amount": 3393.66,
+      "posting_date": "2024-12-23",
+      "label": "finished_goods_sale_tax"
+    },
+    {
+      "doc_refs": [
+        "D009",
+        "D008"
+      ],
+      "debit_account": "Cash",
+      "credit_account": "Accounts Receivable",
+      "amount": 37330.21,
+      "posting_date": "2024-12-26",
+      "label": "customer_payment"
+    },
+    {
+      "doc_refs": [
+        "D010",
+        "D002"
+      ],
+      "debit_account": "Accounts Payable",
+      "credit_account": "Cash",
+      "amount": 10981.21,
+      "posting_date": "2024-12-25",
+      "label": "supplier_payment"
+    },
+    {
+      "doc_refs": [
+        "D011"
+      ],
+      "debit_account": "Salaries Expense",
+      "credit_account": "Cash",
+      "amount": 13942.24,
+      "posting_date": "2024-12-23",
+      "label": "payroll_gross"
+    },
+    {
+      "doc_refs": [
+        "D011"
+      ],
+      "debit_account": "Payroll Tax Expense",
+      "credit_account": "Cash",
+      "amount": 1283.23,
+      "posting_date": "2024-12-23",
+      "label": "payroll_tax"
+    }
+  ],
+  "expected_balance_sheet": {
+    "date": "2024-12-31",
+    "assets": {
+      "Cash": 66166.63,
+      "Raw Materials Inventory": 20048.82,
+      "Work In Process": 16522.52,
+      "Finished Goods Inventory": 26747.81,
+      "Accounts Receivable": 8653.02,
+      "Input Tax Receivable": 1830.2
+    },
+    "liabilities": {
+      "Accounts Payable": 13683.84,
+      "Accrued Expenses": 16011.4,
+      "Sales Tax Payable": 3393.66
+    },
+    "equity": {
+      "Retained Earnings": 6477.54,
+      "Share Capital": 100402.56
+    },
+    "total_assets": 139969.0,
+    "total_liabilities": 33088.9,
+    "total_equity": 106880.1,
+    "balanced": true
+  },
+  "expected_inconsistency": false,
+  "expected_inconsistency_codes": [],
+  "inconsistency_reasons": []
+}

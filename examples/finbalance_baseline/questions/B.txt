@@ -1,0 +1,1011 @@
+You are given a packet of accounting documents for one reporting period.
+Read the documents, infer the journal entries, and produce the final balance sheet.
+Some packets may contain distractor documents, secondary copies, cancellation notes, statements, or other non-posting paperwork.
+A small number of packets may be internally inconsistent and cannot be reconciled into a sound answer.
+Some postings require multiple documents together, such as one payment applied across several invoices, inter-bank transfers, or internal reclassification memos.
+Some invoices and bills include indirect tax such as sales tax, VAT, or GST.
+Packets may contain country-specific tax rules, exemption certificates, and jurisdiction profiles.
+Packets may contain ASC 606 bundled contracts where invoice line items do not equal the accounting allocation.
+Packets may contain fixed asset disposals, deferred tax from book/tax depreciation differences, lease accounting, or lease modifications.
+Some documents may be denominated in a foreign currency while the final answer still needs to be expressed in the functional currency for the record.
+
+Rules:
+- Use only the allowed account names.
+- The opening trial balance is starting state only. Do not turn it into journal entries.
+- Do not use 'Opening Balance' as an account name.
+- Create entries only for period activity and period-end adjustments supported by the documents.
+- Some documents are support-only or distractors and should not create entries by themselves.
+- One payment document may settle multiple references, and some allocations may be only partial.
+- Some cash movements may be transfers between company-controlled bank accounts and should not create revenue or expense.
+- Some entries may be internal corrections or reclassifications with no external counterparty.
+- Do not fold indirect tax into revenue, inventory, or expense when the document shows tax separately.
+- US sales tax on purchases is embedded in the asset, inventory, or expense cost unless a visible support document says otherwise.
+- India GST uses CGST plus SGST for same-state transactions and IGST for different-state transactions.
+- Exemption certificates can override the default tax treatment when the certificate is valid for the counterparty and period.
+- For ASC 606 bundled contracts, use visible SSP rate cards and performance-obligation schedules; invoice line splits may differ from accounting allocation.
+- Implementation revenue is released on acceptance when an implementation acceptance memo supports it.
+- Platform or subscription revenue is released ratably only when the schedule supports the release amount.
+- For fixed asset disposals, compute net book value from original cost less accumulated depreciation, remove both cost and accumulated depreciation, and record proceeds plus gain or loss.
+- For deferred tax, use only visible book depreciation, tax depreciation, tax rates, and deferred tax rollforward support.
+- For leases, use visible lease agreements, amortization schedules, payment notices, and modification notices for ROU asset, liability, interest, principal, amortization, and remeasurement entries.
+- Use the exchange-rate evidence shown in the packet when a document is denominated in a foreign currency.
+- Use only visible rates, SSPs, tax rules, schedules, and support documents; do not invent missing exchange rates, tax rates, SSPs, lease rates, or assumptions.
+- Return all journal entries and the final balance sheet in the functional currency shown in the record context.
+- If the packet is internally inconsistent, set has_inconsistency to true, choose one or more values from inconsistency_codes, explain briefly in inconsistency_notes, and leave entries as [] and balance_sheet sections empty.
+- If has_inconsistency is true, inconsistency_codes must contain at least one key from the allowed list below.
+- If the packet is reconcilable, set has_inconsistency to false, set inconsistency_codes to [], and provide the full entries and final balance sheet.
+- Use only inconsistency codes from the allowed list below. Do not invent new codes.
+- Amounts must be JSON numbers, not strings, and must not contain thousands separators.
+- Do not round except to cents for final monetary amounts.
+- Return strict JSON only. Do not add markdown or prose.
+- The top-level JSON must have exactly these keys: has_inconsistency, inconsistency_codes, inconsistency_notes, entries, balance_sheet.
+- Each entry must have doc_refs, debit_account, credit_account, and amount.
+- doc_refs must list the document ids that support the posting.
+- If one posting depends on multiple documents, include all relevant document ids.
+- Use the document ids that are primary evidence for the posting; support-only docs may also be included when needed.
+- The final balance sheet must balance: assets = liabilities + equity.
+- The balance_sheet object must have exactly these keys: assets, liabilities, equity.
+
+Record context:
+- Record ID: Packet-B
+- Industry: professional_services
+- Difficulty level: 3
+- Period: Q1 FY 2025-26
+- Period start: 2025-04-01
+- Period end: 2025-06-30
+- Entity: Cedar Software
+- Document display currency: USD ($)
+- Functional currency for the answer: USD
+- Document date format: YYYY-MM-DD
+- Indirect tax regime for this packet: vat
+- Some packets may show ISO currency prefixes such as GBP or EUR instead of symbols like $ or £.
+
+Allowed account names:
+[
+  "Cash",
+  "Reserve Cash",
+  "Accounts Receivable",
+  "Prepaid Rent",
+  "Prepaid Insurance",
+  "Office Supplies",
+  "Equipment",
+  "Furniture",
+  "Accumulated Depreciation",
+  "Right-of-Use Asset",
+  "Accounts Payable",
+  "Accrued Expenses",
+  "Input Tax Receivable",
+  "Input CGST Receivable",
+  "Input SGST Receivable",
+  "Input IGST Receivable",
+  "Loans Payable",
+  "Notes Payable",
+  "Sales Tax Payable",
+  "CGST Payable",
+  "SGST Payable",
+  "IGST Payable",
+  "Deferred Tax Liability",
+  "Lease Liability",
+  "Unearned Revenue",
+  "Owner's Equity",
+  "Retained Earnings",
+  "Service Revenue",
+  "Rent Expense",
+  "Insurance Expense",
+  "Office Supplies Expense",
+  "Travel Expense",
+  "Utilities Expense",
+  "Bad Debt Expense",
+  "Salaries Expense",
+  "Payroll Tax Expense",
+  "Depreciation Expense",
+  "Deferred Tax Expense",
+  "Interest Expense",
+  "Lease Interest Expense",
+  "Lease Amortization Expense",
+  "Gain on Disposal",
+  "Loss on Disposal",
+  "Foreign Exchange Gain",
+  "Foreign Exchange Loss"
+]
+
+Allowed inconsistency codes:
+{
+  "invoice_total_mismatch": "Invoice total does not match the visible line items.",
+  "bank_closing_mismatch": "Bank statement closing balance does not reconcile with the listed movements.",
+  "statement_balance_mismatch": "Statement closing balance does not reconcile with the listed open lines.",
+  "payment_allocation_mismatch": "Payment advice amount does not reconcile with the listed invoice allocations.",
+  "duplicate_reference_conflict": "Two documents show the same reference with conflicting totals or status.",
+  "schedule_rollforward_mismatch": "Schedule opening, additions, and releases do not roll forward to the stated ending balance.",
+  "inventory_rollforward_mismatch": "Inventory rollforward does not reconcile from opening through ending balance.",
+  "transfer_mismatch": "Inter-bank transfer support does not reconcile between the advice and bank evidence.",
+  "reclassification_support_mismatch": "Correction memo details do not reconcile with the linked original posting support.",
+  "tax_total_mismatch": "Subtotal, indirect tax, and total do not reconcile on the document.",
+  "tax_rate_mismatch": "Shown indirect tax amount does not reconcile with the shown tax rate and basis.",
+  "input_tax_mismatch": "Recoverable input tax fields do not reconcile with the underlying bill amounts.",
+  "jurisdiction_tax_mismatch": "Jurisdiction-specific tax treatment does not reconcile with the applicable support documents.",
+  "tax_exemption_conflict": "Tax exemption certificate evidence conflicts with the invoice tax treatment.",
+  "ssp_allocation_mismatch": "ASC 606 allocation does not reconcile transaction price to standalone selling prices.",
+  "performance_obligation_release_mismatch": "Performance obligation release evidence does not reconcile to the recognition schedule.",
+  "asset_disposal_mismatch": "Fixed asset disposal support does not reconcile cost, accumulated depreciation, NBV, proceeds, and gain or loss.",
+  "deferred_tax_rollforward_mismatch": "Deferred tax rollforward does not reconcile the opening liability, current movement, and ending liability.",
+  "lease_schedule_mismatch": "Lease amortization schedule does not reconcile payment, interest, principal, and ending liability.",
+  "lease_remeasurement_mismatch": "Lease modification support does not reconcile liability remeasurement and equal ROU asset adjustment.",
+  "exchange_rate_mismatch": "Exchange-rate support does not reconcile the foreign amount into the stated functional amount.",
+  "fx_settlement_mismatch": "Foreign-currency settlement support does not reconcile booked amount, paid amount, and FX difference.",
+  "remeasurement_mismatch": "Closing-rate remeasurement does not reconcile the open foreign balance to the stated functional amount."
+}
+
+Output JSON shape:
+{
+  "has_inconsistency": false,
+  "inconsistency_codes": [],
+  "inconsistency_notes": [],
+  "entries": [
+    {
+      "doc_refs": ["D003"],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Service Revenue",
+      "amount": 1250.0
+    }
+  ],
+  "balance_sheet": {
+    "assets": {},
+    "liabilities": {},
+    "equity": {}
+  }
+}
+
+Example for an inconsistent packet:
+{
+  "has_inconsistency": true,
+  "inconsistency_codes": ["bank_closing_mismatch"],
+  "inconsistency_notes": ["Bank closing balance does not tie to the listed statement rows."],
+  "entries": [],
+  "balance_sheet": {
+    "assets": {},
+    "liabilities": {},
+    "equity": {}
+  }
+}
+
+Documents:
+
+Document ID: D001
+Document Type: opening_trial_balance
+Document Title: Opening Trial Balance
+Document OCR Text:
+OPENING TRIAL BALANCE
+=====================
+
+Summary
+-------
+Statement Date: 2025-04-01
+Prepared By: Synthetic finance engine
+
+Account Lines
+-------------
+Accounts:
+  - Section assets | Account Cash | Amount $50,804.14
+  - Section assets | Account Accounts Receivable | Amount $4,636.34
+  - Section assets | Account Prepaid Rent | Amount $1,966.95
+  - Section assets | Account Prepaid Insurance | Amount $1,681.97
+  - Section assets | Account Office Supplies | Amount $495.58
+  - Section liabilities | Account Accounts Payable | Amount $2,613.05
+  - Section liabilities | Account Accrued Expenses | Amount $669.10
+  - Section liabilities | Account Unearned Revenue | Amount $1,189.91
+  - Section equity | Account Retained Earnings | Amount $3,034.44
+  - Section equity | Account Owner's Equity | Amount $52,078.48
+
+Notes
+-----
+Opening balances are source inputs and should tie to the rest of the packet.
+
+Document ID: D003
+Document Type: vendor_invoice
+Document Title: Vendor Invoice
+Document OCR Text:
+VENDOR INVOICE
+==============
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Date: 2025-04-05
+
+To
+--
+Prime Utility Desk
+Vendor remittance address on file
+
+Reference Box
+-------------
+Document ID: D003
+Document Type: vendor_invoice
+Period: Q1 FY 2025-26
+
+Terms
+-----
+Due Date: 2025-04-24
+
+Supplier Header
+---------------
+Vendor: Prime Utility Desk
+Expense Label: Office Supplies Expense
+Currency: USD
+
+Bill Details
+------------
+Invoice Number: BILL-0001
+Due Date: 2025-04-24
+Subtotal: $11,153.61
+Tax Label: VAT
+Tax Rate: 10.00%
+Tax Amount: $1,115.36
+Total: $12,268.97
+
+Bill Lines
+----------
+Lines:
+  - Description Review pack | Amount $3,379.38
+  - Description Support fee | Amount $7,774.23
+
+Footer
+------
+Internal document packet copy.
+Page marker: D003
+
+Document ID: D008
+Document Type: rent_notice
+Document Title: Rent Notice
+Document OCR Text:
+RENT NOTICE
+===========
+
+Rent Notice
+-----------
+Notice Number: PRE-0001
+Vendor: Beacon Industrial Supply
+Property: Park Lane Residences
+Service Start: 2025-04-05
+Service End: 2025-07-04
+Total: $8,219.84
+Monthly Amount: $2,739.95
+
+Notes
+-----
+Rent paid in advance and tracked for later release.
+
+Document ID: D013
+Document Type: customer_invoice
+Document Title: Customer Invoice
+Document OCR Text:
+CUSTOMER INVOICE
+================
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Date: 2025-04-05
+
+To
+--
+Metro Edge Partners
+Customer account on file
+
+Reference Box
+-------------
+Document ID: D013
+Document Type: customer_invoice
+Period: Q1 FY 2025-26
+Contract Ref: CTR-0003
+
+Terms
+-----
+Due Date: 2025-04-29
+
+Parties
+-------
+Customer: Metro Edge Partners
+Contract Ref: CTR-0003
+
+Invoice Details
+---------------
+Invoice Number: INV-0003
+Due Date: 2025-04-29
+Total: $7,912.65
+
+Line Items
+----------
+Items:
+  - Description Review pack | Amount $3,170.83
+  - Description Milestone 1 work | Amount $4,741.82
+
+Footer
+------
+Internal document packet copy.
+Page marker: D013
+
+Document ID: D019
+Document Type: cancellation_note
+Document Title: Cancellation Note
+Document OCR Text:
+CANCELLATION NOTE
+=================
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Date: 2025-04-05
+
+Reference Box
+-------------
+Document ID: D019
+Document Type: cancellation_note
+Period: Q1 FY 2025-26
+
+Cancellation Summary
+--------------------
+Note Number: CNCL-0001
+Withdrawn Reference: INV-0003-OLD
+Replacement Reference: INV-0003
+
+Background
+----------
+Narrative: INV-0003-OLD is withdrawn and must not be posted. Use INV-0003 as the only valid 
+invoice.
+
+Footer
+------
+Internal document packet copy.
+Page marker: D019
+
+Document ID: D002
+Document Type: customer_invoice
+Document Title: Customer Invoice
+Document OCR Text:
+CUSTOMER INVOICE
+================
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Date: 2025-04-13
+
+To
+--
+Riverfront Group
+Customer account on file
+
+Reference Box
+-------------
+Document ID: D002
+Document Type: customer_invoice
+Period: Q1 FY 2025-26
+Contract Ref: CTR-0001
+
+Terms
+-----
+Due Date: 2025-05-06
+
+Parties
+-------
+Customer: Riverfront Group
+Contract Ref: CTR-0001
+Currency: USD
+
+Invoice Details
+---------------
+Invoice Number: INV-0001
+Due Date: 2025-05-06
+Subtotal: $9,008.12
+Tax Label: VAT
+Tax Rate: 20.00%
+Tax Amount: $1,801.62
+Total: $10,809.74
+
+Line Items
+----------
+Items:
+  - Description Support package | Amount $3,438.68
+  - Description Follow-up support | Amount $5,569.44
+
+Footer
+------
+Internal document packet copy.
+Page marker: D002
+
+Document ID: D010
+Document Type: retainer_agreement_memo
+Document Title: Retainer Agreement Memo
+Document OCR Text:
+RETAINER AGREEMENT MEMO
+=======================
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Document Date: 2025-04-16
+
+Reference Box
+-------------
+Document ID: D010
+Document Type: retainer_agreement_memo
+Period: Q1 FY 2025-26
+Reference: RET-CTR-0001
+
+Approval / Context
+------------------
+Subject: Retainer engagement
+
+Memo Summary
+------------
+Memo ID: RET-0001
+Subject: Retainer engagement
+Reference: RET-CTR-0001
+Contract Months: 6
+Total Contract Value: $20,001.24
+
+Explanation
+-----------
+Narrative: Customer Oak Harbor Foods agreed to a service package spanning 6 months.
+
+Footer
+------
+Generated for synthetic accounting research use.
+Page marker: D010
+
+Document ID: D011
+Document Type: customer_invoice
+Document Title: Customer Invoice
+Document OCR Text:
+CUSTOMER INVOICE / REFERENCE COPY
+=================================
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Date: 2025-04-16
+
+To
+--
+Oak Harbor Foods
+Customer account on file
+
+Reference Box
+-------------
+Document ID: D011
+Document Type: customer_invoice
+Period: Q1 FY 2025-26
+Contract Ref: CTR-0002
+
+Terms
+-----
+Due Date: 2025-04-27
+
+Parties
+-------
+Customer: Oak Harbor Foods
+Contract Ref: CTR-0002
+Currency: USD
+
+Invoice Details
+---------------
+Invoice Number: INV-0002
+Due Date: 2025-04-27
+Subtotal: $17,778.88
+Tax Label: VAT
+Tax Rate: 12.50%
+Tax Amount: $2,222.36
+Total: $20,001.24
+
+Line Items
+----------
+Items:
+  - Description Annual Growth Plan | Amount $6,512.87
+  - Description Service coverage under contract | Amount $11,266.01
+
+Footer
+------
+Internal document packet copy.
+Page marker: D011
+
+Document ID: D014
+Document Type: customer_invoice
+Document Title: Customer Invoice
+Document OCR Text:
+CUSTOMER INVOICE
+================
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Document Date: 2025-04-16
+
+To
+--
+Metro Edge Partners
+Customer account on file
+
+Reference Box
+-------------
+Document ID: D014
+Document Type: customer_invoice
+Period: Q1 FY 2025-26
+Contract Ref: CTR-0004
+
+Terms
+-----
+Due Date: 2025-05-09
+
+Parties
+-------
+Customer: Metro Edge Partners
+Contract Ref: CTR-0004
+
+Invoice Details
+---------------
+Invoice Number: INV-0004
+Due Date: 2025-05-09
+Total: $11,011.42
+
+Line Items
+----------
+Items:
+  - Description Implementation work | Amount $3,418.23
+  - Description Milestone 2 work | Amount $7,593.19
+
+Footer
+------
+Generated for synthetic accounting research use.
+Page marker: D014
+
+Document ID: D020
+Document Type: cancellation_note
+Document Title: Cancellation Note
+Document OCR Text:
+CANCELLATION NOTE
+=================
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Date: 2025-04-16
+
+Reference Box
+-------------
+Document ID: D020
+Document Type: cancellation_note
+Period: Q1 FY 2025-26
+
+Cancellation Summary
+--------------------
+Note Number: CNCL-0002
+Withdrawn Reference: INV-0004-OLD
+Replacement Reference: INV-0004
+
+Background
+----------
+Narrative: INV-0004-OLD is withdrawn and must not be posted. Use INV-0004 as the only valid 
+invoice.
+
+Footer
+------
+Internal document packet copy.
+Page marker: D020
+
+Document ID: D015
+Document Type: customer_invoice
+Document Title: Customer Invoice
+Document OCR Text:
+CUSTOMER INVOICE
+================
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Date: 2025-05-04
+
+To
+--
+Metro Edge Partners
+Customer account on file
+
+Reference Box
+-------------
+Document ID: D015
+Document Type: customer_invoice
+Period: Q1 FY 2025-26
+Contract Ref: CTR-0005
+
+Terms
+-----
+Due Date: 2025-05-15
+
+Parties
+-------
+Customer: Metro Edge Partners
+Contract Ref: CTR-0005
+
+Invoice Details
+---------------
+Invoice Number: INV-0005
+Due Date: 2025-05-15
+Total: $9,419.82
+
+Line Items
+----------
+Items:
+  - Description Review pack | Amount $2,296.31
+  - Description Milestone 3 work | Amount $7,123.51
+
+Footer
+------
+Internal document packet copy.
+Page marker: D015
+
+Document ID: D004
+Document Type: expense_receipt
+Document Title: Expense Receipt
+Document OCR Text:
+EXPENSE RECEIPT
+===============
+
+Receipt Details
+---------------
+Receipt Number: RCPT-0001
+Merchant: Oakline Services
+Total: $344.57
+Payment Method: Company card
+
+Receipt Lines
+-------------
+Lines:
+  - Description Travel Expense | Amount $138.86
+  - Description Travel Incidentals | Amount $205.71
+
+Document ID: D017
+Document Type: expense_receipt
+Document Title: Expense Receipt
+Document OCR Text:
+EXPENSE RECEIPT
+===============
+
+Receipt Details
+---------------
+Receipt Number: RCPT-0002
+Merchant: Pace Office Mart
+Total: $249.62
+Payment Method: Debit card
+
+Receipt Lines
+-------------
+Lines:
+  - Description Office Supplies Expense | Amount $51.03
+  - Description Office Supplies follow-up | Amount $198.59
+
+Document ID: D005
+Document Type: payment_advice
+Document Title: Payment Advice
+Document OCR Text:
+PAYMENT ADVICE
+==============
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Document Date: 2025-06-09
+
+To
+--
+Riverfront Group
+
+Reference Box
+-------------
+Document ID: D005
+Document Type: payment_advice
+Period: Q1 FY 2025-26
+Reference: INV-0001
+
+Payment Details
+---------------
+Advice Number: PAY-0001
+Counterparty: Riverfront Group
+Amount: $10,809.74
+Reference: INV-0001
+Payment Method: Bank transfer
+Payment For: Customer settlement
+
+Footer
+------
+Generated for synthetic accounting research use.
+Page marker: D005
+
+Document ID: D016
+Document Type: payment_advice
+Document Title: Payment Advice
+Document OCR Text:
+PAYMENT ADVICE
+==============
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Document Date: 2025-06-13
+
+To
+--
+Metro Edge Partners
+
+Reference Box
+-------------
+Document ID: D016
+Document Type: payment_advice
+Period: Q1 FY 2025-26
+Reference: Multiple invoice allocation
+
+Payment Details
+---------------
+Advice Number: PAY-0003
+Counterparty: Metro Edge Partners
+Amount: $23,986.29
+Reference: Multiple invoice allocation
+Payment Method: Wire
+Payment For: Combined settlement against several invoices
+
+Allocation Details
+------------------
+Allocations:
+  - Reference INV-0003 | Allocated Amount $7,912.65 | Status Closed
+  - Reference INV-0004 | Allocated Amount $11,011.42 | Status Closed
+  - Reference INV-0005 | Allocated Amount $5,684.19 | Status Partially paid
+
+Footer
+------
+Generated for synthetic accounting research use.
+Page marker: D016
+
+Document ID: D007
+Document Type: payroll_summary
+Document Title: Payroll Summary
+Document OCR Text:
+PAYROLL SUMMARY
+===============
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Date: 2025-06-19
+
+Payroll Summary
+---------------
+Run Number: PAYRUN-0001
+Pay Period: Payroll for Q1 FY 2025-26
+Headcount: 4
+Gross Pay: $13,695.39
+Employer Tax: 1,888.28
+Cash Outflow: $15,583.67
+
+Footer
+------
+Internal document packet copy.
+Page marker: D007
+
+Document ID: D006
+Document Type: payment_advice
+Document Title: Payment Advice
+Document OCR Text:
+PAYMENT ADVICE
+==============
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Date: 2025-06-20
+
+To
+--
+Prime Utility Desk
+
+Reference Box
+-------------
+Document ID: D006
+Document Type: payment_advice
+Period: Q1 FY 2025-26
+Reference: BILL-0001
+
+Payment Details
+---------------
+Advice Number: PAY-0002
+Counterparty: Prime Utility Desk
+Amount: $12,268.97
+Reference: BILL-0001
+Payment Method: Bank transfer
+Payment For: Supplier settlement
+
+Footer
+------
+Internal document packet copy.
+Page marker: D006
+
+Document ID: D009
+Document Type: service_period_memo
+Document Title: Service Period Memo
+Document OCR Text:
+SERVICE PERIOD MEMO
+===================
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Date: 2025-06-30
+
+Reference Box
+-------------
+Document ID: D009
+Document Type: service_period_memo
+Period: Q1 FY 2025-26
+Reference: PRE-0001
+
+Approval / Context
+------------------
+Subject: Rent release
+
+Memo Summary
+------------
+Memo ID: MEMO-0001
+Subject: Rent release
+Reference: PRE-0001
+Recognized Amount: $2,739.95
+
+Explanation
+-----------
+Narrative: One month of rent has expired and should be expensed this period.
+
+Footer
+------
+Internal document packet copy.
+Page marker: D009
+
+Document ID: D012
+Document Type: revenue_recognition_schedule
+Document Title: Revenue Recognition Schedule
+Document OCR Text:
+REVENUE RECOGNITION SCHEDULE
+============================
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Document Date: 2025-06-30
+
+Reference Box
+-------------
+Document ID: D012
+Document Type: revenue_recognition_schedule
+Period: Q1 FY 2025-26
+
+Recognition Summary
+-------------------
+Schedule ID: REVREC-0001
+Contract Reference: INV-0002
+Period: Q1 FY 2025-26
+Opening Deferred: $17,778.88
+Added Deferred: $0.00
+Released This Period: 8,889.44
+Ending Deferred: $8,889.44
+
+Footer
+------
+Generated for synthetic accounting research use.
+Page marker: D012
+
+Document ID: D018
+Document Type: reclassification_memo
+Document Title: Reclassification Memo
+Document OCR Text:
+RECLASSIFICATION MEMO
+=====================
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Date: 2025-06-30
+
+Reference Box
+-------------
+Document ID: D018
+Document Type: reclassification_memo
+Period: Q1 FY 2025-26
+
+Correction Summary
+------------------
+Memo ID: RECLASS-0001
+Original Reference: RCPT-0002
+From Account: Office Supplies Expense
+To Account: Travel Expense
+Amount: $249.62
+
+Explanation
+-----------
+Narrative: Review of the card packet showed the spend belonged in a different expense 
+category.
+
+Notes
+-----
+Approved during the period-end account review.
+
+Footer
+------
+Internal document packet copy.
+Page marker: D018
+
+Document ID: D021
+Document Type: bank_statement
+Document Title: Bank Statement
+Document OCR Text:
+BANK STATEMENT
+==============
+
+From
+----
+Cedar Software
+14 King Street, Pune
+Date: 2025-06-30
+
+Reference Box
+-------------
+Document ID: D021
+Document Type: bank_statement
+Period: Q1 FY 2025-26
+
+Account Summary
+---------------
+Account Name: Operating Account
+Account Number: 1002-ATCH
+Statement Currency: USD
+Opening Balance: $50,804.14
+Closing Balance: $49,555.47
+
+Statement Rows
+--------------
+Rows:
+  - Date 2025-04-05 | Description Rent prepayment PRE-0001 | Amount $-8,219.84 | Running 
+Balance $42,584.30
+  - Date 2025-05-13 | Description Oakline Services receipt RCPT-0001 | Amount $-344.57 | 
+Running Balance $42,239.73
+  - Date 2025-05-28 | Description Pace Office Mart receipt RCPT-0002 | Amount $-249.62 | 
+Running Balance $41,990.11
+  - Date 2025-06-09 | Description Customer settlement INV-0001 | Amount $10,809.74 | Running
+ Balance $52,799.85
+  - Date 2025-06-13 | Description Combined customer settlement PAY-0003 | Amount $24,608.26 
+| Running Balance $77,408.11
+  - Date 2025-06-19 | Description Payroll PAYRUN-0001 | Amount $-15,583.67 | Running Balance
+ $61,824.44
+  - Date 2025-06-20 | Description Supplier settlement BILL-0001 | Amount $-12,268.97 | 
+Running Balance $49,555.47
+
+Notes
+-----
+Generated from the internal cash ledger so that every listed movement is consistent.
+
+Footer
+------
+Internal document packet copy.
+Page marker: D021
