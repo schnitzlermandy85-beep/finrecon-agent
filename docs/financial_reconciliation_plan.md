@@ -15,6 +15,6 @@
 
 使用[已发布的百分制和官方匹配指标](../examples/finbalance_baseline/README.md)。在相同题包上并列报告每组总分、正常包与冲突包均分；逐包统计金额和科目正确的分录数、凭证严格匹配数、额外分录数，以及冲突误报与漏报。对工具触发的修改，抽查原文，区分补齐关键凭证、仅补充佐证、引入错误三种情况。若总分提高而冲突漏报增加，两项结果应同时列出。
 
-第一项交付已完成：同一本地小模型的直接作答记录及逐项得分见[本地小模型直接作答基线](../examples/finbalance_baseline/LOCAL_QWEN25.md)。工具增益待上述对照实验验证。
+已完成[本地小模型直接作答基线](../examples/finbalance_baseline/LOCAL_QWEN25.md)、[A/B 四条件对照](finrecon_agent_plan.md#十实测结果)和 47 条开发集首轮评测。复跑命令见[实验索引](../experiments/README.md)。后续用冻结测试集评估定稿规则。
 
 [参考论文](https://aclanthology.org/2026.findings-emnlp.675/) · [早期企业对账方案（历史规划）](financial_reconciliation_plan_initial.md)
