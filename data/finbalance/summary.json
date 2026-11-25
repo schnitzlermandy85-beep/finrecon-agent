@@ -1,0 +1,20 @@
+{
+  "validation": {
+    "records": 497,
+    "standard": 336,
+    "official_coverage": 106,
+    "upstream_coverage": 1887,
+    "conflict": 161,
+    "upstream_main": 1078,
+    "rendered_from_official_ocr": 6531
+  },
+  "test": {
+    "records": 213,
+    "standard": 144,
+    "official_coverage": 37,
+    "upstream_coverage": 680,
+    "upstream_main": 575,
+    "rendered_from_official_ocr": 2755,
+    "conflict": 69
+  }
+}
