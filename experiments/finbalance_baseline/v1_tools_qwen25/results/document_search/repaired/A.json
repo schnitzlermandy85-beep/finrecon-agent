@@ -1,0 +1,74 @@
+{
+  "has_inconsistency": false,
+  "inconsistency_codes": [],
+  "inconsistency_notes": [],
+  "entries": [
+    {
+      "doc_refs": ["D002", "D003", "D004"],
+      "debit_account": "Work In Process",
+      "credit_account": "Raw Materials Inventory",
+      "amount": 7020.4
+    },
+    {
+      "doc_refs": ["D005", "D004"],
+      "debit_account": "Work In Process",
+      "credit_account": "Salaries Expense",
+      "amount": 6350.48
+    },
+    {
+      "doc_refs": ["D006"],
+      "debit_account": "Work In Process",
+      "credit_account": "Accrued Expenses",
+      "amount": 13793.56
+    },
+    {
+      "doc_refs": ["D007"],
+      "debit_account": "Finished Goods Inventory",
+      "credit_account": "Work In Process",
+      "amount": 27164.44
+    },
+    {
+      "doc_refs": ["D008"],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Sales Revenue",
+      "amount": 33936.55
+    },
+    {
+      "doc_refs": ["D009"],
+      "debit_account": "Cash",
+      "credit_account": "Accounts Receivable",
+      "amount": 37330.21
+    },
+    {
+      "doc_refs": ["D010"],
+      "debit_account": "Accounts Payable",
+      "credit_account": "Cash",
+      "amount": 10981.21
+    },
+    {
+      "doc_refs": ["D002"],
+      "debit_account": "Accounts Payable",
+      "credit_account": "Input Tax Receivable",
+      "amount": 1830.2
+    }
+  ],
+  "balance_sheet": {
+    "assets": {
+      "Cash": 66166.63,
+      "Raw Materials Inventory": 17918.21,
+      "Work In Process": 27164.44,
+      "Finished Goods Inventory": 27164.44,
+      "Accounts Receivable": 8653.02
+    },
+    "liabilities": {
+      "Accounts Payable": 13683.84,
+      "Accrued Expenses": 2217.84,
+      "Input Tax Receivable": 1830.2,
+      "Sales Tax Payable": 3393.66
+    },
+    "equity": {
+      "Share Capital": 100402.56,
+      "Retained Earnings": 14930.9
+    }
+  }
+}

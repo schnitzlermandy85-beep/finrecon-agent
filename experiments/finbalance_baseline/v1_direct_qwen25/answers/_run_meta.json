@@ -1,0 +1,54 @@
+{
+  "model": "qwen2.5:7b",
+  "model_info": {
+    "name": "qwen2.5:7b",
+    "digest": "f82ea83ee02990e4c342bb94a6d28f1f7cfaa135dc658da1caad9e5bc9416f40",
+    "size": 4683074084,
+    "details": {
+      "parent_model": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 3584,
+      "runner": "llamacpp"
+    }
+  },
+  "decode": {
+    "num_ctx": 20480,
+    "num_predict": 4096,
+    "temperature": 0.0,
+    "stream": false
+  },
+  "host": "http://127.0.0.1:11434",
+  "packets": {
+    "A": {
+      "question_path": "examples/finbalance_baseline/questions/A.txt",
+      "question_chars": 18171,
+      "answer_path": "examples\\finbalance_baseline\\answers_local_qwen25\\A.json",
+      "answer_chars": 1738,
+      "elapsed_seconds": 21.24,
+      "prompt_eval_count": 4703,
+      "eval_count": 743,
+      "done_reason": "stop",
+      "truncated_or_stopped_early": false,
+      "context_overflow": false
+    },
+    "B": {
+      "question_path": "examples/finbalance_baseline/questions/B.txt",
+      "question_chars": 25307,
+      "answer_path": "examples\\finbalance_baseline\\answers_local_qwen25\\B.json",
+      "answer_chars": 2306,
+      "elapsed_seconds": 15.91,
+      "prompt_eval_count": 6946,
+      "eval_count": 798,
+      "done_reason": "stop",
+      "truncated_or_stopped_early": false,
+      "context_overflow": false
+    }
+  }
+}

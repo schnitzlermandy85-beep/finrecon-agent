@@ -1,0 +1,108 @@
+{
+  "answers_dir": "examples\\finbalance_baseline\\answers_local_tools\\document_search",
+  "packets": {
+    "A": {
+      "record_id": "COV_MAN_M3_0092",
+      "raw_chars": 1841,
+      "raw_parse_ok": true,
+      "raw_points": 25.93,
+      "raw_metrics": {
+        "expected_entries": 13,
+        "predicted_entries": 8,
+        "exact_match": 1,
+        "accounting_only_match": 6,
+        "missing_entries": 5,
+        "extra_entries": 0,
+        "doc_refs_mismatch": 5,
+        "wrong_account": 2,
+        "wrong_amount": 0,
+        "invalid_accounts": [],
+        "balance_sheet_matches": false,
+        "expected_inconsistency": false,
+        "inconsistency_flag_matches": true,
+        "missed_inconsistency": false,
+        "false_inconsistency_alarm": false,
+        "inconsistency_code_matches": true,
+        "inconsistency_empty_answer": true
+      },
+      "repairs": [],
+      "repaired_parse_ok": true,
+      "repaired_points": 25.93,
+      "repaired_metrics": {
+        "expected_entries": 13,
+        "predicted_entries": 8,
+        "exact_match": 1,
+        "accounting_only_match": 6,
+        "missing_entries": 5,
+        "extra_entries": 0,
+        "doc_refs_mismatch": 5,
+        "wrong_account": 2,
+        "wrong_amount": 0,
+        "invalid_accounts": [],
+        "balance_sheet_matches": false,
+        "expected_inconsistency": false,
+        "inconsistency_flag_matches": true,
+        "missed_inconsistency": false,
+        "false_inconsistency_alarm": false,
+        "inconsistency_code_matches": true,
+        "inconsistency_empty_answer": true
+      }
+    },
+    "B": {
+      "record_id": "COV_NEG_00_PAYMENT_ALLOCATION_MISMATCH",
+      "raw_chars": 2940,
+      "raw_parse_ok": false,
+      "raw_points": 0.0,
+      "raw_parse_error": "invalid JSON: Expecting ',' delimiter",
+      "repairs": [
+        {
+          "expression": "50804.14 - 49555.47",
+          "value": 1248.67
+        },
+        {
+          "expression": "4636.34 + 7912.65 + 10809.74 + 20001.24 + 11011.42 - 23986.29 - 10809.74",
+          "value": 19575.36
+        },
+        {
+          "expression": "1966.95 - 8219.84",
+          "value": -6252.89
+        },
+        {
+          "expression": "495.58 - 249.62",
+          "value": 245.96
+        },
+        {
+          "expression": "2613.05 - 12268.97",
+          "value": -9655.92
+        },
+        {
+          "expression": "1189.91 - 8889.44",
+          "value": -7699.53
+        }
+      ],
+      "repaired_parse_ok": true,
+      "repaired_points": 0.0,
+      "repaired_metrics": {
+        "expected_entries": 0,
+        "predicted_entries": 12,
+        "exact_match": 0,
+        "accounting_only_match": 0,
+        "missing_entries": 0,
+        "extra_entries": 0,
+        "doc_refs_mismatch": 0,
+        "wrong_account": 0,
+        "wrong_amount": 0,
+        "invalid_accounts": [],
+        "balance_sheet_matches": false,
+        "expected_inconsistency": true,
+        "inconsistency_flag_matches": false,
+        "missed_inconsistency": true,
+        "false_inconsistency_alarm": false,
+        "inconsistency_code_matches": false,
+        "inconsistency_empty_answer": false
+      }
+    }
+  },
+  "mean_repaired": 12.96,
+  "mean_raw": 12.96
+}

@@ -1,0 +1,112 @@
+{
+  "answers_dir": "examples\\finbalance_baseline\\answers_local_tools\\no_tools",
+  "packets": {
+    "A": {
+      "record_id": "COV_MAN_M3_0092",
+      "raw_chars": 3239,
+      "raw_parse_ok": false,
+      "raw_points": 0.0,
+      "raw_parse_error": "invalid JSON: Expecting ',' delimiter",
+      "repairs": [
+        {
+          "expression": "17918.21 - 7020.40",
+          "value": 10897.81
+        },
+        {
+          "expression": "16522.52 + 7020.40 - 27164.44 - 13793.56",
+          "value": -17415.08
+        },
+        {
+          "expression": "26747.81 + 27164.44",
+          "value": 53912.25
+        },
+        {
+          "expression": "8653.02 + 37330.21",
+          "value": 45983.23
+        },
+        {
+          "expression": "13683.84 - 10981.21",
+          "value": 2702.63
+        },
+        {
+          "expression": "2217.84 + 15225.47",
+          "value": 17443.31
+        },
+        {
+          "expression": "14930.90 + 37330.21 - 10981.21 - 15225.47 - 7020.40 - 13793.56 - 6350.48 - 1250.00",
+          "value": -2360.01
+        }
+      ],
+      "repaired_parse_ok": true,
+      "repaired_points": 0.0,
+      "repaired_metrics": {
+        "expected_entries": 13,
+        "predicted_entries": 7,
+        "exact_match": 0,
+        "accounting_only_match": 0,
+        "missing_entries": 13,
+        "extra_entries": 7,
+        "doc_refs_mismatch": 0,
+        "wrong_account": 0,
+        "wrong_amount": 0,
+        "invalid_accounts": [],
+        "balance_sheet_matches": false,
+        "expected_inconsistency": false,
+        "inconsistency_flag_matches": true,
+        "missed_inconsistency": false,
+        "false_inconsistency_alarm": false,
+        "inconsistency_code_matches": true,
+        "inconsistency_empty_answer": true
+      }
+    },
+    "B": {
+      "record_id": "COV_NEG_00_PAYMENT_ALLOCATION_MISMATCH",
+      "raw_chars": 2165,
+      "raw_parse_ok": true,
+      "raw_points": 0.0,
+      "raw_metrics": {
+        "expected_entries": 0,
+        "predicted_entries": 11,
+        "exact_match": 0,
+        "accounting_only_match": 0,
+        "missing_entries": 0,
+        "extra_entries": 0,
+        "doc_refs_mismatch": 0,
+        "wrong_account": 0,
+        "wrong_amount": 0,
+        "invalid_accounts": [],
+        "balance_sheet_matches": false,
+        "expected_inconsistency": true,
+        "inconsistency_flag_matches": false,
+        "missed_inconsistency": true,
+        "false_inconsistency_alarm": false,
+        "inconsistency_code_matches": false,
+        "inconsistency_empty_answer": false
+      },
+      "repairs": [],
+      "repaired_parse_ok": true,
+      "repaired_points": 0.0,
+      "repaired_metrics": {
+        "expected_entries": 0,
+        "predicted_entries": 11,
+        "exact_match": 0,
+        "accounting_only_match": 0,
+        "missing_entries": 0,
+        "extra_entries": 0,
+        "doc_refs_mismatch": 0,
+        "wrong_account": 0,
+        "wrong_amount": 0,
+        "invalid_accounts": [],
+        "balance_sheet_matches": false,
+        "expected_inconsistency": true,
+        "inconsistency_flag_matches": false,
+        "missed_inconsistency": true,
+        "false_inconsistency_alarm": false,
+        "inconsistency_code_matches": false,
+        "inconsistency_empty_answer": false
+      }
+    }
+  },
+  "mean_repaired": 0.0,
+  "mean_raw": 0.0
+}

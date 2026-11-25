@@ -12,3 +12,4 @@ runs/
 *.db
 build/
 pytest-cache-files-*/
+.tmp/

@@ -1,0 +1,576 @@
+{
+  "version": 1,
+  "created_at": "2026-11-25T21:12:37",
+  "seed": 42,
+  "protocol": {
+    "dev": "取自 coverage，用于发现问题与修改规则；允许反复运行",
+    "test": "取自 main，内容哈希冻结；规则冻结后只跑一次用于最终打分",
+    "reuse_policy": "一旦根据 test 结果修改规则，test 即作废，必须重新生成"
+  },
+  "splits": {
+    "dev": {
+      "name": "dev",
+      "source": "coverage",
+      "count": 47,
+      "records": [
+        {
+          "record_id": "COV_FIE_M1_0015",
+          "stratum": "clean:field_services:month:1",
+          "fingerprint": "a8d0198ded762e4485a19fddb5b07921a710b291ce4ad8f4e90607d7c59f86ff"
+        },
+        {
+          "record_id": "COV_FIE_Q1_0020",
+          "stratum": "clean:field_services:quarter:1",
+          "fingerprint": "bb9ee9a11a4e066a21713573d4976c30a1997d8d2bfc503fb3b47776faa9ba05"
+        },
+        {
+          "record_id": "COV_FIE_Y1_0025",
+          "stratum": "clean:field_services:year:1",
+          "fingerprint": "c80a20b5ead567a1e9d417542576850e6d48504a7aa3fc046e9092f994b4a0a5"
+        },
+        {
+          "record_id": "COV_HEA_M1_0060",
+          "stratum": "clean:healthcare_clinic:month:1",
+          "fingerprint": "e86ffe181d2ae9b7b9cd8fcb9bdf887fadee61fa6de6e4629dda3201988ce507"
+        },
+        {
+          "record_id": "COV_HEA_Q1_0065",
+          "stratum": "clean:healthcare_clinic:quarter:1",
+          "fingerprint": "024d42f8ee58f9dfa8d94739b42d79b792e2462bc6e9ad98eac2397054351300"
+        },
+        {
+          "record_id": "COV_HEA_Y1_0070",
+          "stratum": "clean:healthcare_clinic:year:1",
+          "fingerprint": "38d51813363fe9e1b2da116eb5e04231408368189eba5087dada9fbe6c28a9fc"
+        },
+        {
+          "record_id": "COV_MAN_M1_0090",
+          "stratum": "clean:manufacturing:month:1",
+          "fingerprint": "1f38c590b68b173ed21949f060256a3f2033af9120fd2c40620da0edec564850"
+        },
+        {
+          "record_id": "COV_MAN_Q1_0095",
+          "stratum": "clean:manufacturing:quarter:1",
+          "fingerprint": "fefc9c342283f7903e8f7491de6fdface73384549ee5234475717c8cd8a93fa1"
+        },
+        {
+          "record_id": "COV_MAN_Y1_0100",
+          "stratum": "clean:manufacturing:year:1",
+          "fingerprint": "1ddcd61c461256a21ab6c421d811887ef26797c563bb35f2d6d82cce1c175971"
+        },
+        {
+          "record_id": "COV_NEG_00_ASSET_DISPOSAL_MISMATCH",
+          "stratum": "conflict:asset_disposal_mismatch",
+          "fingerprint": "928a82082b3015512aca155b6b3b73dcc8358d8907d773d7cfb6f531d4d0d4a5"
+        },
+        {
+          "record_id": "COV_NEG_00_BANK_CLOSING_MISMATCH",
+          "stratum": "conflict:bank_closing_mismatch",
+          "fingerprint": "93d409b7dfb95e9714dc0c80ecd86e99f1d4b686e460813bc3be7ff47fa56b4f"
+        },
+        {
+          "record_id": "COV_NEG_00_DEFERRED_TAX_ROLLFORWARD_MISMATC",
+          "stratum": "conflict:deferred_tax_rollforward_mismatch",
+          "fingerprint": "7399e0b33a1999d0824968a6ddae532f23818e0aa9406dc7056ac05288745e4f"
+        },
+        {
+          "record_id": "COV_NEG_00_DUPLICATE_REFERENCE_CONFLICT",
+          "stratum": "conflict:duplicate_reference_conflict",
+          "fingerprint": "3a44341cd337217d377bde050e9339c3a5ef6149393fa1c3375a274585f66bf3"
+        },
+        {
+          "record_id": "COV_NEG_00_EXCHANGE_RATE_MISMATCH",
+          "stratum": "conflict:exchange_rate_mismatch",
+          "fingerprint": "7a1281d1af60e1da88ecc0938edb5485f264bc9e8c2f4622a21838e2e11b0d94"
+        },
+        {
+          "record_id": "COV_NEG_00_FX_SETTLEMENT_MISMATCH",
+          "stratum": "conflict:fx_settlement_mismatch",
+          "fingerprint": "e82515382fd6d067b1a2c22728c8369fce7737ac0940124605f8fef061d4edf7"
+        },
+        {
+          "record_id": "COV_NEG_00_INPUT_TAX_MISMATCH",
+          "stratum": "conflict:input_tax_mismatch",
+          "fingerprint": "fbd6c49f38b184f353d6097a90548aa5b88c268a1f4678b2d2f2161a1c2d8d4a"
+        },
+        {
+          "record_id": "COV_NEG_00_INVENTORY_ROLLFORWARD_MISMATCH",
+          "stratum": "conflict:inventory_rollforward_mismatch",
+          "fingerprint": "2efb61299fafc07248da691af9e24def7391b537b6521f55fd3a2462022eee76"
+        },
+        {
+          "record_id": "COV_NEG_00_INVOICE_TOTAL_MISMATCH",
+          "stratum": "conflict:invoice_total_mismatch",
+          "fingerprint": "c35b4ddc2869fdd340946b790998913ad395b3ebf282fe1d4bb084da439b4c94"
+        },
+        {
+          "record_id": "COV_NEG_00_JURISDICTION_TAX_MISMATCH",
+          "stratum": "conflict:jurisdiction_tax_mismatch",
+          "fingerprint": "61f2fbba5dde1e8c4b2bf623e396c933ed8f98f0bb8363ce63f18ca508e38df2"
+        },
+        {
+          "record_id": "COV_NEG_00_LEASE_REMEASUREMENT_MISMATCH",
+          "stratum": "conflict:lease_remeasurement_mismatch",
+          "fingerprint": "03651bb6866d9841ff02cfccc93df7c1373e885d478d0a8c55e14992686e0e10"
+        },
+        {
+          "record_id": "COV_NEG_00_LEASE_SCHEDULE_MISMATCH",
+          "stratum": "conflict:lease_schedule_mismatch",
+          "fingerprint": "20fd6ca17030ebb8a1aedfc527ca5796d0c5f64947bb951390c579f3df9be2c3"
+        },
+        {
+          "record_id": "COV_NEG_00_PAYMENT_ALLOCATION_MISMATCH",
+          "stratum": "conflict:payment_allocation_mismatch",
+          "fingerprint": "51d17903b453b04765590c7d4313214895b1356883ecda77567079b1d9668e9b"
+        },
+        {
+          "record_id": "COV_NEG_00_PERFORMANCE_OBLIGATION_RELEASE_M",
+          "stratum": "conflict:performance_obligation_release_mismatch",
+          "fingerprint": "b81578f5df01d84e8e40e467acd9db76012721f67fa7c7e872a2ddb3c07c7f9f"
+        },
+        {
+          "record_id": "COV_NEG_00_RECLASSIFICATION_SUPPORT_MISMATC",
+          "stratum": "conflict:reclassification_support_mismatch",
+          "fingerprint": "1b78032dc2cbcab07b043fc53e4b1eb655d29153a1b87cfec18099a4ef2c1546"
+        },
+        {
+          "record_id": "COV_NEG_00_REMEASUREMENT_MISMATCH",
+          "stratum": "conflict:remeasurement_mismatch",
+          "fingerprint": "3436037c6db56678e3eac3abc834364a96d3fb9d452e4da6aface52664c172b5"
+        },
+        {
+          "record_id": "COV_NEG_00_SCHEDULE_ROLLFORWARD_MISMATCH",
+          "stratum": "conflict:schedule_rollforward_mismatch",
+          "fingerprint": "b7bf09c4974edb3a385bd3375bdb7a15338160459dc0a3988347765645667b15"
+        },
+        {
+          "record_id": "COV_NEG_00_SSP_ALLOCATION_MISMATCH",
+          "stratum": "conflict:ssp_allocation_mismatch",
+          "fingerprint": "7973a82b748a47910adc3d2b637f7a1022252468b3f4545a1261592a02dc6678"
+        },
+        {
+          "record_id": "COV_NEG_00_STATEMENT_BALANCE_MISMATCH",
+          "stratum": "conflict:statement_balance_mismatch",
+          "fingerprint": "db3e006bc877a4f666a019f92a4c526e4ccd91e6b690d83007beeb67a9d4ba72"
+        },
+        {
+          "record_id": "COV_NEG_00_TAX_EXEMPTION_CONFLICT",
+          "stratum": "conflict:tax_exemption_conflict",
+          "fingerprint": "9180d3be230b61c8bc7eb071a4e8cda35f1d410236f2dd6d1a271b9b9bc80cb2"
+        },
+        {
+          "record_id": "COV_NEG_00_TAX_RATE_MISMATCH",
+          "stratum": "conflict:tax_rate_mismatch",
+          "fingerprint": "60ea5778adc4d91ae87d3a0c4368643538bd872c08fded1ff5ed679261d50c76"
+        },
+        {
+          "record_id": "COV_NEG_00_TAX_TOTAL_MISMATCH",
+          "stratum": "conflict:tax_total_mismatch",
+          "fingerprint": "aad8f14a3fc8db377a71b25b5a763b49943b41c606d616834370a89edd5661e6"
+        },
+        {
+          "record_id": "COV_NEG_00_TRANSFER_MISMATCH",
+          "stratum": "conflict:transfer_mismatch",
+          "fingerprint": "77de96a839cb988f1007352e32f6f9ede704d2a0c22a2da31be66b5b15c7f1a5"
+        },
+        {
+          "record_id": "COV_PRO_M1_0000",
+          "stratum": "clean:professional_services:month:1",
+          "fingerprint": "9f1d6c8a76d789512fc63d73365bea80327bf0d3eb3e027369ab514277353b45"
+        },
+        {
+          "record_id": "COV_PRO_M1_0075",
+          "stratum": "clean:property_management:month:1",
+          "fingerprint": "bee02356ff16ca683cfe4526c990fd91d580306d94a0910be0d1716788f57e99"
+        },
+        {
+          "record_id": "COV_PRO_Q1_0005",
+          "stratum": "clean:professional_services:quarter:1",
+          "fingerprint": "e83115c5bbde5e7821f44ba514f15e88c0f944d91bd856dc0c65ceea86f9ca19"
+        },
+        {
+          "record_id": "COV_PRO_Q1_0080",
+          "stratum": "clean:property_management:quarter:1",
+          "fingerprint": "edbcb38ba3817b4452dee8a4372fe18d08420e84c4f17bacd063c12167440339"
+        },
+        {
+          "record_id": "COV_PRO_Y1_0010",
+          "stratum": "clean:professional_services:year:1",
+          "fingerprint": "bd282fbe3fbdad24e46192ec110fdacdcecb7b6fa40204049b524eaa96adb06f"
+        },
+        {
+          "record_id": "COV_PRO_Y1_0085",
+          "stratum": "clean:property_management:year:1",
+          "fingerprint": "688aad5e4d5e84f86ab9d73af759b6dcaa2e4133fb5407e91fa829a86eabe9bd"
+        },
+        {
+          "record_id": "COV_RET_M1_0030",
+          "stratum": "clean:retail:month:1",
+          "fingerprint": "ee11618f5051d121ef1ab5f01330c6c4636cecc6be875a08c3a35e8bdf20b353"
+        },
+        {
+          "record_id": "COV_RET_Q1_0035",
+          "stratum": "clean:retail:quarter:1",
+          "fingerprint": "e56ab162c6cfd99c6161093de27b037a9222674edb9a3b98edeed1a3f8e51fa0"
+        },
+        {
+          "record_id": "COV_RET_Y1_0040",
+          "stratum": "clean:retail:year:1",
+          "fingerprint": "871f8df0a6e821267f9c41c6b202319907840a6601afb8e6371a413dccfc065b"
+        },
+        {
+          "record_id": "COV_SUB_M1_0105",
+          "stratum": "clean:subscription_saas:month:1",
+          "fingerprint": "ded433ef71d16b89d8947fc0c55477c04bb14c6b0fadafda0dffd8399e6a4e8f"
+        },
+        {
+          "record_id": "COV_SUB_Q1_0110",
+          "stratum": "clean:subscription_saas:quarter:1",
+          "fingerprint": "ad69046b3b152f5c5da4a4f95033110024cd8fd6e26a97dffef732fcf474bc18"
+        },
+        {
+          "record_id": "COV_SUB_Y1_0115",
+          "stratum": "clean:subscription_saas:year:1",
+          "fingerprint": "243120667ca333e48b0ef5321181628106fc840a39e1dc6e602f13e9ace83a65"
+        },
+        {
+          "record_id": "COV_WHO_M1_0045",
+          "stratum": "clean:wholesale_distribution:month:1",
+          "fingerprint": "424ae613ba96e5ef856a0feafe0028a5a6bfea515a8fa2421a1d17516a809ca3"
+        },
+        {
+          "record_id": "COV_WHO_Q1_0050",
+          "stratum": "clean:wholesale_distribution:quarter:1",
+          "fingerprint": "0201a238428b9549f08430a3547d61c2f337eb0e08b8a6cce8170acb8f362cd3"
+        },
+        {
+          "record_id": "COV_WHO_Y1_0055",
+          "stratum": "clean:wholesale_distribution:year:1",
+          "fingerprint": "37fda47a5ed124b5fdd680b46165a16df00379d3056c34eb02fc73d5bcacef1e"
+        }
+      ]
+    },
+    "test": {
+      "name": "test",
+      "source": "main",
+      "count": 63,
+      "records": [
+        {
+          "record_id": "COV_FIE_M4_0018",
+          "stratum": "clean:field_services:month:4",
+          "fingerprint": "3a70661886f6492bcbf9288bd78b5e1e3e7ca04be5c36ee66080e40949b7c689"
+        },
+        {
+          "record_id": "COV_MAN_Q5_0099",
+          "stratum": "clean:manufacturing:quarter:5",
+          "fingerprint": "65456c66c414d64601df393acc1ca4f7393b445c12eca515379d79988930a2b2"
+        },
+        {
+          "record_id": "COV_MAN_Y3_0102",
+          "stratum": "clean:manufacturing:year:3",
+          "fingerprint": "f0452e16f83273439cddc63abb564bc5cff74c1a5bfdd6bd87643b440d007080"
+        },
+        {
+          "record_id": "COV_RET_M4_0033",
+          "stratum": "clean:retail:month:4",
+          "fingerprint": "65cbf136473e1f8eaff0e71c29ba69d7b4dcc16313ec544668b58b54f805c90f"
+        },
+        {
+          "record_id": "COV_RET_Q2_0036",
+          "stratum": "clean:retail:quarter:2",
+          "fingerprint": "480fd922da40397c46c65f896773e22b16910892f64455ea0888c9e213dfbe11"
+        },
+        {
+          "record_id": "DB_FIE_M1_00047",
+          "stratum": "clean:field_services:month:1",
+          "fingerprint": "73c38f7f6691150f3a35c007b2f3e378719b9acad4376a4acccf8c872c3dc779"
+        },
+        {
+          "record_id": "DB_FIE_Q2_00064",
+          "stratum": "clean:field_services:quarter:2",
+          "fingerprint": "6f5598f88f44d08f8c6a74bb60c1eccc67fc665da7cf75952cfafc8fe9fcac9f"
+        },
+        {
+          "record_id": "DB_FIE_Q5_00074",
+          "stratum": "clean:field_services:quarter:5",
+          "fingerprint": "b63e8d16359242b42c72d64ac1164088133162a6d9d3c2761fa63efd016f4c20"
+        },
+        {
+          "record_id": "DB_FIE_Y3_00083",
+          "stratum": "clean:field_services:year:3",
+          "fingerprint": "dea3ce2800ee39a8b503a8628acf1a82c7a755b15912abca7684687f336f8218"
+        },
+        {
+          "record_id": "DB_HEA_M1_00182",
+          "stratum": "clean:healthcare_clinic:month:1",
+          "fingerprint": "7b5525f04fce15ed992f21801073e0e7da846a779b45ff259578afc0caaeaf75"
+        },
+        {
+          "record_id": "DB_HEA_M4_00192",
+          "stratum": "clean:healthcare_clinic:month:4",
+          "fingerprint": "71d3587c471743cc36b3566f6c23585e7915b4f45d7d6ac7f3573429fc18e0ba"
+        },
+        {
+          "record_id": "DB_HEA_Q2_00201",
+          "stratum": "clean:healthcare_clinic:quarter:2",
+          "fingerprint": "8f675b96428b203697c153a881ce56434f370f58d94875c7ec725f416686509d"
+        },
+        {
+          "record_id": "DB_HEA_Q5_00208",
+          "stratum": "clean:healthcare_clinic:quarter:5",
+          "fingerprint": "daf26a073f32f439ee86026e172fc4b080c31ee3e57d94e540bba6d2a85e8e41"
+        },
+        {
+          "record_id": "DB_HEA_Y3_00218",
+          "stratum": "clean:healthcare_clinic:year:3",
+          "fingerprint": "dde9d50484465ca63dcbd2dabbbb134d6dcd5101c1ca5bee967447626e01e5d5"
+        },
+        {
+          "record_id": "DB_MAN_M1_00271",
+          "stratum": "clean:manufacturing:month:1",
+          "fingerprint": "bdd9462283da2967ccdd54c744a0b65e12e7943a64ee5a6e638a3fff55c12282"
+        },
+        {
+          "record_id": "DB_MAN_M4_00280",
+          "stratum": "clean:manufacturing:month:4",
+          "fingerprint": "667e96552d44ec73d588676edb9bd78823be0e3bebcec9c191cb802e608662fb"
+        },
+        {
+          "record_id": "DB_MAN_Q2_00290",
+          "stratum": "clean:manufacturing:quarter:2",
+          "fingerprint": "0f168b54f61d8ce09f8e649f2644418fa2d4812ed5934c67efad3eb4ab11c74d"
+        },
+        {
+          "record_id": "DB_PRO_M1_00002",
+          "stratum": "clean:professional_services:month:1",
+          "fingerprint": "a793ecccf41c578ba2b026f3ee87617dc7437c40ab2c2cc0ddbea8ec35fd7582"
+        },
+        {
+          "record_id": "DB_PRO_M1_00226",
+          "stratum": "clean:property_management:month:1",
+          "fingerprint": "e03e4ae367d05ec1febdad7dfeba90d566bfddfb6a3646190d32734d4f5152ee"
+        },
+        {
+          "record_id": "DB_PRO_M4_00010",
+          "stratum": "clean:professional_services:month:4",
+          "fingerprint": "2f22286f636208f93761b1b43f037e4f1bcd31a4f3e07c98acfa850250ae0ec9"
+        },
+        {
+          "record_id": "DB_PRO_M4_00235",
+          "stratum": "clean:property_management:month:4",
+          "fingerprint": "ef0201a2ea35bbdaf527d660b609e0f05341d596c2e40271d922113beab46a49"
+        },
+        {
+          "record_id": "DB_PRO_Q2_00020",
+          "stratum": "clean:professional_services:quarter:2",
+          "fingerprint": "6aa4a18a40006c274912ae609783049151a4312ad98647ed8fdbda0fd5b7898f"
+        },
+        {
+          "record_id": "DB_PRO_Q2_00244",
+          "stratum": "clean:property_management:quarter:2",
+          "fingerprint": "fff549fd3ad7e68db1a76b5cf46c56b744597f7ad26ee022789f1758b02228a2"
+        },
+        {
+          "record_id": "DB_PRO_Q5_00029",
+          "stratum": "clean:professional_services:quarter:5",
+          "fingerprint": "66345a33d98a926240c32dfcb7ad7a2f132256b3d103c3ccca0eae8d92a54a03"
+        },
+        {
+          "record_id": "DB_PRO_Q5_00254",
+          "stratum": "clean:property_management:quarter:5",
+          "fingerprint": "5746b416a00a0510f2677559cb885e61302b7159d79debf7d3b6ffd3dc6c9eaa"
+        },
+        {
+          "record_id": "DB_PRO_Y3_00038",
+          "stratum": "clean:professional_services:year:3",
+          "fingerprint": "e3dacad4df5e7aed0c77bff0acd7e92d03e250e0ff39ba8d05d2212d124bc826"
+        },
+        {
+          "record_id": "DB_PRO_Y3_00264",
+          "stratum": "clean:property_management:year:3",
+          "fingerprint": "2be7f5828a7c36fc283165b0305cb3d7f2e2c614ea7ee3bf101686149c3fddcd"
+        },
+        {
+          "record_id": "DB_RET_M1_00091",
+          "stratum": "clean:retail:month:1",
+          "fingerprint": "47edbc4c54b52ba12d83c10ca0c92e63145f2784bbeaeb33e2c1286e5453bd5e"
+        },
+        {
+          "record_id": "DB_RET_Q5_00118",
+          "stratum": "clean:retail:quarter:5",
+          "fingerprint": "81d7e171d2f8f0ca2557250564fd184d97b8f1498109631680eb6934895aaab3"
+        },
+        {
+          "record_id": "DB_RET_Y3_00127",
+          "stratum": "clean:retail:year:3",
+          "fingerprint": "0fab32fe7f7e8bc287c8b84414278a01fa21dfdd75f0fd68a69a6be533497e10"
+        },
+        {
+          "record_id": "DB_SUB_M1_00317",
+          "stratum": "clean:subscription_saas:month:1",
+          "fingerprint": "c51b33505f6eb4406a36e03b91711e5913f723b92dcbc350ceba78e4e5b4f6ed"
+        },
+        {
+          "record_id": "DB_SUB_M4_00327",
+          "stratum": "clean:subscription_saas:month:4",
+          "fingerprint": "05e1c5b7cd16fed3a8b1fe33909de63e2422c4be08832b4e92687067332248f5"
+        },
+        {
+          "record_id": "DB_SUB_Q2_00336",
+          "stratum": "clean:subscription_saas:quarter:2",
+          "fingerprint": "38e75a4cfa6bcf057c6fc2874fc0036be244d4ff0d95661632510f9e5f1945b0"
+        },
+        {
+          "record_id": "DB_SUB_Q5_00345",
+          "stratum": "clean:subscription_saas:quarter:5",
+          "fingerprint": "ff72a2a66b3082d24a69fd1421af9c74657151bde650e8af389227738035aa82"
+        },
+        {
+          "record_id": "DB_SUB_Y3_00354",
+          "stratum": "clean:subscription_saas:year:3",
+          "fingerprint": "acc35f330ac3dbde1e21cc8e47a983b9ad64d96acbd9c89694c190950dc12f4b"
+        },
+        {
+          "record_id": "DB_WHO_M1_00136",
+          "stratum": "clean:wholesale_distribution:month:1",
+          "fingerprint": "2f7d3497557a34496dd1c5d98ea8f9f2ee9820195e9a615b36b581ede53d2fcc"
+        },
+        {
+          "record_id": "DB_WHO_M4_00147",
+          "stratum": "clean:wholesale_distribution:month:4",
+          "fingerprint": "372d2a81ea4e329e596d3d29be7d91025dc66f2881290b783ee40228ac6b9ed9"
+        },
+        {
+          "record_id": "DB_WHO_Q2_00156",
+          "stratum": "clean:wholesale_distribution:quarter:2",
+          "fingerprint": "7811e8aa7e31145ceceb1d18d14d23a8845651a1dc167f7e3021277fab03d9cf"
+        },
+        {
+          "record_id": "DB_WHO_Q5_00165",
+          "stratum": "clean:wholesale_distribution:quarter:5",
+          "fingerprint": "6970e18e3cc04ed070a28752299b029d3b7eae9022cd2d1907d97529c22baf53"
+        },
+        {
+          "record_id": "DB_WHO_Y3_00174",
+          "stratum": "clean:wholesale_distribution:year:3",
+          "fingerprint": "adee44d6344ca35655d3cc6aab3629007199851183f56df5081a94ad7aece5c4"
+        },
+        {
+          "record_id": "MAIN_NEG_01_ASSET_DISPOSAL_MISMATCH",
+          "stratum": "conflict:asset_disposal_mismatch",
+          "fingerprint": "f35d9bcb3e4fb5b41f2c845f3852c987565a9f48b4568d6f18327a84fe19c90f"
+        },
+        {
+          "record_id": "MAIN_NEG_01_DEFERRED_TAX_ROLLFORWARD_MISMATC",
+          "stratum": "conflict:deferred_tax_rollforward_mismatch",
+          "fingerprint": "7ed3cf1e03e737ab0ce98dbe228c4be30cb6f0f2c95239d74f7bb4dab08d432d"
+        },
+        {
+          "record_id": "MAIN_NEG_01_PERFORMANCE_OBLIGATION_RELEASE_M",
+          "stratum": "conflict:performance_obligation_release_mismatch",
+          "fingerprint": "433bc5811d93153848600931e9813857634478712166b2bad5ff28074408683b"
+        },
+        {
+          "record_id": "MAIN_NEG_01_SCHEDULE_ROLLFORWARD_MISMATCH",
+          "stratum": "conflict:schedule_rollforward_mismatch",
+          "fingerprint": "16b29e59642bf2d9afd5674b419935ca87b9d0da2d73b8ea73d09fe06a25e61e"
+        },
+        {
+          "record_id": "MAIN_NEG_02_DUPLICATE_REFERENCE_CONFLICT",
+          "stratum": "conflict:duplicate_reference_conflict",
+          "fingerprint": "63e3fe9470f31a3d326eaeb5a9540f90b0e5b07e9967cfaf669c0721ae13a792"
+        },
+        {
+          "record_id": "MAIN_NEG_02_INVENTORY_ROLLFORWARD_MISMATCH",
+          "stratum": "conflict:inventory_rollforward_mismatch",
+          "fingerprint": "76218ead3aad033a242123d93813e200424d913ebfd72e99ee1257e9f2a3a882"
+        },
+        {
+          "record_id": "MAIN_NEG_02_INVOICE_TOTAL_MISMATCH",
+          "stratum": "conflict:invoice_total_mismatch",
+          "fingerprint": "e6e10f29cbfa5182d905ba26c3022f0f71263dd19c1bebed555c605bc8672d92"
+        },
+        {
+          "record_id": "MAIN_NEG_02_LEASE_SCHEDULE_MISMATCH",
+          "stratum": "conflict:lease_schedule_mismatch",
+          "fingerprint": "2e1ffe48b64998804e4e02a89a5ecc71d421b7af420bf301754648872e8f483e"
+        },
+        {
+          "record_id": "MAIN_NEG_02_RECLASSIFICATION_SUPPORT_MISMATC",
+          "stratum": "conflict:reclassification_support_mismatch",
+          "fingerprint": "8c154f3270dc78dc36f948257a372d76c87f4b851bd9462ef357267dc88a72a5"
+        },
+        {
+          "record_id": "MAIN_NEG_04_EXCHANGE_RATE_MISMATCH",
+          "stratum": "conflict:exchange_rate_mismatch",
+          "fingerprint": "d77a91cbc7b8e5746bf4ae4a155f2f66c047d659583c3732ef185f1812b6041d"
+        },
+        {
+          "record_id": "MAIN_NEG_04_FX_SETTLEMENT_MISMATCH",
+          "stratum": "conflict:fx_settlement_mismatch",
+          "fingerprint": "f015af0e47319d37226aa07d4ef781b5da4948c07c72f0d151bd1364db93d8da"
+        },
+        {
+          "record_id": "MAIN_NEG_04_INPUT_TAX_MISMATCH",
+          "stratum": "conflict:input_tax_mismatch",
+          "fingerprint": "2e03c3e2c935b0a93e4d14f11e1e46710766288723d6ac7f703a8998103a42bc"
+        },
+        {
+          "record_id": "MAIN_NEG_04_LEASE_REMEASUREMENT_MISMATCH",
+          "stratum": "conflict:lease_remeasurement_mismatch",
+          "fingerprint": "8324e8f165ce00a95386f9f145f5c29776efefe4a1674d164b3a22b255fa6e3a"
+        },
+        {
+          "record_id": "MAIN_NEG_04_TAX_RATE_MISMATCH",
+          "stratum": "conflict:tax_rate_mismatch",
+          "fingerprint": "683ee6582447e1a5c90ca920f9ef993e728f55388933b9cb00a173985319014a"
+        },
+        {
+          "record_id": "MAIN_NEG_04_TRANSFER_MISMATCH",
+          "stratum": "conflict:transfer_mismatch",
+          "fingerprint": "92c6b4c7f19293d2ceeb9edca88555090a38780cd6757791ded13cd38af00d86"
+        },
+        {
+          "record_id": "MAIN_NEG_06_JURISDICTION_TAX_MISMATCH",
+          "stratum": "conflict:jurisdiction_tax_mismatch",
+          "fingerprint": "3dfeb52e82dae3b460fc869a27ed81cb0a5a344e411cbddb31f41a5b4d650580"
+        },
+        {
+          "record_id": "MAIN_NEG_06_TAX_TOTAL_MISMATCH",
+          "stratum": "conflict:tax_total_mismatch",
+          "fingerprint": "2dd876b80c922a5729f70a604263f50c087bdac381c5e81b2d3ac52a5a5f4c79"
+        },
+        {
+          "record_id": "MAIN_NEG_07_STATEMENT_BALANCE_MISMATCH",
+          "stratum": "conflict:statement_balance_mismatch",
+          "fingerprint": "a441e1a57eaa1167748062db326516fad495526f7d1fb2d98a155e747c6dc8de"
+        },
+        {
+          "record_id": "MAIN_NEG_08_BANK_CLOSING_MISMATCH",
+          "stratum": "conflict:bank_closing_mismatch",
+          "fingerprint": "f9420535d97c04b5014a88f1914f3861010e87225a26c4c0feca33be55f1b65a"
+        },
+        {
+          "record_id": "MAIN_NEG_08_REMEASUREMENT_MISMATCH",
+          "stratum": "conflict:remeasurement_mismatch",
+          "fingerprint": "d5d981a59b6a94226d7e527a8de7c8196a5c8cc3a686a21477b54575689795a4"
+        },
+        {
+          "record_id": "MAIN_NEG_09_PAYMENT_ALLOCATION_MISMATCH",
+          "stratum": "conflict:payment_allocation_mismatch",
+          "fingerprint": "c76d8b144bbc18c92136e6eb3e71d0e2f276dd574d22e3c8a9ccfeec5ed04a85"
+        },
+        {
+          "record_id": "MAIN_NEG_09_SSP_ALLOCATION_MISMATCH",
+          "stratum": "conflict:ssp_allocation_mismatch",
+          "fingerprint": "f3565f3394ad7938e84c957397a12f21ba8d59279439cbac6b9b51e3a07c4789"
+        },
+        {
+          "record_id": "MAIN_NEG_09_TAX_EXEMPTION_CONFLICT",
+          "stratum": "conflict:tax_exemption_conflict",
+          "fingerprint": "9e4d57204f20146cd08a564dd76d94944db94d07136d024fb6e147d17f47629a"
+        }
+      ]
+    }
+  }
+}

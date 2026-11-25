@@ -1,0 +1,90 @@
+{
+  "has_inconsistency": false,
+  "inconsistency_codes": [],
+  "inconsistency_notes": [],
+  "entries": [
+    {
+      "doc_refs": ["D003"],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Service Revenue",
+      "amount": 1250.0
+    },
+    {
+      "doc_refs": ["D005"],
+      "debit_account": "Cash",
+      "credit_account": "Accounts Receivable",
+      "amount": 10809.74
+    },
+    {
+      "doc_refs": ["D016"],
+      "debit_account": "Cash",
+      "credit_account": "Accounts Receivable",
+      "amount": 23986.29
+    },
+    {
+      "doc_refs": ["D016"],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Service Revenue",
+      "amount": 7912.65
+    },
+    {
+      "doc_refs": ["D016"],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Service Revenue",
+      "amount": 11011.42
+    },
+    {
+      "doc_refs": ["D016"],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Service Revenue",
+      "amount": 5684.19
+    },
+    {
+      "doc_refs": ["D006"],
+      "debit_account": "Accounts Payable",
+      "credit_account": "Cash",
+      "amount": 12268.97
+    },
+    {
+      "doc_refs": ["D009"],
+      "debit_account": "Rent Expense",
+      "credit_account": "Right-of-Use Asset",
+      "amount": 2739.95
+    },
+    {
+      "doc_refs": ["D012"],
+      "debit_account": "Unearned Revenue",
+      "credit_account": "Service Revenue",
+      "amount": 8889.44
+    },
+    {
+      "doc_refs": ["D018"],
+      "debit_account": "Travel Expense",
+      "credit_account": "Office Supplies Expense",
+      "amount": 249.62
+    },
+    {
+      "doc_refs": ["D007"],
+      "debit_account": "Salaries Expense",
+      "credit_account": "Cash",
+      "amount": 15583.67
+    }
+  ],
+  "balance_sheet": {
+    "assets": {
+      "Cash": -49555.47,
+      "Accounts Receivable": 1250.0,
+      "Prepaid Rent": -8219.84,
+      "Office Supplies": -249.62
+    },
+    "liabilities": {
+      "Accounts Payable": -12268.97,
+      "Unearned Revenue": -8889.44,
+      "Rent Liability": -2739.95
+    },
+    "equity": {
+      "Owner's Equity": 52078.48,
+      "Retained Earnings": 3034.44
+    }
+  }
+}

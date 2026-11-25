@@ -1,0 +1,113 @@
+{
+  "has_inconsistency": false,
+  "inconsistency_codes": [],
+  "inconsistency_notes": [],
+  "entries": [
+    {
+      "doc_refs": ["D003"],
+      "debit_account": "Office Supplies",
+      "credit_account": "Accounts Payable",
+      "amount": 12268.97
+    },
+    {
+      "doc_refs": ["D013"],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Service Revenue",
+      "amount": 7912.65
+    },
+    {
+      "doc_refs": ["D002"],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Service Revenue",
+      "amount": 10809.74
+    },
+    {
+      "doc_refs": ["D011"],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Service Revenue",
+      "amount": 20001.24
+    },
+    {
+      "doc_refs": ["D014"],
+      "debit_account": "Accounts Receivable",
+      "credit_account": "Service Revenue",
+      "amount": 11011.42
+    },
+    {
+      "doc_refs": ["D016"],
+      "debit_account": "Cash",
+      "credit_account": "Accounts Receivable",
+      "amount": 23986.29
+    },
+    {
+      "doc_refs": ["D005", "D016"],
+      "debit_account": "Cash",
+      "credit_account": "Accounts Receivable",
+      "amount": 10809.74
+    },
+    {
+      "doc_refs": ["D005"],
+      "debit_account": "Cash",
+      "credit_account": "Accounts Receivable",
+      "amount": 10809.74
+    },
+    {
+      "doc_refs": ["D006"],
+      "debit_account": "Cash",
+      "credit_account": "Accounts Payable",
+      "amount": 12268.97
+    },
+    {
+      "doc_refs": ["D009"],
+      "debit_account": "Rent Expense",
+      "credit_account": "Right-of-Use Asset",
+      "amount": 2739.95
+    },
+    {
+      "doc_refs": ["D012"],
+      "debit_account": "Unearned Revenue",
+      "credit_account": "Service Revenue",
+      "amount": 8889.44
+    },
+    {
+      "doc_refs": ["D018"],
+      "debit_account": "Travel Expense",
+      "credit_account": "Office Supplies Expense",
+      "amount": 249.62
+    }
+  ],
+  "balance_sheet": {
+    "assets": {
+      "Cash": 1248.67,
+      "Accounts Receivable": 19575.36,
+      "Prepaid Rent": -6252.89,
+      "Prepaid Insurance": 1681.97,
+      "Office Supplies": 245.96,
+      "Equipment": 0,
+      "Furniture": 0,
+      "Accumulated Depreciation": 0
+    },
+    "liabilities": {
+      "Accounts Payable": -9655.92,
+      "Accrued Expenses": 669.1,
+      "Unearned Revenue": -7699.53,
+      "Input Tax Receivable": 0,
+      "Input CGST Receivable": 0,
+      "Input SGST Receivable": 0,
+      "Input IGST Receivable": 0,
+      "Sales Tax Payable": 0,
+      "CGST Payable": 0,
+      "SGST Payable": 0,
+      "IGST Payable": 0,
+      "Loans Payable": 0,
+      "Notes Payable": 0,
+      "Lease Liability": 0,
+      "Lease Interest Expense": 0,
+      "Lease Amortization Expense": 0
+    },
+    "equity": {
+      "Owner's Equity": 52078.48,
+      "Retained Earnings": 3034.44
+    }
+  }
+}
