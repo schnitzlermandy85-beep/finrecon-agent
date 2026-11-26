@@ -10,12 +10,14 @@ from pathlib import Path
 
 from finrecon.agents import AgentConfig, run_condition
 from finrecon.checks import reconcile
-from finrecon.clients import OllamaChatClient, Reply, ScriptedClient
+from finrecon.clients import OllamaChatClient, OpenAIChatClient, Reply, ScriptedClient
 from finrecon.evaluate import (
     DEFAULT_EXPERIMENTS,
     DEFAULT_RECORDS,
+    audit_reconciliation,
     evaluate,
     load_packet_records,
+    load_validation_records,
 )
 
 
@@ -37,7 +39,11 @@ def cmd_checks(args: argparse.Namespace) -> int:
 
 
 def cmd_eval(args: argparse.Namespace) -> int:
-    if args.split:
+    if args.validation_ids:
+        if args.split:
+            raise ValueError("--validation-ids and --split are mutually exclusive")
+        packets = load_validation_records(args.records, args.validation_ids, args.limit)
+    elif args.split:
         from finbalance.benchmark.dataset import load_records
 
         from finrecon.split import (
@@ -66,20 +72,27 @@ def cmd_eval(args: argparse.Namespace) -> int:
     else:
         packets = load_packet_records(args.records or DEFAULT_RECORDS, args.packets)
 
-    client = OllamaChatClient(model=args.model, host=args.host, num_ctx=args.num_ctx)
+    if args.backend == "openai":
+        client = OpenAIChatClient(args.model or "Qwen3-14B", args.host or "http://127.0.0.1:8014/v1")
+    else:
+        client = OllamaChatClient(
+            model=args.model or "qwen2.5:7b",
+            host=args.host or "http://127.0.0.1:11434",
+            num_ctx=args.num_ctx,
+        )
     config = AgentConfig(
         temperature=args.temperature,
         max_tokens=args.max_tokens,
         max_steps=args.max_steps,
         max_tool_calls=args.max_tool_calls,
         context_char_budget=args.context_budget,
+        evidence_batch_size=args.evidence_batch_size,
     )
     out_dir = args.out or DEFAULT_EXPERIMENTS / datetime.now().strftime("%Y%m%d-%H%M%S")
-    print(f"→ 条件 {args.conditions}｜模型 {args.model}｜输出 {out_dir}")
-    results = evaluate(packets, args.conditions, client, config, out_dir)
+    print(f"→ 条件 {args.conditions}｜模型 {client.model}｜输出 {out_dir}")
+    results = evaluate(packets, args.conditions, client, config, out_dir, workers=args.workers, resume=args.resume)
     for condition, row in results["scores"].items():
-        detail = "，".join(f"{packet} {score:.2f}" for packet, score in row["per_packet"].items())
-        print(f"  {condition}: 均值 {row['mean']:.2f}（{detail}）")
+        print(f"  {condition}: {len(row['per_packet'])} 包，均值 {row['mean']:.2f}")
     print(f"→ 报告 {out_dir / 'report.md'}")
     return 0
 
@@ -105,6 +118,39 @@ def cmd_score(args: argparse.Namespace) -> int:
         mean_points += result["points"]
     count = max(1, len(packets))
     print(f"原始均分 {mean_raw / count:.2f}｜修复后均分 {mean_points / count:.2f}")
+    return 0
+
+
+def cmd_audit(args: argparse.Namespace) -> int:
+    packets = load_validation_records(args.records, args.validation_ids)
+    payload = json.dumps(audit_reconciliation(packets), ensure_ascii=False, indent=2) + "\n"
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(payload, encoding="utf-8")
+    print(payload, end="")
+    return 0
+
+
+def cmd_diagnose(args: argparse.Namespace) -> int:
+    from finrecon.diagnose import diagnose_answers
+
+    packets = load_validation_records(args.records, args.validation_ids)
+    report = diagnose_answers(packets, args.answers)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({key: value for key, value in report.items() if key != "packets"}, ensure_ascii=False))
+    return 0
+
+
+def cmd_compare(args: argparse.Namespace) -> int:
+    from finrecon.diagnose import compare_runs
+
+    before, after, ids = [json.loads(path.read_text(encoding="utf-8"))
+                          for path in (args.before, args.after, args.validation_ids)]
+    result = json.dumps(compare_runs(before, after, set(ids)), indent=2) + "\n"
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(result, encoding="utf-8")
+    print(result, end="")
     return 0
 
 
@@ -230,16 +276,22 @@ def build_parser() -> argparse.ArgumentParser:
     ev.add_argument("--packets", nargs="+", default=["A", "B"])
     ev.add_argument("--split", choices=["dev", "test"], help="使用冻结的 dev/test 划分")
     ev.add_argument("--split-manifest", default=None, help="划分清单路径")
+    ev.add_argument("--validation-ids", type=Path, help="JSON list with validation IDs only")
+    ev.add_argument("--limit", type=int, help="Size of the deterministic validation subset")
+    ev.add_argument("--workers", type=int, default=1, help="Concurrent packets on the same model endpoint")
+    ev.add_argument("--resume", action="store_true", help="Reuse compatible completed packet checkpoints")
     ev.add_argument("--records", type=Path, default=DEFAULT_RECORDS)
     ev.add_argument("--out", type=Path)
-    ev.add_argument("--model", default="qwen2.5:7b")
-    ev.add_argument("--host", default="http://127.0.0.1:11434")
+    ev.add_argument("--backend", choices=["ollama", "openai"], default="ollama")
+    ev.add_argument("--model")
+    ev.add_argument("--host")
     ev.add_argument("--num-ctx", type=int, default=20480)
     ev.add_argument("--max-tokens", type=int, default=4096)
     ev.add_argument("--temperature", type=float, default=0.0)
     ev.add_argument("--max-steps", type=int, default=6)
     ev.add_argument("--max-tool-calls", type=int, default=4)
     ev.add_argument("--context-budget", type=int, default=14000)
+    ev.add_argument("--evidence-batch-size", type=int, default=3)
     ev.set_defaults(func=cmd_eval)
 
     score = sub.add_parser("score", help="给任意答卷目录打分")
@@ -247,6 +299,26 @@ def build_parser() -> argparse.ArgumentParser:
     score.add_argument("--packets", nargs="+", default=["A", "B"])
     score.add_argument("--records", type=Path, default=DEFAULT_RECORDS)
     score.set_defaults(func=cmd_score)
+
+    audit = sub.add_parser("audit-validation", help="Compare reconciliation on validation only")
+    audit.add_argument("--records", required=True, type=Path)
+    audit.add_argument("--validation-ids", required=True, type=Path)
+    audit.add_argument("--out", type=Path)
+    audit.set_defaults(func=cmd_audit)
+
+    diagnose = sub.add_parser("diagnose-validation", help="Break down normal-packet posting and reference errors")
+    diagnose.add_argument("--records", required=True, type=Path)
+    diagnose.add_argument("--validation-ids", required=True, type=Path)
+    diagnose.add_argument("--answers", required=True, type=Path)
+    diagnose.add_argument("--out", required=True, type=Path)
+    diagnose.set_defaults(func=cmd_diagnose)
+
+    compare = sub.add_parser("compare-validation", help="Compare the cost and quality of two complete validation runs")
+    compare.add_argument("--before", required=True, type=Path)
+    compare.add_argument("--after", required=True, type=Path)
+    compare.add_argument("--validation-ids", required=True, type=Path)
+    compare.add_argument("--out", required=True, type=Path)
+    compare.set_defaults(func=cmd_compare)
 
     split_parser = sub.add_parser("split", help="数据集划分（dev/test）")
     split_sub = split_parser.add_subparsers(dest="split_command", required=True)

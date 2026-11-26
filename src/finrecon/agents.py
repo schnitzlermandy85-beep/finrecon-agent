@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -40,6 +41,7 @@ class AgentConfig:
     revise_rounds: int = 1
     max_documents: int = 16
     decompose_max_tokens: int = 700
+    evidence_batch_size: int = 3
     tools: tuple[str, ...] = TOOL_SET
 
 
@@ -53,6 +55,8 @@ class AgentResult:
     steps: int = 0
     usage: dict[str, int] = field(default_factory=dict)
     truncated_context: int = 0
+    extraction: list[dict[str, Any]] = field(default_factory=list)
+    citation_changes: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -66,6 +70,8 @@ class AgentResult:
             "steps": self.steps,
             "usage": self.usage,
             "truncated_context": self.truncated_context,
+            "extraction": self.extraction,
+            "citation_changes": self.citation_changes,
         }
 
 
@@ -384,17 +390,36 @@ def run_decompose(
     针对 A 包的失败模式：13 笔业务只写 6 笔、金额写成负数、报表把损益科目塞进权益。
     一次只问一张单据，上下文小、职责单一，覆盖率显著高于一次性长 prompt。
     """
+    return _decompose(client, record, config, "decompose", reconcile(record))
+
+
+def run_indexed_decompose(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    """Resolve posted evidence first and retain the per-document posting extractor."""
+    return _decompose(client, record, config, "indexed_decompose", _indexed_findings(record))
+
+
+def _indexed_findings(record: Any) -> list[Finding]:
+    from finrecon.evidence import PacketEvidence
+    from finrecon.invariants import reconcile_evidence
+
+    return reconcile_evidence(PacketEvidence(record))
+
+
+def _decompose(
+    client: ChatClient, record: Any, config: AgentConfig, condition: str, findings: list[Finding],
+) -> AgentResult:
     from finrecon.prompts import decompose_prompt
     from finrecon.rules import apply_conventions, deterministic_entries, enrich
 
-    findings = reconcile(record)
     usage: dict[str, int] = {}
     steps = 0
 
     if findings:
         # 冲突包：直接按契约输出，不做分录抽取（避免多记）
         text = json.dumps(coerce(record, findings, None).submission, ensure_ascii=False)
-        return _finalize("decompose", record, text, findings, [], 0, usage)
+        return _finalize(condition, record, text, findings, [], 0, usage)
 
     documents = [
         doc
@@ -432,12 +457,197 @@ def run_decompose(
         "balance_sheet": {"assets": {}, "liabilities": {}, "equity": {}},
     }
     text = json.dumps(submission, ensure_ascii=False)
-    result = _finalize("decompose", record, text, findings, [], steps, usage)
+    result = _finalize(condition, record, text, findings, [], steps, usage)
     result.guarded.notes.extend(convention_notes)
     return result
 
 
 CONDITIONS["decompose"] = run_decompose
+CONDITIONS["indexed_decompose"] = run_indexed_decompose
+
+
+def run_evidence_agent(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    """Check indexed evidence, extract bounded batches, then post to the shared ledger."""
+    from finrecon.evidence import DocumentEvidence, PacketEvidence
+    from finrecon.invariants import reconcile_evidence
+    from finrecon.prompts import evidence_prompt
+    from finrecon.rules import apply_conventions, deterministic_entries
+
+    if config.evidence_batch_size < 1:
+        raise ValueError("evidence_batch_size must be positive")
+    packet = PacketEvidence(record)
+    findings = reconcile_evidence(packet)
+    usage: dict[str, int] = {}
+    steps = 0
+    notes: list[str] = []
+    if findings:
+        text = coerce(record, findings, None).text
+        return _finalize("evidence_agent", record, text, findings, [], steps, usage)
+
+    deterministic = deterministic_entries(record)
+    payroll_covered = {
+        entry["doc_refs"][0] for entry in deterministic if entry["debit_account"] == "Salaries Expense"
+    }
+    support_only = SUPPORT_ONLY | {"secondary_copy", "memo", "tax_exemption_certificate", "ssp_rate_card"}
+    sources = [doc for doc in packet.documents if doc.kind not in support_only and doc.doc_id not in payroll_covered]
+    all_doc_ids = {doc.doc_id for doc in packet.documents}
+    accounts = set(record.allowed_accounts)
+
+    def extract(documents: list[DocumentEvidence]) -> list[dict[str, Any]]:
+        nonlocal steps
+        steps += 1
+        reply = client.chat(
+            [{"role": "user", "content": evidence_prompt(record, packet, documents)}],
+            temperature=config.temperature,
+            max_tokens=min(config.max_tokens, config.decompose_max_tokens * len(documents)),
+            timeout=config.timeout,
+        )
+        _add_usage(usage, reply.usage)
+        parsed = parse_submission_object(reply.text) or {}
+        supplied = parsed.get("documents")
+        ids = {doc.doc_id for doc in documents}
+        groups = {}
+        if isinstance(supplied, list):
+            for group in supplied:
+                if not isinstance(group, dict) or not isinstance(group.get("doc_id"), str):
+                    continue
+                doc_id, postings = group["doc_id"], group.get("postings")
+                if doc_id in ids and isinstance(postings, list):
+                    groups[doc_id] = postings
+
+        result = []
+        for doc in documents:
+            if doc.doc_id not in groups:
+                if len(documents) > 1:
+                    result.extend(extract([doc]))
+                else:
+                    notes.append(f"Missing valid extraction for {doc.doc_id}")
+                continue
+            for entry in _parse_postings(json.dumps({"postings": groups[doc.doc_id]})):
+                debit, credit = entry["debit_account"], entry["credit_account"]
+                if debit not in accounts or credit not in accounts or debit == credit or not math.isfinite(entry["amount"]):
+                    continue
+                entry["doc_refs"] = list(dict.fromkeys([doc.doc_id] + [ref for ref in entry["doc_refs"] if ref in all_doc_ids]))
+                result.append(entry)
+        return result
+
+    postings = []
+    for start in range(0, len(sources), config.evidence_batch_size):
+        postings.extend(extract(sources[start:start + config.evidence_batch_size]))
+    postings.extend(entry for entry in deterministic if {entry["debit_account"], entry["credit_account"]} <= accounts)
+    unique = {}
+    for entry in postings:
+        # Equal amounts on different source documents can be distinct transactions.
+        key = (entry["doc_refs"][0], entry["debit_account"], entry["credit_account"], entry["amount"])
+        if key not in unique:
+            unique[key] = entry
+        else:
+            saved = unique[key]
+            saved["doc_refs"] = list(dict.fromkeys(saved["doc_refs"] + entry["doc_refs"]))
+    entries, convention_notes = apply_conventions(record, list(unique.values()))
+    text = json.dumps({
+        "has_inconsistency": False, "inconsistency_codes": [], "inconsistency_notes": [],
+        "entries": entries, "balance_sheet": {"assets": {}, "liabilities": {}, "equity": {}},
+    }, ensure_ascii=False)
+    result = _finalize("evidence_agent", record, text, [], [], steps, usage)
+    result.guarded.notes.extend(notes + convention_notes)
+    return result
+
+
+CONDITIONS["evidence_agent"] = run_evidence_agent
+
+
+def run_indexed_decompose_v2(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    return _run_indexed_journal(client, record, config, "indexed_decompose_v2")
+
+
+def run_indexed_decompose_citations(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    return _run_indexed_journal(client, record, config, "indexed_decompose_citations")
+
+
+def _run_indexed_journal(
+    client: ChatClient, record: Any, config: AgentConfig, condition: str,
+) -> AgentResult:
+    from finrecon.evidence import PacketEvidence
+    from finrecon.invariants import reconcile_evidence
+    from finrecon.journal import JournalPlan
+
+    packet = PacketEvidence(record)
+    findings = reconcile_evidence(packet)
+    if findings:
+        text = coerce(record, findings, None).text
+        return _finalize(condition, record, text, findings, [], 0, {})
+
+    plan = JournalPlan(packet, record)
+    usage: dict[str, int] = {}
+    trace = []
+    postings = {}
+    steps, remaining_retries = 0, config.max_failures
+    for source in plan.sources:
+        entries = plan.deterministic(source)
+        mode = "deterministic" if entries else "model"
+        valid = True
+        attempts = 0
+        if not entries:
+            linked = plan.links(source)[:5]
+            prompt = plan.prompt(source, linked)
+            while True:
+                reply = client.chat(
+                    [{"role": "user", "content": prompt}], temperature=config.temperature,
+                    max_tokens=min(config.max_tokens, config.decompose_max_tokens * (2 if attempts else 1)),
+                    timeout=config.timeout,
+                )
+                steps += 1
+                attempts += 1
+                _add_usage(usage, reply.usage)
+                decoded, valid = plan.decode(source, parse_submission_object(reply.text), linked)
+                if valid or not entries:
+                    entries = decoded
+                if valid or attempts > 1 or remaining_retries <= 0:
+                    break
+                remaining_retries -= 1
+                prompt += "\nYour previous reply did not fully validate. Return only a complete postings JSON object."
+        trace.append({"source": source.doc_id, "document_type": source.kind, "mode": mode,
+                      "entries": len(entries), "attempts": attempts, "valid": valid,
+                      "controls": plan.event_controls.get(source.doc_id, ())})
+        for index, entry in enumerate(entries):
+            identity = (entry.source, entry.debit, entry.credit, entry.amount, frozenset(entry.citations),
+                        index if mode == "deterministic" else None)
+            postings.setdefault(identity, entry)
+
+    entries = [entry.to_dict() for entry in postings.values()]
+    citation_changes = []
+    if condition == "indexed_decompose_citations":
+        from finrecon.citations import CitationResolver
+
+        resolver = CitationResolver(packet)
+        for index, entry in enumerate(entries):
+            refs, reason = resolver.resolve(entry)
+            if reason:
+                citation_changes.append({"posting_index": index, "reason": reason,
+                                         "before": entry["doc_refs"], "after": refs})
+                entry["doc_refs"] = list(refs)
+    text = json.dumps({
+        "has_inconsistency": False, "inconsistency_codes": [], "inconsistency_notes": [],
+        "entries": entries,
+        "balance_sheet": {"assets": {}, "liabilities": {}, "equity": {}},
+    }, ensure_ascii=False)
+    result = _finalize(condition, record, text, [], [], steps, usage)
+    result.extraction = trace
+    result.citation_changes = citation_changes
+    if invalid := [item["source"] for item in trace if not item["valid"]]:
+        result.guarded.notes.append(f"Incomplete extraction for documents: {', '.join(invalid)}")
+    return result
+
+
+CONDITIONS["indexed_decompose_v2"] = run_indexed_decompose_v2
+CONDITIONS["indexed_decompose_citations"] = run_indexed_decompose_citations
 
 
 def run_condition(

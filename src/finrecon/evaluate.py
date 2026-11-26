@@ -12,8 +12,14 @@ from __future__ import annotations
 
 import json
 import time
+from collections import Counter, defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, replace
 from datetime import datetime
+from hashlib import sha256
+from itertools import zip_longest
 from pathlib import Path
+from statistics import median
 from typing import Any
 
 from finbalance.benchmark.dataset import load_records
@@ -40,9 +46,80 @@ def load_packet_records(records_path: Path, packets: list[str]) -> dict[str, Any
     return mapping
 
 
+def load_validation_records(records_path: Path, ids_path: Path, limit: int | None = None) -> dict[str, Any]:
+    """Require a validation-only ID list and select a deterministic stratified subset."""
+    ids = json.loads(ids_path.read_text(encoding="utf-8"))
+    records = load_records(records_path)
+    if not isinstance(ids, list) or not ids or len(set(ids)) != len(ids):
+        raise ValueError("Expected a nonempty JSON list of unique validation IDs")
+    if {record.record_id for record in records} != set(ids) or len(records) != len(ids):
+        raise ValueError("The records must exactly match the validation-only IDs")
+    if limit is None:
+        return {record.record_id: record for record in records}
+    if limit < 1:
+        raise ValueError("Validation sample size must be positive")
+    groups = defaultdict(deque)
+    for record in sorted(records, key=lambda r: sha256(f"finrecon-validation-v1:{r.record_id}".encode()).digest()):
+        code = next(iter(record.expected_inconsistency_codes), "")
+        group = (code, "") if code else ("", record.industry)
+        groups[group].append(record)
+    clean = [group for group in sorted(groups) if not group[0]]
+    conflict = [group for group in sorted(groups) if group[0]]
+    order = [group for pair in zip_longest(clean, conflict) for group in pair if group is not None]
+    selected = {}
+    while order and len(selected) < limit:
+        for group in list(order):
+            record = groups[group].popleft()
+            selected[record.record_id] = record
+            if not groups[group]:
+                order.remove(group)
+            if len(selected) >= limit:
+                break
+    return selected
+
+
 def _write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
+
+
+def _write_json(path: Path, payload: Any) -> None:
+    temp = path.with_suffix(path.suffix + ".pending")
+    _write(temp, json.dumps(payload, ensure_ascii=False, indent=2))
+    temp.replace(path)
+
+
+def audit_reconciliation(records: dict[str, Any]) -> dict[str, Any]:
+    """Measure the old and indexed reconciliation engines without model inference."""
+    from finrecon.checks import reconcile
+    from finrecon.evidence import PacketEvidence
+    from finrecon.invariants import reconcile_evidence
+
+    def indexed(record: Any) -> list:
+        return reconcile_evidence(PacketEvidence(record))
+
+    report = {}
+    for name, run in (("legacy", reconcile), ("indexed", indexed)):
+        counts: Counter[str] = Counter()
+        errors_by_code: Counter[str] = Counter()
+        started = time.perf_counter()
+        for record in records.values():
+            exact_codes = set(record.expected_inconsistency_codes)
+            observed = {finding.code for finding in run(record)}
+            if not record.expected_inconsistency:
+                counts["false_alarm" if observed else "true_clean"] += 1
+            elif observed == exact_codes:
+                counts["exact_conflict"] += 1
+            else:
+                counts["wrong_code" if observed else "missed_conflict"] += 1
+                errors_by_code.update(exact_codes)
+        report[name] = {
+            "packets": len(records),
+            "elapsed_seconds": round(time.perf_counter() - started, 3),
+            **{key: counts[key] for key in ("true_clean", "false_alarm", "exact_conflict", "wrong_code", "missed_conflict")},
+            "errors_by_code": dict(sorted(errors_by_code.items())),
+        }
+    return report
 
 
 def evaluate(
@@ -51,18 +128,63 @@ def evaluate(
     client: ChatClient,
     config: AgentConfig,
     out_dir: Path,
+    *,
+    workers: int = 1,
+    resume: bool = False,
 ) -> dict[str, Any]:
+    if workers < 1:
+        raise ValueError("workers must be positive")
+    if len(set(conditions)) != len(conditions) or not conditions:
+        raise ValueError("conditions must be nonempty and unique")
+    if any(Path(name).name != name or name in {".", ".."} for name in packet_records):
+        raise ValueError("packet names must be path-safe")
+    started = time.perf_counter()
+    source_files = sorted(Path(__file__).parent.glob("*.py"))
+    signature = {
+        "model": client.model, "backend": type(client).__name__, "host": getattr(client, "host", None),
+        "workers": workers, "conditions": conditions, "config": asdict(config),
+        "source": sha256(b"".join(path.read_bytes() for path in source_files)).hexdigest(),
+        "records": sha256(json.dumps([(key, asdict(record)) for key, record in packet_records.items()],
+                                     sort_keys=True, ensure_ascii=False).encode()).hexdigest(),
+    }
+    # Normalize tuple-valued settings to their JSON representation before checking a resume.
+    signature = json.loads(json.dumps(signature))
+    checkpoints = out_dir / "checkpoint"
+    manifest = checkpoints / "run.json"
+    if manifest.exists():
+        if not resume or json.loads(manifest.read_text(encoding="utf-8")) != signature:
+            raise ValueError("Output already contains a run with different settings or --resume was omitted")
+    else:
+        _write_json(manifest, signature)
+    previous_wall = 0.0
+    progress = out_dir / "results.partial.json"
+    if resume and progress.exists():
+        previous_wall = json.loads(progress.read_text(encoding="utf-8")).get("wall_seconds", 0.0)
     results: dict[str, Any] = {
         "started_at": datetime.now().isoformat(timespec="seconds"),
         "model": client.model,
         "conditions": conditions,
         "packets": {},
+        "run": signature,
     }
-    scores: dict[str, dict[str, float]] = {condition: {} for condition in conditions}
 
-    for packet, record in packet_records.items():
-        base_prompt = build_prompt(record)
-        results["packets"][packet] = {
+    def evaluate_packet(item: tuple[str, Any]) -> tuple[str, dict[str, Any]]:
+        packet, record = item
+        checkpoint = checkpoints / f"{sha256(packet.encode()).hexdigest()}.json"
+        if resume and checkpoint.exists():
+            return packet, json.loads(checkpoint.read_text(encoding="utf-8"))
+        # The official IDs can spell out the expected conflict. Keep labels on the scoring side.
+        visible = replace(
+            record,
+            record_id="Packet",
+            expected_entries=[],
+            expected_balance_sheet=None,
+            expected_inconsistency=False,
+            expected_inconsistency_codes=[],
+            inconsistency_reasons=[],
+        )
+        base_prompt = build_prompt(visible)
+        row = {
             "record_id": record.record_id,
             "stratum": stratum_of(record),
             "inconsistent": bool(record.expected_inconsistency),
@@ -71,7 +193,7 @@ def evaluate(
         for condition in conditions:
             started = time.perf_counter()
             print(f"  [{packet}/{condition}] 推理中…", flush=True)
-            result: AgentResult = run_condition(condition, client, record, base_prompt, config)
+            result: AgentResult = run_condition(condition, client, visible, base_prompt, config)
             elapsed = time.perf_counter() - started
             raw_score = score_answer(record, result.text)
             guarded_score = score_answer(record, result.guarded.text)
@@ -80,6 +202,7 @@ def evaluate(
             _write(out_dir / "answers" / condition / f"{packet}.json", result.guarded.text)
 
             entry = {
+                "elapsed_seconds": round(elapsed, 3),
                 "raw_points": raw_score["raw_points"],
                 "raw_parse_ok": raw_score["raw_parse_ok"],
                 "points": guarded_score["points"],
@@ -93,10 +216,11 @@ def evaluate(
                     "notes": result.guarded.notes,
                     "truncated_context": result.truncated_context,
                     "findings": [finding.to_dict() for finding in result.findings],
+                    "extraction": result.extraction,
+                    "citation_changes": result.citation_changes,
                 },
             }
-            results["packets"][packet]["conditions"][condition] = entry
-            scores[condition][packet] = guarded_score["points"]
+            row["conditions"][condition] = entry
             print(
                 f"  [{packet}/{condition}] {guarded_score['points']:.2f} 分"
                 f"（原始 {raw_score['raw_points']:.2f}），{elapsed:.1f}s，"
@@ -104,10 +228,34 @@ def evaluate(
                 f"{result.usage.get('total_tokens', 0)}",
                 flush=True,
             )
-            _write(
-                out_dir / "results.partial.json",
-                json.dumps(results, ensure_ascii=False, indent=2),
-            )
+        _write_json(checkpoint, row)
+        return packet, row
+
+    if workers == 1:
+        completed = map(evaluate_packet, packet_records.items())
+        executor = None
+    else:
+        from concurrent.futures import as_completed
+
+        executor = ThreadPoolExecutor(max_workers=workers)
+        completed = (future.result() for future in as_completed(
+            [executor.submit(evaluate_packet, item) for item in packet_records.items()]
+        ))
+    try:
+        for count, (packet, row) in enumerate(completed, start=1):
+            results["packets"][packet] = row
+            if count <= 4 or count % 20 == 0:
+                results["wall_seconds"] = round(previous_wall + time.perf_counter() - started, 3)
+                _write_json(progress, results)
+    finally:
+        if executor:
+            executor.shutdown(wait=True, cancel_futures=True)
+
+    results["packets"] = {packet: results["packets"][packet] for packet in packet_records}
+    scores = {
+        condition: {packet: row["conditions"][condition]["points"] for packet, row in results["packets"].items()}
+        for condition in conditions
+    }
 
     results["scores"] = {
         condition: {
@@ -117,8 +265,9 @@ def evaluate(
         for condition, per_packet in scores.items()
     }
     results["finished_at"] = datetime.now().isoformat(timespec="seconds")
+    results["wall_seconds"] = round(previous_wall + time.perf_counter() - started, 3)
 
-    _write(out_dir / "results.json", json.dumps(results, ensure_ascii=False, indent=2))
+    _write_json(out_dir / "results.json", results)
     _write(out_dir / "report.md", render_report(results))
     return results
 
@@ -160,6 +309,18 @@ def render_report(results: dict[str, Any]) -> str:
             f"{mean_of(condition, conflict):.2f} | "
             f"**{results['scores'][condition]['mean']:.2f}** | {missed(condition)} |"
         )
+
+    lines += ["", "## 推理成本", "", f"整轮墙钟耗时 {results.get('wall_seconds', 0):.2f} 秒。", "",
+              "| 条件 | 总模型调用 | 总 tokens | 包耗时合计（秒） | 单包中位耗时（秒） |",
+              "|---|---:|---:|---:|---:|"]
+    for condition in conditions:
+        runs = [results["packets"][packet]["conditions"][condition] for packet in packets]
+        if runs:
+            calls = sum(run["agent"]["steps"] for run in runs)
+            tokens = sum(run["agent"]["usage"].get("total_tokens", 0) for run in runs)
+            total_latency = sum(run["elapsed_seconds"] for run in runs)
+            latency = median(run["elapsed_seconds"] for run in runs)
+            lines.append(f"| {condition} | {calls} | {tokens} | {total_latency:.2f} | {latency:.2f} |")
 
     lines += ["", "## 逐包成绩", "", "| 题包 | 类型 | " + " | ".join(conditions) + " |"]
     lines.append("|---|---" + "|---:" * len(conditions) + "|")
