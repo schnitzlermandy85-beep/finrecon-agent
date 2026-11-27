@@ -131,6 +131,18 @@ def cmd_audit(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_payment_validation(args: argparse.Namespace) -> int:
+    from finrecon.payment_validation import audit_payment_validation
+
+    records = load_validation_records(args.records, args.validation_ids)
+    report = audit_payment_validation(records, args.answers, args.out)
+    overview = {variant: {stage: {key: value for key, value in stats.items() if key != "packets"}
+                          for stage, stats in report[variant].items()}
+                for variant in ("renamed", "original", "ocr_2pct")}
+    print(json.dumps(overview, ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_diagnose(args: argparse.Namespace) -> int:
     from finrecon.diagnose import diagnose_answers
 
@@ -155,13 +167,19 @@ def cmd_compare(args: argparse.Namespace) -> int:
 
 
 def cmd_audit_replay(args: argparse.Namespace) -> int:
-    from finrecon.audit_replay import replay_audit, replay_event_ownership, replay_receivables
+    from finrecon.audit_replay import replay_audit, replay_event_ownership, replay_omission_ranking, replay_receivables
 
     records = load_validation_records(args.records, args.validation_ids)
     if args.packets:
         records = {packet: records[packet] for packet in args.packets}
     if args.event_ownership:
         report = replay_event_ownership(records, args.answers, args.out)
+    elif args.omission_ranking:
+        if args.run_results is None:
+            raise ValueError("--omission-ranking requires --run-results for the frozen answers")
+        client = OpenAIChatClient(args.model, args.host)
+        run = json.loads(args.run_results.read_text(encoding="utf-8"))
+        report = replay_omission_ranking(records, client, args.answers, run, args.out, workers=args.workers)
     else:
         client = OpenAIChatClient(args.model, args.host)
         replay = replay_receivables if args.receivables else replay_audit
@@ -323,6 +341,13 @@ def build_parser() -> argparse.ArgumentParser:
     audit.add_argument("--out", type=Path)
     audit.set_defaults(func=cmd_audit)
 
+    payments = sub.add_parser("audit-payment-validation", help="Replay payment evidence controls on validation OCR")
+    payments.add_argument("--records", required=True, type=Path)
+    payments.add_argument("--validation-ids", required=True, type=Path)
+    payments.add_argument("--answers", required=True, type=Path)
+    payments.add_argument("--out", required=True, type=Path)
+    payments.set_defaults(func=cmd_payment_validation)
+
     diagnose = sub.add_parser("diagnose-validation", help="Break down normal-packet posting and reference errors")
     diagnose.add_argument("--records", required=True, type=Path)
     diagnose.add_argument("--validation-ids", required=True, type=Path)
@@ -349,6 +374,8 @@ def build_parser() -> argparse.ArgumentParser:
     replay_modes = replay.add_mutually_exclusive_group()
     replay_modes.add_argument("--receivables", action="store_true", help="Compare three receivables deletion routes")
     replay_modes.add_argument("--event-ownership", action="store_true", help="Replay evidenced event removals")
+    replay_modes.add_argument("--omission-ranking", action="store_true", help="Compare omission ranking at equal budget")
+    replay.add_argument("--run-results", type=Path, help="Source run for rolling back approved omission additions")
     replay.set_defaults(func=cmd_audit_replay)
 
     split_parser = sub.add_parser("split", help="数据集划分（dev/test）")

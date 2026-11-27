@@ -43,6 +43,7 @@ class Review:
     rejected: int = 0
     seconds: float = 0.0
     removal_candidates: list[int] = field(default_factory=list)
+    omission_queue: OmissionQueue | None = None
 
 
 def _accounts(entry: dict[str, Any], proof: PostingEvidence) -> bool:
@@ -58,6 +59,81 @@ def _can_add(proof: PostingEvidence, entries: list[dict[str, Any]]) -> bool:
     # action must not cause a second posting to be added.
     return not any(_overlaps(entry, proof) and (_accounts(entry, proof) or entry_amount(entry) == proof.amount)
                    for entry in entries)
+
+
+@dataclass(frozen=True)
+class OmissionQueue:
+    selected: tuple[PostingEvidence, ...]
+    eligible: tuple[PostingEvidence, ...]
+    conflicts: tuple[PostingEvidence, ...]
+    covered: int
+
+
+def plan_omissions(proofs: list[PostingEvidence], entries: list[dict[str, Any]], *,
+                   ranked: bool = False, limit: int = 6) -> OmissionQueue:
+    eligible, conflicts = [], []
+    covered = 0
+    cited = {ref for entry in entries for ref in entry.get("doc_refs", ())}
+    for proof in proofs:
+        if _can_add(proof, entries):
+            eligible.append(proof)
+        elif any(_accounts(entry, proof) and entry_amount(entry) == proof.amount
+                 and set(entry["doc_refs"]) == set(proof.documents) for entry in entries):
+            covered += 1
+        else:
+            conflicts.append(proof)
+    if ranked:
+        # Recover entirely uncited actions first, then prefer independently
+        # corroborated and material amounts. Stable order breaks ties.
+        selected = sorted(eligible, key=lambda proof: (
+            bool(cited.intersection(proof.documents)), len(set(proof.documents)) < 2, -proof.amount,
+        ))[:limit]
+    else:
+        selected = proofs[:limit] if any(proof in eligible for proof in proofs[:limit]) else []
+    return OmissionQueue(tuple(selected), tuple(eligible), tuple(conflicts), covered)
+
+
+def review_omissions(client: ChatClient, proofs: list[PostingEvidence], packet: PacketEvidence,
+                     entries: list[dict[str, Any]], timeout: int = 1800, *, ranked: bool = False) -> Review:
+    queue = plan_omissions(proofs, entries, ranked=ranked)
+    review = _confirm(client, [Proposal(proof) for proof in queue.selected], packet, "omission", [], timeout)
+    review.omission_queue = queue
+    return review
+
+
+def omission_queue_trace(review: Review, applied: list[dict[str, Any]]) -> dict[str, Any]:
+    queue = review.omission_queue
+    if queue is None:
+        return {}
+    approved = Counter(p.proof for p in review.approved)
+    selected = Counter(queue.selected)
+    additions = Counter((edit["action"], tuple(edit["evidence"]), edit["entry"]["debit_account"],
+                         edit["entry"]["credit_account"], entry_amount(edit["entry"]))
+                        for edit in applied if edit["kind"] == "add")
+    pending = []
+
+    def defer(proof: PostingEvidence, reason: str) -> None:
+        pending.append({"reason": reason, "action": proof.action, "entry": proof.to_entry(), "basis": proof.basis})
+
+    for proof in queue.eligible:
+        key = (proof.action, proof.documents, proof.debit, proof.credit, proof.amount)
+        was_selected, was_approved = selected[proof] > 0, approved[proof] > 0
+        if was_selected:
+            selected[proof] -= 1
+        if was_approved:
+            approved[proof] -= 1
+        if additions[key]:
+            additions[key] -= 1
+        elif was_approved:
+            defer(proof, "merge_conflict")
+        elif was_selected:
+            defer(proof, "model_not_confirmed")
+        else:
+            defer(proof, "outside_budget")
+    for proof in queue.conflicts:
+        defer(proof, "existing_posting_needs_review")
+    return {"covered": queue.covered, "eligible": len(queue.eligible), "offered": len(queue.selected),
+            "pending": pending}
 
 
 def duplicate_candidates(proofs: list[PostingEvidence], entries: list[dict[str, Any]]) -> list[Proposal]:
@@ -119,6 +195,14 @@ def _valid_receivable_removal(proposal: Proposal, drop: dict[str, Any], keep: di
             })
 
 
+def _decode_omission_reply(body: str) -> Any:
+    """Read one complete decision object and allow redundant terminal closers."""
+    payload, cursor = json.JSONDecoder().raw_decode(body)
+    if any(ch != "}" and not ch.isspace() for ch in body[cursor:]):
+        return None
+    return payload
+
+
 def _confirm(client: ChatClient, proposals: list[Proposal], packet: PacketEvidence, role: str,
              entries: list[dict[str, Any]], timeout: int) -> Review:
     if not proposals:
@@ -169,7 +253,8 @@ def _confirm(client: ChatClient, proposals: list[Proposal], packet: PacketEviden
     result = Review(calls=1, offered=len(proposals), usage=reply.usage, seconds=time.perf_counter() - started,
                     removal_candidates=[p.drop for p in proposals if p.drop is not None])
     try:
-        payload = json.loads(extract_json_text(reply.text))
+        body = extract_json_text(reply.text)
+        payload = _decode_omission_reply(body) if role == "omission" else json.loads(body)
     except json.JSONDecodeError:
         result.rejected = 1
         return result
@@ -193,14 +278,11 @@ def _confirm(client: ChatClient, proposals: list[Proposal], packet: PacketEviden
 
 def review_journal(client: ChatClient, record: Any, entries: list[dict[str, Any]], *,
                    packet: PacketEvidence | None = None, timeout: int = 1800,
-                   receivables: str = "off", event_ownership: bool = False) -> dict[str, Review]:
+                   receivables: str = "off", event_ownership: bool = False,
+                   ranked_omissions: bool = False) -> dict[str, Review]:
     packet = packet or PacketEvidence(record)
     proofs = enumerate_postings(record, packet)
-    # Audit batches are bounded by raw evidence count. Routing can skip a packet whose
-    # raw shortlist is fully covered, but never shows coverage or journal text to this reviewer.
-    shortlist = [Proposal(proof) for proof in proofs[:6]]
-    omission = (_confirm(client, shortlist, packet, "omission", [], timeout)
-                if any(_can_add(p.proof, entries) for p in shortlist) else Review())
+    omission = review_omissions(client, proofs, packet, entries, timeout, ranked=ranked_omissions)
     duplicate = review_duplicates(client, proofs, packet, entries, timeout)
     reviews = {"omission": omission, "duplicate": duplicate}
     if receivables != "off":

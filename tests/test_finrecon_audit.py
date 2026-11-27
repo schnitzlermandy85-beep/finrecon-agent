@@ -1,8 +1,9 @@
 import json
+from decimal import Decimal
 from types import SimpleNamespace as Ns
 
-from finrecon.audit import apply_reviews, review_journal, review_receivables
-from finrecon.audit_evidence import enumerate_postings
+from finrecon.audit import apply_reviews, omission_queue_trace, plan_omissions, review_journal, review_omissions, review_receivables
+from finrecon.audit_evidence import PostingEvidence, enumerate_postings
 from finrecon.clients import ScriptedClient
 from finrecon.evidence import PacketEvidence
 
@@ -152,3 +153,53 @@ def test_model_reviews_wrong_stage_candidates_and_gets_specific_bank_row():
     assert revised == [original[0], original[2]]
     assert edits[0]["index"] == 1 and "receivable_rule" not in reviews
     assert "matched_bank_row" in client.calls[0]["messages"][0]["content"]
+
+
+def omission_proof(owner, amount, *support):
+    return PostingEvidence("test_action", owner, (owner, *support), "Inventory", "Accounts Payable",
+                           Decimal(amount), "Visible posting evidence")
+
+
+def test_ranked_omission_routing_reaches_uncited_tail_without_expanding_budget():
+    known = [omission_proof(f"D00{i}", 100) for i in range(1, 7)]
+    single = omission_proof("D007", 200)
+    strong = omission_proof("D008", 50, "D009")
+    partly_cited = omission_proof("D001", 500)
+    original = [proof.to_entry() for proof in known]
+    original[0]["debit_account"] = "Other Asset"
+    original[0]["credit_account"] = "Other Liability"
+    original[0]["amount"] = 101
+    original.append(dict(original[0], amount=100))
+    proofs = [*known, single, partly_cited, strong]
+    assert not plan_omissions(proofs, original).selected
+    queue = plan_omissions(proofs, original, ranked=True, limit=2)
+    assert queue.selected == (strong, single)
+    assert queue.conflicts == (known[0],)
+    assert partly_cited in queue.eligible
+
+
+def test_ranked_audit_remains_blind_to_journal_and_reports_pending_reasons():
+    proof_a, proof_b = omission_proof("D001", 100), omission_proof("D002", 200)
+    documents = [Ns(doc_id=key, doc_type="memo", title="Memo", ocr_text="Amounts")
+                 for key in ("D001", "D002")]
+    packet = PacketEvidence(record(*documents))
+    client = ScriptedClient([approve(("C2", ["D001"]))])
+    initial = [{"doc_refs": ["D003"], "debit_account": "Other", "credit_account": "Other2",
+                "amount": 300, "private_marker": "Never send this journal row"}]
+    result = review_omissions(client, [proof_a, proof_b], packet, initial, ranked=True)
+    _, edits = apply_reviews(initial, {"omission": result}, ("omission",))
+    assert edits[0]["entry"] == proof_a.to_entry()
+    pending = omission_queue_trace(result, edits)["pending"]
+    assert [(row["reason"], row["entry"]) for row in pending] == [("model_not_confirmed", proof_b.to_entry())]
+    assert "Never send" not in client.calls[0]["messages"][0]["content"]
+
+
+def test_omission_reply_accepts_redundant_closer_but_still_requires_proven_references():
+    doc = Ns(doc_id="D001", doc_type="memo", title="Memo", ocr_text="Amounts")
+    packet = PacketEvidence(record(doc))
+    proof = omission_proof("D001", 100)
+    correct = approve(("C1", ["D001"]))
+    wrong_refs = approve(("C1", ["D999"]))
+    for text, accepted in ((correct + "}", 1), (wrong_refs + "}", 0), (correct + correct, 0)):
+        review = review_omissions(ScriptedClient([text]), [proof], packet, [], ranked=True)
+        assert len(review.approved) == accepted

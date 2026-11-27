@@ -12,6 +12,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from finrecon.checks import Finding
 from finrecon.evidence import DocumentEvidence, PacketEvidence, number
+from finrecon.payment_allocation import AllocationCheck, PAYMENT_ALLOCATION_CODE, check_payment_allocation
 
 CENT = Decimal("0.01")
 ZERO = Decimal(0)
@@ -290,9 +291,29 @@ LINKS: dict[str, Callable[[DocumentEvidence, PacketEvidence], Finding | None]] =
 
 
 def reconcile_evidence(packet: PacketEvidence) -> list[Finding]:
+    return _reconcile(packet, allocation_mode="legacy")[0]
+
+
+def reconcile_with_allocation(
+    packet: PacketEvidence, *, aliases: bool = True, strict: bool = True,
+) -> tuple[list[Finding], list[AllocationCheck]]:
+    mode = "strict" if strict else "aliases" if aliases else "traced"
+    return _reconcile(packet, allocation_mode=mode)
+
+
+def _reconcile(packet: PacketEvidence, *, allocation_mode: str) -> tuple[list[Finding], list[AllocationCheck]]:
     findings = {}
+    allocation = []
     for doc in packet.documents:
         for identity in IDENTITIES.get(doc.kind, ()):
+            if identity.code == PAYMENT_ALLOCATION_CODE and allocation_mode != "legacy":
+                check = check_payment_allocation(doc, aliases=allocation_mode != "traced",
+                                                 strict=allocation_mode == "strict")
+                if check:
+                    allocation.append(check)
+                    if finding := check.finding():
+                        findings.setdefault((doc.doc_id, finding.code), finding)
+                continue
             finding = identity.evaluate(doc)
             if finding:
                 findings.setdefault((doc.doc_id, finding.code), finding)
@@ -302,4 +323,4 @@ def reconcile_evidence(packet: PacketEvidence) -> list[Finding]:
         link = LINKS.get(doc.kind)
         if link and (finding := link(doc, packet)):
             findings.setdefault((doc.doc_id, finding.code), finding)
-    return list(findings.values())
+    return list(findings.values()), allocation

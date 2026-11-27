@@ -10,8 +10,8 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from finrecon.audit import (Review, apply_reviews, duplicate_candidates, review_duplicates,
-                            review_event_ownership, review_journal, review_receivables, review_trace)
+from finrecon.audit import (Review, apply_reviews, duplicate_candidates, omission_queue_trace, review_duplicates,
+                            review_event_ownership, review_journal, review_omissions, review_receivables, review_trace)
 from finrecon.audit_evidence import enumerate_postings
 from finrecon.clients import ChatClient
 from finrecon.evidence import PacketEvidence
@@ -231,6 +231,68 @@ def replay_event_ownership(records: dict[str, Any], answers: Path, out_dir: Path
     }} for name, counts in groups.items()}
     result = {"packets": len(records), "wall_seconds": round(time.perf_counter() - started, 3),
               "groups": totals, "edits": details}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return result
+
+
+def replay_omission_ranking(records: dict[str, Any], client: ChatClient, answers: Path,
+                            run: dict[str, Any], out_dir: Path, *, workers: int = 1) -> dict[str, Any]:
+    """Roll back only logged additions, then compare equal budgets on the same journal."""
+    started = time.perf_counter()
+    if len(run["conditions"]) != 1 or not set(records) <= set(run["packets"]):
+        raise ValueError("Replay needs a single matching source run for all frozen answers")
+    source = run["conditions"][0]
+
+    def one(item: tuple[str, Any]) -> tuple[str, dict[str, Any]]:
+        key, record = item
+        submission = json.loads((answers / f"{key}.json").read_text(encoding="utf-8"))
+        if submission["has_inconsistency"]:
+            return key, {}
+        entries = submission["entries"]
+        trace = (run["packets"][key]["conditions"][source]["agent"].get("audit") or {}).get("applied", [])
+        for edit in reversed(trace):
+            if edit["kind"] == "add":
+                index = next((i for i in range(len(entries) - 1, -1, -1) if entries[i] == edit["entry"]), None)
+                if index is None:
+                    raise ValueError(f"Logged addition is absent from answer {key}")
+                del entries[index]
+        visible = replace(record, record_id="Packet", expected_entries=[], expected_balance_sheet=None,
+                          expected_inconsistency=False, expected_inconsistency_codes=[], inconsistency_reasons=[])
+        packet = PacketEvidence(visible)
+        proofs = enumerate_postings(visible, packet)
+        baseline = _analyze(record, submission, entries, rebuild=True)
+        arms = {}
+        for name in ("original", "ranked"):
+            review = review_omissions(client, proofs, packet, entries, ranked=name == "ranked")
+            _, edits = apply_reviews(entries, {"omission": review}, ("omission",))
+            arms[name] = {"score": _score_arm(record, submission, baseline, entries, edits),
+                          "queue": omission_queue_trace(review, edits), "review": review_trace({"omission": review})["omission"]}
+        return key, arms
+
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        packets = dict(executor.map(one, records.items()))
+    totals = {}
+    for name in ("original", "ranked"):
+        counts = Counter()
+        for arms in packets.values():
+            if name not in arms:
+                continue
+            row = arms[name]
+            review, score, queue = row["review"], row["score"], row["queue"]
+            counts["calls"] += review["calls"]
+            counts["tokens"] += review["usage"].get("total_tokens", 0)
+            counts["offered"] += review["offered"]
+            counts["eligible"] += queue["eligible"]
+            counts["pending"] += len(queue["pending"])
+            counts["pending_packets"] += bool(queue["pending"])
+            for key in ("correct_add", "incorrect_add", "whole_omission_recovered"):
+                counts[key] += score.get(key, 0)
+            counts.update(item["reason"] for item in queue["pending"])
+        totals[name] = dict(counts)
+    result = {"packets": len(records), "max_calls_per_packet": 1, "max_candidates_per_call": 6,
+              "model": client.model, "workers": workers, "wall_seconds": round(time.perf_counter() - started, 3),
+              "arms": totals, "details": packets}
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return result

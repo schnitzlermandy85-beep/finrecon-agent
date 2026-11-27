@@ -606,26 +606,63 @@ def run_indexed_decompose_event_ownership(
                                 receivables="rules", event_ownership=True)
 
 
+def run_indexed_decompose_payment_evidence(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    return _run_indexed_journal(client, record, config, "indexed_decompose_payment_evidence",
+                                receivables="rules", event_ownership=True, payment_evidence=True)
+
+
+def run_indexed_decompose_settlement_proof(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    return _run_indexed_journal(client, record, config, "indexed_decompose_settlement_proof", receivables="rules",
+                                event_ownership=True, payment_evidence=True, settlement_proof=True)
+
+
+def run_indexed_decompose_ranked_omissions(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    return _run_indexed_journal(client, record, config, "indexed_decompose_ranked_omissions", receivables="rules",
+                                event_ownership=True, payment_evidence=True, settlement_proof=True,
+                                ranked_omissions=True)
+
+
 def _run_indexed_journal(
     client: ChatClient, record: Any, config: AgentConfig, condition: str, *, receivables: str = "off",
-    event_ownership: bool = False,
+    event_ownership: bool = False, payment_evidence: bool = False, settlement_proof: bool = False,
+    ranked_omissions: bool = False,
 ) -> AgentResult:
     from finrecon.evidence import PacketEvidence
-    from finrecon.invariants import reconcile_evidence
+    from finrecon.invariants import reconcile_evidence, reconcile_with_allocation
     from finrecon.journal import JournalPlan
+    from finrecon.payment_allocation import CheckState
+    from finrecon.settlement_proof import plan_settlements
 
     packet = PacketEvidence(record)
-    findings = reconcile_evidence(packet)
+    findings, allocation = (reconcile_with_allocation(packet) if payment_evidence else (reconcile_evidence(packet), []))
+    held = {check.document for check in allocation if check.state == CheckState.NEEDS_REVIEW}
+    allocation_trace = [check.to_dict() for check in allocation]
     if findings:
         text = coerce(record, findings, None).text
-        return _finalize(condition, record, text, findings, [], 0, {})
+        result = _finalize(condition, record, text, findings, [], 0, {})
+        if payment_evidence:
+            result.audit["payment_allocation"] = allocation_trace
+        return result
 
-    plan = JournalPlan(packet, record)
+    settlement = plan_settlements(record, packet, allocation) if settlement_proof else None
+    if settlement:
+        held.update(settlement.held)
+    plan = JournalPlan(packet, record, settlement.verified if settlement else None)
     usage: dict[str, int] = {}
     trace = []
     postings = {}
     steps, remaining_retries = 0, config.max_failures
     for source in plan.sources:
+        if source.doc_id in held:
+            trace.append({"source": source.doc_id, "document_type": source.kind, "mode": "needs_review",
+                          "entries": 0, "attempts": 0, "valid": True, "controls": ()})
+            continue
         entries = plan.deterministic(source)
         mode = "deterministic" if entries else "model"
         valid = True
@@ -677,15 +714,30 @@ def _run_indexed_journal(
                 entry["doc_refs"] = list(refs)
     audit = {}
     if audit_enabled:
-        from finrecon.audit import apply_reviews, review_journal, review_trace
+        from finrecon.audit import apply_reviews, omission_queue_trace, review_journal, review_trace
 
         reviews = review_journal(client, record, entries, packet=packet, timeout=config.timeout,
-                                 receivables=receivables, event_ownership=event_ownership)
+                                 receivables=receivables, event_ownership=event_ownership,
+                                 ranked_omissions=ranked_omissions)
         entries, applied = apply_reviews(entries, reviews, tuple(reviews))
         for review in reviews.values():
             steps += review.calls
             _add_usage(usage, review.usage)
         audit = {"reviews": review_trace(reviews), "applied": applied}
+        if ranked_omissions:
+            audit["omission_queue"] = omission_queue_trace(reviews["omission"], applied)
+    if payment_evidence:
+        audit["payment_allocation"] = allocation_trace
+        if held:
+            # A held advice can still occur as corroboration in a proposal from
+            # another document. Prevent release of those settlement rows too.
+            held_entries = [entry for entry in entries if "Cash" in (entry["debit_account"], entry["credit_account"])
+                            and held.intersection(entry["doc_refs"])]
+            entries = [entry for entry in entries if entry not in held_entries]
+            audit["held_payment_entries"] = held_entries
+    if settlement:
+        entries = settlement.merge(entries)
+        audit["settlement_proof"] = settlement.to_dict()
     text = json.dumps({
         "has_inconsistency": False, "inconsistency_codes": [], "inconsistency_notes": [],
         "entries": entries,
@@ -708,6 +760,9 @@ CONDITIONS["indexed_decompose_audit"] = run_indexed_decompose_audit
 CONDITIONS["indexed_decompose_receivables"] = run_indexed_decompose_receivables
 CONDITIONS["indexed_decompose_receivables_model"] = run_indexed_decompose_receivables_model
 CONDITIONS["indexed_decompose_event_ownership"] = run_indexed_decompose_event_ownership
+CONDITIONS["indexed_decompose_payment_evidence"] = run_indexed_decompose_payment_evidence
+CONDITIONS["indexed_decompose_settlement_proof"] = run_indexed_decompose_settlement_proof
+CONDITIONS["indexed_decompose_ranked_omissions"] = run_indexed_decompose_ranked_omissions
 
 
 def run_condition(

@@ -49,10 +49,12 @@ class DocumentEvidence:
     text: str
     fields: dict[str, tuple[str, ...]]
     rows: tuple[tuple[str, ...], ...]
+    raw_text: str = ""
 
     @classmethod
     def read(cls, document: Any) -> DocumentEvidence:
-        text = unicodedata.normalize("NFKC", document.ocr_text or "")
+        raw_text = document.ocr_text or ""
+        text = unicodedata.normalize("NFKC", raw_text)
         fields: dict[str, list[str]] = defaultdict(list)
         for line in text.splitlines():
             match = _FIELD.fullmatch(line.strip())
@@ -64,7 +66,7 @@ class DocumentEvidence:
             # A wrapped OCR row continues until a paragraph break or the next row.
             rows.append(tuple(" ".join(cell.split()) for cell in row.split("\n\n", 1)[0].split("|")))
         return cls(document.doc_id, document.doc_type, document.title, text,
-                   {label: tuple(dict.fromkeys(values)) for label, values in fields.items()}, tuple(rows))
+                   {label: tuple(dict.fromkeys(values)) for label, values in fields.items()}, tuple(rows), raw_text)
 
     def field(self, label: str) -> str | None:
         values = self.fields.get(label.casefold(), ())

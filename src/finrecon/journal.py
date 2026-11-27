@@ -10,6 +10,7 @@ from typing import Any
 from finrecon.evidence import DocumentEvidence, PacketEvidence, number
 from finrecon.events import identify_event
 from finrecon.prompts import DOC_TYPE_HINTS
+from finrecon.settlement_proof import PAYMENT_ACCOUNTS, ReceiptProof
 
 SUPPORT_DOCUMENTS = {
     "opening_trial_balance", "bank_statement", "production_batch_sheet", "cancellation_note",
@@ -49,10 +50,12 @@ class Posting:
 class JournalPlan:
     """Resolve documents once and keep the primary source as part of a posting's identity."""
 
-    def __init__(self, packet: PacketEvidence, record: Any) -> None:
+    def __init__(self, packet: PacketEvidence, record: Any,
+                 verified_receipts: dict[str, ReceiptProof] | None = None) -> None:
         self.packet = packet
         self.record = record
         self.accounts = set(record.allowed_accounts)
+        self.verified_receipts = verified_receipts or {}
         self.reference_keys = {doc.doc_id: _references(doc) for doc in packet.documents}
         currency = record.metadata.get("functional_currency_code") or record.metadata.get("currency_code", "")
         self.event_entries: dict[str, list[Posting]] = {}
@@ -99,6 +102,9 @@ class JournalPlan:
 
     def deterministic(self, source: DocumentEvidence) -> list[Posting]:
         """Propose entries only when explicit fields establish the complete local posting."""
+        if proof := self.verified_receipts.get(source.doc_id):
+            return [Posting(source.doc_id, *PAYMENT_ACCOUNTS, Decimal(part.allocated.amount), (source.doc_id, part.invoice))
+                    for part in proof.allocations]
         if source.doc_id in self.event_entries:
             return self.event_entries[source.doc_id]
         if source.kind == "payroll_summary":
@@ -138,6 +144,12 @@ class JournalPlan:
         raw = payload.get("postings") if isinstance(payload, dict) else None
         if not isinstance(raw, list):
             return [], False
+        if proof := self.verified_receipts.get(source.doc_id):
+            verified = [part for item in raw if (part := proof.accepts(item)) is not None]
+            if (len(verified) != len(raw) or len(verified) != len(proof.allocations)
+                    or {part.invoice for part in verified} != {p.invoice for p in proof.allocations}):
+                return [], False
+            return self.deterministic(source), True
         allowed_docs = {doc.doc_id for doc in shown}
         by_business_reference: dict[str, set[str]] = {}
         for doc in shown:
