@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import Any
 
 from finrecon.evidence import DocumentEvidence, PacketEvidence, number
+from finrecon.ownership import WorkOrderOwnership
 
 
 INVOICE_AMOUNTS = ("Total", "Subtotal", "Tax Amount", "CGST Amount", "SGST Amount", "IGST Amount")
@@ -33,25 +34,13 @@ class CitationResolver:
     def __init__(self, packet: PacketEvidence) -> None:
         self.packet = packet
         self.documents = {doc.doc_id: doc for doc in packet.documents}
+        self.work_order_ownership = WorkOrderOwnership(packet)
 
     def _linked(self, kind: str, field: str, value: str | None) -> DocumentEvidence | None:
         if not value:
             return None
         return _unique(doc for doc in self.packet.by_reference.get(value.upper(), ())
                        if doc.kind == kind and _party(doc, field) == value.strip().casefold())
-
-    def _field_job(self, source: DocumentEvidence, amount: Decimal) -> tuple[str, ...] | None:
-        customer = _party(source, "Customer")
-        if not customer:
-            return None
-        order = _unique(doc for doc in self.packet.by_type.get("work_order", ())
-                        if _party(doc, "Customer") == customer and doc.amount("Approved Amount") == amount)
-        invoice = _unique(doc for doc in self.packet.by_type.get("customer_invoice", ())
-                          if _party(doc, "Customer") == customer and doc.field("Job Code")
-                          and (doc.amount("Subtotal") if doc.field("Subtotal") else doc.amount("Total")) == amount)
-        if order and invoice and source.doc_id in {order.doc_id, invoice.doc_id}:
-            return (order.doc_id, invoice.doc_id)
-        return None
 
     def _material_issue(self, cited: list[DocumentEvidence], amount: Decimal) -> tuple[str, ...] | None:
         issue = _unique(doc for doc in cited if doc.kind == "material_requisition_slip"
@@ -118,7 +107,8 @@ class CitationResolver:
             return refs, None
         proved, reason = None, None
         if (debit, credit) == ("Accounts Receivable", "Service Revenue") and source.kind in {"work_order", "customer_invoice"}:
-            proved, reason = self._field_job(source, amount), "work_order_and_invoice"
+            if event := self.work_order_ownership.billing(source.doc_id, amount):
+                proved, reason = event.documents, "work_order_and_invoice"
         elif (debit, credit) == ("Work In Process", "Raw Materials Inventory"):
             proved, reason = self._material_issue(cited, amount), "material_issue_and_purchase"
         elif (debit, credit) == ("Inventory", "Accounts Payable") and source.kind in {"goods_receipt_note", "supplier_invoice"}:

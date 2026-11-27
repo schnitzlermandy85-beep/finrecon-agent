@@ -57,6 +57,8 @@ class AgentResult:
     truncated_context: int = 0
     extraction: list[dict[str, Any]] = field(default_factory=list)
     citation_changes: list[dict[str, Any]] = field(default_factory=list)
+    ownership_changes: list[dict[str, Any]] = field(default_factory=list)
+    audit: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -72,6 +74,8 @@ class AgentResult:
             "truncated_context": self.truncated_context,
             "extraction": self.extraction,
             "citation_changes": self.citation_changes,
+            "ownership_changes": self.ownership_changes,
+            "audit": self.audit,
         }
 
 
@@ -571,8 +575,40 @@ def run_indexed_decompose_citations(
     return _run_indexed_journal(client, record, config, "indexed_decompose_citations")
 
 
+def run_indexed_decompose_ownership(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    return _run_indexed_journal(client, record, config, "indexed_decompose_ownership")
+
+
+def run_indexed_decompose_audit(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    return _run_indexed_journal(client, record, config, "indexed_decompose_audit")
+
+
+def run_indexed_decompose_receivables(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    return _run_indexed_journal(client, record, config, "indexed_decompose_receivables", receivables="rules")
+
+
+def run_indexed_decompose_receivables_model(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    return _run_indexed_journal(client, record, config, "indexed_decompose_receivables_model", receivables="model")
+
+
+def run_indexed_decompose_event_ownership(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    return _run_indexed_journal(client, record, config, "indexed_decompose_event_ownership",
+                                receivables="rules", event_ownership=True)
+
+
 def _run_indexed_journal(
-    client: ChatClient, record: Any, config: AgentConfig, condition: str,
+    client: ChatClient, record: Any, config: AgentConfig, condition: str, *, receivables: str = "off",
+    event_ownership: bool = False,
 ) -> AgentResult:
     from finrecon.evidence import PacketEvidence
     from finrecon.invariants import reconcile_evidence
@@ -623,16 +659,33 @@ def _run_indexed_journal(
 
     entries = [entry.to_dict() for entry in postings.values()]
     citation_changes = []
-    if condition == "indexed_decompose_citations":
+    ownership_changes = []
+    audit_enabled = condition == "indexed_decompose_audit" or receivables != "off"
+    ownership_enabled = audit_enabled or condition == "indexed_decompose_ownership"
+    if ownership_enabled or condition == "indexed_decompose_citations":
         from finrecon.citations import CitationResolver
 
         resolver = CitationResolver(packet)
+        if ownership_enabled:
+            sources = [posting.source for posting in postings.values()]
+            entries, ownership_changes = resolver.work_order_ownership.assign(entries, sources)
         for index, entry in enumerate(entries):
             refs, reason = resolver.resolve(entry)
             if reason:
                 citation_changes.append({"posting_index": index, "reason": reason,
                                          "before": entry["doc_refs"], "after": refs})
                 entry["doc_refs"] = list(refs)
+    audit = {}
+    if audit_enabled:
+        from finrecon.audit import apply_reviews, review_journal, review_trace
+
+        reviews = review_journal(client, record, entries, packet=packet, timeout=config.timeout,
+                                 receivables=receivables, event_ownership=event_ownership)
+        entries, applied = apply_reviews(entries, reviews, tuple(reviews))
+        for review in reviews.values():
+            steps += review.calls
+            _add_usage(usage, review.usage)
+        audit = {"reviews": review_trace(reviews), "applied": applied}
     text = json.dumps({
         "has_inconsistency": False, "inconsistency_codes": [], "inconsistency_notes": [],
         "entries": entries,
@@ -641,6 +694,8 @@ def _run_indexed_journal(
     result = _finalize(condition, record, text, [], [], steps, usage)
     result.extraction = trace
     result.citation_changes = citation_changes
+    result.ownership_changes = ownership_changes
+    result.audit = audit
     if invalid := [item["source"] for item in trace if not item["valid"]]:
         result.guarded.notes.append(f"Incomplete extraction for documents: {', '.join(invalid)}")
     return result
@@ -648,6 +703,11 @@ def _run_indexed_journal(
 
 CONDITIONS["indexed_decompose_v2"] = run_indexed_decompose_v2
 CONDITIONS["indexed_decompose_citations"] = run_indexed_decompose_citations
+CONDITIONS["indexed_decompose_ownership"] = run_indexed_decompose_ownership
+CONDITIONS["indexed_decompose_audit"] = run_indexed_decompose_audit
+CONDITIONS["indexed_decompose_receivables"] = run_indexed_decompose_receivables
+CONDITIONS["indexed_decompose_receivables_model"] = run_indexed_decompose_receivables_model
+CONDITIONS["indexed_decompose_event_ownership"] = run_indexed_decompose_event_ownership
 
 
 def run_condition(

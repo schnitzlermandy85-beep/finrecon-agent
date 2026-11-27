@@ -218,6 +218,8 @@ def evaluate(
                     "findings": [finding.to_dict() for finding in result.findings],
                     "extraction": result.extraction,
                     "citation_changes": result.citation_changes,
+                    "ownership_changes": result.ownership_changes,
+                    "audit": result.audit,
                 },
             }
             row["conditions"][condition] = entry

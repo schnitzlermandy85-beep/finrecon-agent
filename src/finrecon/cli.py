@@ -154,6 +154,23 @@ def cmd_compare(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_audit_replay(args: argparse.Namespace) -> int:
+    from finrecon.audit_replay import replay_audit, replay_event_ownership, replay_receivables
+
+    records = load_validation_records(args.records, args.validation_ids)
+    if args.packets:
+        records = {packet: records[packet] for packet in args.packets}
+    if args.event_ownership:
+        report = replay_event_ownership(records, args.answers, args.out)
+    else:
+        client = OpenAIChatClient(args.model, args.host)
+        replay = replay_receivables if args.receivables else replay_audit
+        report = replay(records, client, args.answers, args.out, workers=args.workers)
+    print(json.dumps({key: value for key, value in report.items() if key not in {"details", "edits"}},
+                     ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_split_build(args: argparse.Namespace) -> int:
     from finbalance.benchmark.dataset import load_records
 
@@ -319,6 +336,20 @@ def build_parser() -> argparse.ArgumentParser:
     compare.add_argument("--validation-ids", required=True, type=Path)
     compare.add_argument("--out", required=True, type=Path)
     compare.set_defaults(func=cmd_compare)
+
+    replay = sub.add_parser("audit-replay", help="Replay two audit agents on frozen validation journal answers")
+    replay.add_argument("--records", required=True, type=Path)
+    replay.add_argument("--validation-ids", required=True, type=Path)
+    replay.add_argument("--answers", required=True, type=Path)
+    replay.add_argument("--out", required=True, type=Path)
+    replay.add_argument("--packets", nargs="+")
+    replay.add_argument("--model", default="Qwen3-14B")
+    replay.add_argument("--host", default="http://127.0.0.1:8014/v1")
+    replay.add_argument("--workers", type=int, default=1)
+    replay_modes = replay.add_mutually_exclusive_group()
+    replay_modes.add_argument("--receivables", action="store_true", help="Compare three receivables deletion routes")
+    replay_modes.add_argument("--event-ownership", action="store_true", help="Replay evidenced event removals")
+    replay.set_defaults(func=cmd_audit_replay)
 
     split_parser = sub.add_parser("split", help="数据集划分（dev/test）")
     split_sub = split_parser.add_subparsers(dest="split_command", required=True)
