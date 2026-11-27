@@ -628,10 +628,36 @@ def run_indexed_decompose_ranked_omissions(
                                 ranked_omissions=True)
 
 
+def run_indexed_decompose_posting_evidence(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    return _run_indexed_journal(client, record, config, "indexed_decompose_posting_evidence", receivables="rules",
+                                event_ownership=True, payment_evidence=True, settlement_proof=True,
+                                ranked_omissions=True, manufacturing_release=True)
+
+
+def run_indexed_decompose_posting_controls(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    return _run_indexed_journal(client, record, config, "indexed_decompose_posting_controls", receivables="rules",
+                                event_ownership=True, payment_evidence=True, settlement_proof=True,
+                                ranked_omissions=True, manufacturing_release=True, posting_controls=True)
+
+
+def run_indexed_decompose_deposit_refunds(
+    client: ChatClient, record: Any, base_prompt: str, config: AgentConfig,
+) -> AgentResult:
+    return _run_indexed_journal(client, record, config, "indexed_decompose_deposit_refunds", receivables="rules",
+                                event_ownership=True, payment_evidence=True, settlement_proof=True,
+                                ranked_omissions=True, manufacturing_release=True, posting_controls=True,
+                                deposit_refund_release=True)
+
+
 def _run_indexed_journal(
     client: ChatClient, record: Any, config: AgentConfig, condition: str, *, receivables: str = "off",
     event_ownership: bool = False, payment_evidence: bool = False, settlement_proof: bool = False,
-    ranked_omissions: bool = False,
+    ranked_omissions: bool = False, manufacturing_release: bool = False, posting_controls: bool = False,
+    deposit_refund_release: bool = False,
 ) -> AgentResult:
     from finrecon.evidence import PacketEvidence
     from finrecon.invariants import reconcile_evidence, reconcile_with_allocation
@@ -736,8 +762,21 @@ def _run_indexed_journal(
             entries = [entry for entry in entries if entry not in held_entries]
             audit["held_payment_entries"] = held_entries
     if settlement:
-        entries = settlement.merge(entries)
+        entries, rejected = settlement.finalize(entries)
         audit["settlement_proof"] = settlement.to_dict()
+        audit["settlement_proof"]["release_rejections"] = rejected
+    if manufacturing_release:
+        from finrecon.evidence_trials import release_manufacturing
+
+        entries, audit["manufacturing_release"] = release_manufacturing(record, packet, entries)
+    if posting_controls:
+        from finrecon.posting_controls import CONTROLS, release_posting_controls
+
+        entries, audit["posting_controls"] = release_posting_controls(record, packet, entries, tuple(CONTROLS))
+    if deposit_refund_release:
+        from finrecon.deposit_refund import release_deposit_refunds
+
+        entries, audit["deposit_refunds"] = release_deposit_refunds(record, packet, entries)
     text = json.dumps({
         "has_inconsistency": False, "inconsistency_codes": [], "inconsistency_notes": [],
         "entries": entries,
@@ -763,6 +802,9 @@ CONDITIONS["indexed_decompose_event_ownership"] = run_indexed_decompose_event_ow
 CONDITIONS["indexed_decompose_payment_evidence"] = run_indexed_decompose_payment_evidence
 CONDITIONS["indexed_decompose_settlement_proof"] = run_indexed_decompose_settlement_proof
 CONDITIONS["indexed_decompose_ranked_omissions"] = run_indexed_decompose_ranked_omissions
+CONDITIONS["indexed_decompose_posting_evidence"] = run_indexed_decompose_posting_evidence
+CONDITIONS["indexed_decompose_posting_controls"] = run_indexed_decompose_posting_controls
+CONDITIONS["indexed_decompose_deposit_refunds"] = run_indexed_decompose_deposit_refunds
 
 
 def run_condition(

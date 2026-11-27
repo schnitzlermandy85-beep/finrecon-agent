@@ -2,7 +2,7 @@ from types import SimpleNamespace as Ns
 
 import pytest
 
-from finrecon.agents import AgentConfig, run_indexed_decompose_settlement_proof
+from finrecon.agents import AgentConfig, run_indexed_decompose_ranked_omissions, run_indexed_decompose_settlement_proof
 from finrecon.clients import ScriptedClient
 from finrecon.evidence import PacketEvidence
 from finrecon.invariants import reconcile_with_allocation
@@ -112,3 +112,24 @@ def test_rent_roll_collection_is_outside_invoice_proof_scope():
     record.documents[1] = document("D002", "rent_roll", "Roll Number: ROLL-001\nTotal Rent: $5.00")
     _, _, settlement = plans(record)
     assert not settlement.held and not settlement.verified
+
+
+@pytest.mark.parametrize("open_balance, expected", [(10, [5]), (4, [])])
+def test_final_release_checks_invoice_only_cash_proposal_even_when_advice_was_held(open_balance, expected):
+    model = ScriptedClient([
+        '{"postings":[{"debit_account":"Cash","credit_account":"Accounts Receivable","amount":500,"doc_refs":["D002"]}]}'
+    ])
+    result = run_indexed_decompose_ranked_omissions(model, fixture(open_balance=open_balance), "", AgentConfig())
+    assert [entry["amount"] for entry in result.guarded.submission["entries"]] == expected
+    audit = result.audit["settlement_proof"]
+    assert ("D001" in audit["held"]) == (not expected)
+    assert [r["entry"]["amount"] for r in audit["release_rejections"]] == [500]
+
+
+def test_missing_functional_currency_does_not_bypass_final_release():
+    record = fixture()
+    record.metadata.clear()
+    _, _, settlement = plans(record)
+    row = {"debit_account": "Cash", "credit_account": "Accounts Receivable", "amount": 500, "doc_refs": ["D002"]}
+    assert settlement.held == {"D001": "functional_currency_unverified"}
+    assert not settlement.merge([row])

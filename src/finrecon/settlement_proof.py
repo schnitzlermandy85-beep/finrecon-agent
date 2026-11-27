@@ -62,23 +62,37 @@ class ReceiptProof:
 class SettlementPlan:
     verified: dict[str, ReceiptProof]
     held: dict[str, str]
+    invoice_sources: frozenset[str] = frozenset()
+    distinct_receipt_sources: frozenset[str] = frozenset()
 
     def to_dict(self) -> dict:
         return {"verified": {key: asdict(proof) for key, proof in self.verified.items()}, "held": self.held}
 
     def merge(self, entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        """Upsert allocations once per receipt and invoice, leaving other postings intact."""
+        return self.finalize(entries)[0]
+
+    def finalize(self, entries: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        """Verify the accounting action at release, irrespective of the proposing document."""
         merged = []
+        rejected = []
         seen = set()
+        controlled = self.invoice_sources | self.held.keys() | self.verified.keys()
         for entry in entries:
             if (entry.get("debit_account"), entry.get("credit_account")) != PAYMENT_ACCOUNTS:
                 merged.append(entry)
                 continue
-            sources = set(entry.get("doc_refs", ())) & self.verified.keys()
+            refs = set(entry.get("doc_refs", ()))
+            sources = refs & self.verified.keys()
             if not sources:
-                merged.append(entry)
+                if not refs.intersection(controlled) and (
+                    refs.intersection(self.distinct_receipt_sources) or not controlled
+                ):
+                    merged.append(entry)
+                else:
+                    rejected.append({"entry": entry, "reason": "invoice_collection_has_no_verified_allocation"})
                 continue
             if len(sources) != 1:
+                rejected.append({"entry": entry, "reason": "multiple_verified_receipt_claims"})
                 continue
             proof = self.verified[next(iter(sources))]
             if part := proof.accepts(entry):
@@ -86,11 +100,15 @@ class SettlementPlan:
                 if identity not in seen:
                     seen.add(identity)
                     merged.append(entry)
+                else:
+                    rejected.append({"entry": entry, "reason": "duplicate_verified_allocation"})
+            else:
+                rejected.append({"entry": entry, "reason": "amount_or_citations_disagree_with_verified_allocation"})
         for proof in self.verified.values():
             for part, entry in zip(proof.allocations, proof.entries(), strict=True):
                 if (proof.key, part.invoice) not in seen:
                     merged.append(entry)
-        return merged
+        return merged, rejected
 
 
 def _field(doc: DocumentEvidence, label: str) -> str:
@@ -137,14 +155,24 @@ def _bank_rows(packet: PacketEvidence, currency: str) -> dict[str, list[AmountEv
 def plan_settlements(record: Any, packet: PacketEvidence, checks: list[AllocationCheck]) -> SettlementPlan:
     currency = (record.metadata.get("functional_currency_code") or record.metadata.get("currency_code") or "").upper()
     plan = SettlementPlan({}, {})
-    if not currency or not set(PAYMENT_ACCOUNTS) <= set(record.allowed_accounts):
+    if not set(PAYMENT_ACCOUNTS) <= set(record.allowed_accounts):
         return plan
-    bank = _bank_rows(packet, currency)
     by_invoice = defaultdict(list)
     for doc in packet.by_type["customer_invoice"]:
         by_invoice[_field(doc, "Invoice Number"), _field(doc, "Customer")].append(doc)
+    plan.invoice_sources = frozenset(doc.doc_id for doc in packet.by_type["customer_invoice"]
+                                     if not doc.field("Foreign Currency") and not doc.field("Exchange Rate")
+                                     and (not currency or _field(doc, "Currency") in {"", currency}))
     invoice_references = {key for key, _ in by_invoice if key}
     rent_references = {_field(doc, "Roll Number") for doc in packet.by_type["rent_roll"]}
+    plan.distinct_receipt_sources = frozenset(
+        [doc.doc_id for kind in ("rent_roll", "copay_receipt", "insurer_remittance", "patient_invoice")
+         for doc in packet.by_type[kind]]
+        + [doc.doc_id for doc in packet.by_type["payment_advice"]
+           if _field(doc, "Payment For") == "FOREIGN-CURRENCY RECEIVABLE SETTLEMENT"
+           or _field(doc, "Reference") in rent_references - invoice_references]
+    )
+    bank = _bank_rows(packet, currency) if currency else {}
     check_by_doc = {check.document: check for check in checks}
     for advice in packet.by_type["payment_advice"]:
         payment_for = _field(advice, "Payment For")
@@ -153,6 +181,9 @@ def plan_settlements(record: Any, packet: PacketEvidence, checks: list[Allocatio
             continue
         reference = _field(advice, "Advice Number" if combined else "Reference")
         if reference and not combined and reference in rent_references - invoice_references:
+            continue
+        if not currency:
+            plan.held[advice.doc_id] = "functional_currency_unverified"
             continue
         check = check_by_doc.get(advice.doc_id)
         if (combined and (not check or check.state != CheckState.PASS)) or (not combined and check):

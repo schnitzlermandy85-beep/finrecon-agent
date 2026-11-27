@@ -174,6 +174,22 @@ def cmd_audit_replay(args: argparse.Namespace) -> int:
         records = {packet: records[packet] for packet in args.packets}
     if args.event_ownership:
         report = replay_event_ownership(records, args.answers, args.out)
+    elif args.posting_evidence_trials:
+        from finrecon.evidence_trial_replay import replay_evidence_trials
+
+        report = replay_evidence_trials(records, args.answers, args.out)
+    elif args.posting_control:
+        from finrecon.posting_control_replay import replay_posting_control
+        from finrecon.posting_controls import CONTROLS
+
+        if args.posting_control not in CONTROLS and args.posting_control != "combined":
+            raise ValueError(f"Unknown posting control: {args.posting_control}")
+        report = replay_posting_control(records, args.answers, args.posting_control, args.out)
+    elif args.deposit_refunds:
+        from finrecon.deposit_refund_replay import replay_deposit_refunds
+
+        report = replay_deposit_refunds(records, args.answers, OpenAIChatClient(args.model, args.host), args.out,
+                                       workers=args.workers)
     elif args.omission_ranking:
         if args.run_results is None:
             raise ValueError("--omission-ranking requires --run-results for the frozen answers")
@@ -375,6 +391,9 @@ def build_parser() -> argparse.ArgumentParser:
     replay_modes.add_argument("--receivables", action="store_true", help="Compare three receivables deletion routes")
     replay_modes.add_argument("--event-ownership", action="store_true", help="Replay evidenced event removals")
     replay_modes.add_argument("--omission-ranking", action="store_true", help="Compare omission ranking at equal budget")
+    replay_modes.add_argument("--posting-evidence-trials", action="store_true", help="Replay journal evidence trials")
+    replay_modes.add_argument("--posting-control", help="Replay one evidenced posting tool or 'combined'")
+    replay_modes.add_argument("--deposit-refunds", action="store_true", help="Compare refund tool and Agent review")
     replay.add_argument("--run-results", type=Path, help="Source run for rolling back approved omission additions")
     replay.set_defaults(func=cmd_audit_replay)
 
