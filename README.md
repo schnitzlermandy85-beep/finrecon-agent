@@ -34,6 +34,10 @@
 
 [架构与实验契约](docs/finrecon_agent_plan.md) · [本地直接作答记录](examples/finbalance_baseline/LOCAL_QWEN25.md)
 
+## 213 包冻结测试集基线
+
+全量测试结果按模型直答和 Agent 辅助分组，附正常包、冲突包均分与可逐包对照的评分记录。[查看测试基线](experiments/finbalance_baseline/results/test213/README.md)
+
 ## 下一步开发
 
 在直接作答基线上比较普通自查与工具辅助核验。首个工具按批次号或业务单号查找原文，返回关联凭证和证据片段，供模型修订分录；再加账务恒等式与加总校验，把冲突在入账前拦下。[课程项目方案与验收方法](docs/financial_reconciliation_plan.md)
