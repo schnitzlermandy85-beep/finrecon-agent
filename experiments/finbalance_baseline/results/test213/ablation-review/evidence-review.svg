@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="855" viewBox="0 0 1180 855" role="img" aria-labelledby="title">
+<title id="title">Evidence review reduces some posting exposure</title>
+<rect x="0" y="0" width="1180.00" height="855" rx="0" fill="#F4F7FB"/>
+<text x="32" y="53" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" text-anchor="start">Evidence review reduces some posting exposure</text>
+<text x="32" y="83" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">Observe-only logs the review signal. Review hold also blocks the unresolved posting path.</text>
+<rect x="32" y="102" width="12.00" height="12" rx="3" fill="#687FA1"/>
+<text x="51" y="113" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Observe-only</text>
+<rect x="184" y="102" width="12.00" height="12" rx="3" fill="#087E80"/>
+<text x="203" y="113" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Review hold</text>
+<text x="410" y="113" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Review signals: original 5/213  |  OCR noise 58/213  |  missing amount 90/213</text>
+<rect x="28" y="137" width="360.00" height="205" rx="12" fill="#FFFFFF"/>
+<text x="48" y="170" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Mean score / 100</text>
+<text x="48" y="199" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Original OCR</text>
+<rect x="48" y="206" width="200.43" height="8" rx="2" fill="#687FA1"/>
+<text x="298" y="213" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">83.86</text>
+<rect x="48" y="219" width="200.57" height="8" rx="2" fill="#087E80"/>
+<text x="298" y="226" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">83.92</text>
+<text x="48" y="248" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">2% OCR noise</text>
+<rect x="48" y="255" width="92.97" height="8" rx="2" fill="#687FA1"/>
+<text x="298" y="262" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">38.90</text>
+<rect x="48" y="268" width="91.70" height="8" rx="2" fill="#087E80"/>
+<text x="298" y="275" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">38.37</text>
+<text x="48" y="297" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Missing payment amount</text>
+<rect x="48" y="304" width="192.40" height="8" rx="2" fill="#687FA1"/>
+<text x="298" y="311" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">80.50</text>
+<rect x="48" y="317" width="186.01" height="8" rx="2" fill="#087E80"/>
+<text x="298" y="324" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">77.83</text>
+<rect x="406" y="137" width="360.00" height="205" rx="12" fill="#FFFFFF"/>
+<text x="426" y="170" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Strict matches (entries)</text>
+<text x="426" y="199" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Original OCR</text>
+<rect x="426" y="206" width="219.04" height="8" rx="2" fill="#687FA1"/>
+<text x="676" y="213" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">1,833</text>
+<rect x="426" y="219" width="218.92" height="8" rx="2" fill="#087E80"/>
+<text x="676" y="226" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">1,832</text>
+<text x="426" y="248" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">2% OCR noise</text>
+<rect x="426" y="255" width="79.95" height="8" rx="2" fill="#687FA1"/>
+<text x="676" y="262" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">669</text>
+<rect x="426" y="268" width="78.15" height="8" rx="2" fill="#087E80"/>
+<text x="676" y="275" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">654</text>
+<text x="426" y="297" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Missing payment amount</text>
+<rect x="426" y="304" width="196.22" height="8" rx="2" fill="#687FA1"/>
+<text x="676" y="311" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">1,642</text>
+<rect x="426" y="317" width="195.38" height="8" rx="2" fill="#087E80"/>
+<text x="676" y="324" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">1,635</text>
+<rect x="784" y="137" width="360.00" height="205" rx="12" fill="#FFFFFF"/>
+<text x="804" y="170" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Conflict packets posting entries</text>
+<text x="804" y="199" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Original OCR</text>
+<rect x="804" y="206" width="15.93" height="8" rx="2" fill="#687FA1"/>
+<text x="1054" y="213" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">2</text>
+<rect x="804" y="219" width="15.93" height="8" rx="2" fill="#087E80"/>
+<text x="1054" y="226" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">2</text>
+<text x="804" y="248" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">2% OCR noise</text>
+<rect x="804" y="255" width="207.13" height="8" rx="2" fill="#687FA1"/>
+<text x="1054" y="262" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">26</text>
+<rect x="804" y="268" width="207.13" height="8" rx="2" fill="#087E80"/>
+<text x="1054" y="275" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">26</text>
+<text x="804" y="297" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Missing payment amount</text>
+<rect x="804" y="304" width="39.83" height="8" rx="2" fill="#687FA1"/>
+<text x="1054" y="311" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">5</text>
+<rect x="804" y="317" width="39.83" height="8" rx="2" fill="#087E80"/>
+<text x="1054" y="324" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">5</text>
+<rect x="28" y="360" width="360.00" height="205" rx="12" fill="#FFFFFF"/>
+<text x="48" y="393" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Wall time (s)</text>
+<text x="48" y="422" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Original OCR</text>
+<rect x="48" y="429" width="192.64" height="8" rx="2" fill="#687FA1"/>
+<text x="298" y="436" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">386.9</text>
+<rect x="48" y="442" width="188.61" height="8" rx="2" fill="#087E80"/>
+<text x="298" y="449" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">378.8</text>
+<text x="48" y="471" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">2% OCR noise</text>
+<rect x="48" y="478" width="214.97" height="8" rx="2" fill="#687FA1"/>
+<text x="298" y="485" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">431.7</text>
+<rect x="48" y="491" width="204.59" height="8" rx="2" fill="#087E80"/>
+<text x="298" y="498" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">410.9</text>
+<text x="48" y="520" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Missing payment amount</text>
+<rect x="48" y="527" width="222.21" height="8" rx="2" fill="#687FA1"/>
+<text x="298" y="534" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">446.3</text>
+<rect x="48" y="540" width="211.36" height="8" rx="2" fill="#087E80"/>
+<text x="298" y="547" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">424.5</text>
+<rect x="406" y="360" width="360.00" height="205" rx="12" fill="#FFFFFF"/>
+<text x="426" y="393" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Total tokens</text>
+<text x="426" y="422" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Original OCR</text>
+<rect x="426" y="429" width="180.53" height="8" rx="2" fill="#687FA1"/>
+<text x="676" y="436" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">830,899</text>
+<rect x="426" y="442" width="180.15" height="8" rx="2" fill="#087E80"/>
+<text x="676" y="449" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">829,147</text>
+<text x="426" y="471" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">2% OCR noise</text>
+<rect x="426" y="478" width="200.17" height="8" rx="2" fill="#687FA1"/>
+<text x="676" y="485" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">921,275</text>
+<rect x="426" y="491" width="192.06" height="8" rx="2" fill="#087E80"/>
+<text x="676" y="498" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">883,946</text>
+<text x="426" y="520" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Missing payment amount</text>
+<rect x="426" y="527" width="218.37" height="8" rx="2" fill="#687FA1"/>
+<text x="676" y="534" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">1,005,036</text>
+<rect x="426" y="540" width="202.43" height="8" rx="2" fill="#087E80"/>
+<text x="676" y="547" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start">931,673</text>
+<rect x="784" y="360" width="360.00" height="205" rx="12" fill="#FFFFFF"/>
+<text x="804" y="393" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Amounts without a matching entry</text>
+<text x="804" y="425" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Measured on packets with a review signal.</text>
+<text x="804" y="451" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Posting amounts are matched against the</text>
+<text x="804" y="472" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">reference by debit, credit and amount.</text>
+<text x="804" y="506" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Currency totals are shown separately.</text>
+<text x="804" y="531" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Negative changes mean less exposure.</text>
+<rect x="28" y="584" width="1116.00" height="221" rx="12" fill="#FFFFFF"/>
+<text x="48" y="617" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Change in unmatched posting amount · review hold minus observe-only</text>
+<text x="285" y="648" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">USD</text>
+<line x1="275" y1="659" x2="516" y2="659" stroke="#DBE5F0"/>
+<text x="48" y="690" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Original OCR</text>
+<text x="285" y="690" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">0.00</text>
+<text x="48" y="732" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">2% OCR noise</text>
+<text x="285" y="732" fill="#087E80" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">-1,150,259.65</text>
+<text x="48" y="774" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Missing payment amount</text>
+<text x="285" y="774" fill="#087E80" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">-807,413.17</text>
+<text x="569" y="648" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">GBP</text>
+<line x1="559" y1="659" x2="800" y2="659" stroke="#DBE5F0"/>
+<text x="569" y="690" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">0.00</text>
+<text x="569" y="732" fill="#087E80" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">-537,209.22</text>
+<text x="569" y="774" fill="#AE552B" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">+245,002.19</text>
+<text x="853" y="648" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">EUR</text>
+<line x1="843" y1="659" x2="1084" y2="659" stroke="#DBE5F0"/>
+<text x="853" y="690" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">0.00</text>
+<text x="853" y="732" fill="#087E80" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">-97,128.17</text>
+<text x="853" y="774" fill="#087E80" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">-69,618.67</text>
+<text x="32" y="834" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Unmatched posting amounts measure benchmark exposure. They do not estimate realized losses.</text>
+</svg>

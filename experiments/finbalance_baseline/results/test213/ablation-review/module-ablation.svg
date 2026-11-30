@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="490" viewBox="0 0 1180 490" role="img" aria-labelledby="title">
+<title id="title">What each Agent module contributes</title>
+<rect x="0" y="0" width="1180.00" height="490" rx="0" fill="#F4F7FB"/>
+<text x="32" y="53" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" text-anchor="start">What each Agent module contributes</text>
+<text x="32" y="83" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">213 frozen FinBalance test packets | Qwen3-14B BF16 | one RTX A6000 | original OCR</text>
+<rect x="28" y="108" width="1124.00" height="318" rx="12" fill="#FFFFFF"/>
+<text x="48" y="141" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Same-model ablation</text>
+<text x="48" y="209" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">Full Agent</text>
+<text x="48" y="252" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">Rules only</text>
+<text x="48" y="295" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">No event ownership / dedup.</text>
+<text x="48" y="338" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">No posting proof</text>
+<text x="48" y="381" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">No model audits</text>
+<text x="286" y="175" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">Mean score / 100</text>
+<line x1="286.0" y1="187" x2="286.0" y2="391" stroke="#DBE5F0"/>
+<line x1="332.5" y1="187" x2="332.5" y2="391" stroke="#DBE5F0"/>
+<line x1="379.0" y1="187" x2="379.0" y2="391" stroke="#DBE5F0"/>
+<line x1="425.5" y1="187" x2="425.5" y2="391" stroke="#DBE5F0"/>
+<line x1="472.0" y1="187" x2="472.0" y2="391" stroke="#DBE5F0"/>
+<rect x="286" y="196" width="156.09" height="14" rx="3" fill="#087E80"/>
+<text x="481" y="208" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="start">83.92</text>
+<rect x="286" y="239" width="108.25" height="14" rx="3" fill="#687FA1"/>
+<text x="481" y="251" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">58.20</text>
+<rect x="286" y="282" width="153.95" height="14" rx="3" fill="#687FA1"/>
+<text x="481" y="294" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">82.77</text>
+<rect x="286" y="325" width="136.64" height="14" rx="3" fill="#687FA1"/>
+<text x="481" y="337" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">73.46</text>
+<rect x="286" y="368" width="154.27" height="14" rx="3" fill="#687FA1"/>
+<text x="481" y="380" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">82.94</text>
+<text x="572" y="175" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">Wall time (s)</text>
+<line x1="572.0" y1="187" x2="572.0" y2="391" stroke="#DBE5F0"/>
+<line x1="618.5" y1="187" x2="618.5" y2="391" stroke="#DBE5F0"/>
+<line x1="665.0" y1="187" x2="665.0" y2="391" stroke="#DBE5F0"/>
+<line x1="711.5" y1="187" x2="711.5" y2="391" stroke="#DBE5F0"/>
+<line x1="758.0" y1="187" x2="758.0" y2="391" stroke="#DBE5F0"/>
+<rect x="572" y="196" width="167.76" height="14" rx="3" fill="#087E80"/>
+<text x="767" y="208" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="start">378.8</text>
+<rect x="572" y="239" width="1.45" height="14" rx="3" fill="#687FA1"/>
+<text x="767" y="251" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">3.3</text>
+<rect x="572" y="282" width="168.64" height="14" rx="3" fill="#687FA1"/>
+<text x="767" y="294" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">380.8</text>
+<rect x="572" y="325" width="168.91" height="14" rx="3" fill="#687FA1"/>
+<text x="767" y="337" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">381.4</text>
+<rect x="572" y="368" width="164.66" height="14" rx="3" fill="#687FA1"/>
+<text x="767" y="380" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">371.8</text>
+<text x="858" y="175" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">Total tokens</text>
+<line x1="858.0" y1="187" x2="858.0" y2="391" stroke="#DBE5F0"/>
+<line x1="904.5" y1="187" x2="904.5" y2="391" stroke="#DBE5F0"/>
+<line x1="951.0" y1="187" x2="951.0" y2="391" stroke="#DBE5F0"/>
+<line x1="997.5" y1="187" x2="997.5" y2="391" stroke="#DBE5F0"/>
+<line x1="1044.0" y1="187" x2="1044.0" y2="391" stroke="#DBE5F0"/>
+<rect x="858" y="196" width="171.36" height="14" rx="3" fill="#087E80"/>
+<text x="1053" y="208" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="start">829,147</text>
+<text x="1053" y="251" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">0</text>
+<rect x="858" y="282" width="171.30" height="14" rx="3" fill="#687FA1"/>
+<text x="1053" y="294" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">828,864</text>
+<rect x="858" y="325" width="171.79" height="14" rx="3" fill="#687FA1"/>
+<text x="1053" y="337" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">831,248</text>
+<rect x="858" y="368" width="165.70" height="14" rx="3" fill="#687FA1"/>
+<text x="1053" y="380" fill="#16263C" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">801,784</text>
+<text x="32" y="460" fill="#435774" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Rules only uses no model calls. All arms use the same score rubric and 12 evaluation workers.</text>
+</svg>

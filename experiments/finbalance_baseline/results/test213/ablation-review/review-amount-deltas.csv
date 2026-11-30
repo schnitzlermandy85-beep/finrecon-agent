@@ -1,0 +1,10 @@
+variant,review_signal_packets,currency,review_hold_minus_observe_only
+original,5,USD,0.00
+original,5,GBP,0
+original,5,EUR,0.00
+ocr_2pct,58,USD,-1150259.65
+ocr_2pct,58,GBP,-537209.22
+ocr_2pct,58,EUR,-97128.17
+missing_amount,90,USD,-807413.17
+missing_amount,90,GBP,245002.19
+missing_amount,90,EUR,-69618.67
