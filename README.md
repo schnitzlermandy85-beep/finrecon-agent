@@ -12,7 +12,7 @@
 | Qwen2.5-7B + Agent | 71.49 | 59.84 | 95.80 |
 | Qwen3-14B BF16 直答 | 22.02 | 32.57 | 0.00 |
 | Qwen3-14B BF16 + Agent | 84.16 | 78.59 | 95.80 |
-| GPT-6.2-sol 直答 | 66.81 | 53.89 | 93.77 |
+| GPT-6.2-sol + 官方 Codex CLI 工具（直答） | 66.81 | 53.89 | 93.77 |
 
 [逐包评分与运行配置](experiments/finbalance_baseline/results/test213/README.md) · [论文图表](docs/figures/README.md) · [评分规则与 A/B 开发样例](examples/finbalance_baseline/README.md)
 

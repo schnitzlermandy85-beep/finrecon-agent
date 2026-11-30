@@ -20,7 +20,7 @@ out = Path(__file__).resolve().parent
 commit = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
 source = repo / "experiments/finbalance_baseline/results"
 labels = ["Qwen2.5-7B direct", "Qwen2.5-7B + Agent", "Qwen3-14B direct",
-          "Qwen3-14B + Agent", "GPT-6.2-sol direct"]
+          "Qwen3-14B + Agent", "GPT-6.2-sol + official Codex CLI"]
 colors = ["#8bb0c9", "#175a87", "#dbab86", "#9c4827", "#2a7869"]
 
 def jsonl(path):
