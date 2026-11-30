@@ -16,6 +16,7 @@ from finrecon.evaluate import (
     DEFAULT_RECORDS,
     audit_reconciliation,
     evaluate,
+    load_dataset_split,
     load_packet_records,
     load_validation_records,
 )
@@ -39,10 +40,15 @@ def cmd_checks(args: argparse.Namespace) -> int:
 
 
 def cmd_eval(args: argparse.Namespace) -> int:
-    if args.validation_ids:
-        if args.split:
-            raise ValueError("--validation-ids and --split are mutually exclusive")
-        packets = load_validation_records(args.records, args.validation_ids, args.limit)
+    if args.dataset_split:
+        try:
+            packets = load_dataset_split(args.dataset_split, args.records)
+        except ValueError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        print(f"→ 使用公开 {args.dataset_split} 划分：{len(packets)} 个题包")
+    elif args.validation_ids:
+        packets = load_validation_records(args.records or DEFAULT_RECORDS, args.validation_ids, args.limit)
     elif args.split:
         from finbalance.benchmark.dataset import load_records
 
@@ -325,13 +331,15 @@ def build_parser() -> argparse.ArgumentParser:
     ev = sub.add_parser("eval", help="批量跑条件并打分")
     ev.add_argument("--conditions", nargs="+", default=["direct", "self_check", "tool_agent", "decompose"])
     ev.add_argument("--packets", nargs="+", default=["A", "B"])
-    ev.add_argument("--split", choices=["dev", "test"], help="使用冻结的 dev/test 划分")
+    partitions = ev.add_mutually_exclusive_group()
+    partitions.add_argument("--split", choices=["dev", "test"], help="使用历史实验的 47/63 包划分")
+    partitions.add_argument("--dataset-split", choices=["validation", "test"], help="使用公开的 497/213 包完整划分")
+    partitions.add_argument("--validation-ids", type=Path, help="JSON list with validation IDs only")
     ev.add_argument("--split-manifest", default=None, help="划分清单路径")
-    ev.add_argument("--validation-ids", type=Path, help="JSON list with validation IDs only")
     ev.add_argument("--limit", type=int, help="Size of the deterministic validation subset")
     ev.add_argument("--workers", type=int, default=1, help="Concurrent packets on the same model endpoint")
     ev.add_argument("--resume", action="store_true", help="Reuse compatible completed packet checkpoints")
-    ev.add_argument("--records", type=Path, default=DEFAULT_RECORDS)
+    ev.add_argument("--records", type=Path)
     ev.add_argument("--out", type=Path)
     ev.add_argument("--backend", choices=["ollama", "openai"], default="ollama")
     ev.add_argument("--model")

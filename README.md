@@ -1,49 +1,49 @@
-# 基于 FinBalance 的本地小模型会计分录凭证核验 Agent
+# FinRecon Agent
 
-本课程项目研究一个具体问题：面对一整包原始单据，本地小模型能否借助检索与核验工具，补齐分录的凭证依据，同时避免多记业务或将冲突单据入账？
+基于 FinBalance 的会计分录与凭证核验 Agent。系统从题包 OCR 建立证据索引，先核对金额与付款分配，再结合规则和模型生成分录。通过凭证归属、漏记与重复入账审核后，账务引擎按分录重建期末资产负债表。
 
-## 已完成的实验
+## 冻结测试集结果
 
-使用 FinBalance 公开合成单据，在两个独立的 Chrome 网页版 ChatGPT 会话中分别提交完整 OCR 题面。每包只取首次回答，按固定的课程百分制 v1.0 复算。
+五种配置均使用相同的 213 个测试包，其中正常包 144、冲突包 69。直答按原始回复评分，Agent 按最终输出评分。表中分数为项目百分制均分。
 
-| 开发样例 | 网页版得分 | 发现 |
-|---|---:|---|
-| A · 制造业月结 | 63.90 | 13 笔标准业务的金额和科目全对，凭证集合严格匹配 3 笔，另多记 4 笔，期末报表正确 |
-| B · 回款分配冲突 | 100.00 | 找到付款通知与银行到账之间 621.97 的差额，正确停止入账 |
-| 两包等权平均 | **81.95** | 仅反映这两个开发样例 |
+| 配置 | 全量 | 正常包 | 冲突包 |
+| --- | ---: | ---: | ---: |
+| Qwen2.5-7B 直答 | 7.10 | 10.50 | 0.00 |
+| Qwen2.5-7B + Agent | 71.49 | 59.84 | 95.80 |
+| Qwen3-14B BF16 直答 | 22.02 | 32.57 | 0.00 |
+| Qwen3-14B BF16 + Agent | 84.16 | 78.59 | 95.80 |
+| GPT-6.2-sol 直答 | 66.81 | 53.89 | 93.77 |
 
-[查看完整提问、网页答卷、标准答案、评分规则和复算命令](examples/finbalance_baseline/README.md)
+[逐包评分与运行配置](experiments/finbalance_baseline/results/test213/README.md) · [论文图表](docs/figures/README.md) · [评分规则与 A/B 开发样例](examples/finbalance_baseline/README.md)
 
-## 本地小模型：从 4.21 提到 100
+## Agent 流程
 
-同一题面、同一百分制下，本地 `qwen2.5:7b` 直接作答只有 **4.21 分**（A 包 8.42，B 包 0.00；网页版 ChatGPT 基线 81.95）。
-两个失败点是不做金额勾稽（B 包冲突漏报）与凭证引用不足。
+```mermaid
+flowchart LR
+    A["题包 OCR"] --> B["证据索引与金额勾稽"]
+    B -->|确认冲突| C["报告冲突并停止入账"]
+    B -->|继续处理| D["逐单据生成候选分录"]
+    D --> E["核验凭证与审计漏记、重复"]
+    E --> F["执行入账控制并重建报表"]
+```
 
-用 `src/finrecon` 的 agent 框架（确定性勾稽 + 逐单据抽取 + 账务引擎重建报表）之后：
+[src/finrecon](src/finrecon) 包含模型客户端、证据与分录规则、审计和评测。[Agent 设计与开发记录](docs/finrecon_agent_plan.md)
 
-| 条件 | A | B | 均值 |
-|---|---:|---:|---:|
-| direct（同题面，无工具） | 6.15 | 0.00 | 3.08 |
-| self_check（确定性自查一轮） | 0.00 | 0.00 | 0.00 |
-| tool_agent（勾稽 + 原生工具） | 13.90 | 100.00 | 56.95 |
-| decompose（逐单据 + 规则 + 引擎） | **100.00** | **100.00** | **100.00** |
-| 网页版 ChatGPT 基线 | 63.90 | 100.00 | 81.95 |
+## 运行 213 包评测
 
-口径说明：decompose 的 100 分里，模型自己给出的分录部分是 80 分，最后 20 分（期末报表）由账务引擎按分录重建；
-工资拆分、完工转出、进项税、凭证链引用由确定性规则补齐。这正是本项目主张的分工：**模型做抽取，代码做核算**。
+在仓库根目录使用 Python 3.11+、Git 和已运行的 Ollama。安装时会拉取评测使用的 FinBalance 固定版本。系统的 tar 需要支持 Zstandard 压缩。[数据与解压说明](data/finbalance/README.md)
 
-[架构与实验契约](docs/finrecon_agent_plan.md) · [本地直接作答记录](examples/finbalance_baseline/LOCAL_QWEN25.md)
+```sh
+python -m pip install -e ".[dev]"
+ollama pull qwen2.5:7b
+tar -xf data/finbalance/test.tar.zst -C data/finbalance test/records.jsonl
+finrecon eval --dataset-split test --conditions indexed_decompose_deposit_refunds --model qwen2.5:7b --num-ctx 8192 --out experiments/finbalance_baseline/runs/test213-qwen25
+```
 
-## 213 包冻结测试集基线
+加上 `--resume` 并使用同一输出目录和设置可继续未完成的评测。输出包含 `report.md`、`results.json`、答卷和检查点。`--dataset-split test` 会按公开清单校验完整的 213 包。`--dataset-split validation` 使用公开的 497 包验证集。`--split test` 对应历史实验中的 63 包。
 
-全量测试结果按模型直答和 Agent 辅助分组，附正常包、冲突包均分与可逐包对照的评分记录。[查看测试基线](experiments/finbalance_baseline/results/test213/README.md)
+```sh
+python -m pytest
+```
 
-## 下一步开发
-
-在直接作答基线上比较普通自查与工具辅助核验。首个工具按批次号或业务单号查找原文，返回关联凭证和证据片段，供模型修订分录；再加账务恒等式与加总校验，把冲突在入账前拦下。[课程项目方案与验收方法](docs/financial_reconciliation_plan.md)
-
-## 来源与历史实现
-
-- [FinBalance 原论文（Findings of EMNLP 2026）](https://aclanthology.org/2026.findings-emnlp.675/)
-- [FinBalance 官方仓库与数据](https://github.com/Devansh1105/finbalance)
-- 仓库中的 `src/ashare_agent`、训练及回测示例属于早期 A 股研究原型。[A 股 V0.3 使用说明](ASHARE_V0_3.md)
+[旧 A 股研究原型归档](https://github.com/schnitzlermandy85-beep/ashare-evidence-agent/tree/archive/ashare-v0.3)

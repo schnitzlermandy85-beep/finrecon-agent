@@ -33,6 +33,22 @@ from finrecon.split import stratum_of
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RECORDS = REPO_ROOT.parent / "finbalance" / "data" / "coverage" / "records.jsonl"
 DEFAULT_EXPERIMENTS = REPO_ROOT / "experiments" / "finbalance_baseline" / "runs"
+DATASET_ROOT = REPO_ROOT / "data" / "finbalance"
+
+
+def load_dataset_split(split: str, records_path: Path | None = None) -> dict[str, Any]:
+    """Load the complete published split and reject missing, duplicate or extra packets."""
+    records_path = records_path or DATASET_ROOT / split / "records.jsonl"
+    if not records_path.is_file():
+        raise ValueError(f"Missing {records_path}. Extract {split}.tar.zst or pass --records.")
+    with (DATASET_ROOT / "split_manifest.jsonl").open(encoding="utf-8") as manifest:
+        rows = (json.loads(line) for line in manifest)
+        expected = {row["record_id"] for row in rows if row["split"] == split}
+    records = load_records(records_path)
+    packets = {record.record_id: record for record in records}
+    if not expected or len(records) != len(packets) or packets.keys() != expected:
+        raise ValueError(f"The records must exactly match the published {split} split")
+    return packets
 
 
 def load_packet_records(records_path: Path, packets: list[str]) -> dict[str, Any]:

@@ -3,20 +3,19 @@ requires = ["setuptools>=75", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ashare-evidence-agent"
-version = "0.3.0"
-description = "Point-in-time evidence graphs and calibrated A-share research"
+name = "finrecon-agent"
+version = "0.1.0"
+description = "Evidence-grounded accounting reconciliation on FinBalance"
 requires-python = ">=3.11"
-dependencies = ["numpy>=2.0,<3", "pandas>=2.2,<4", "scikit-learn>=1.5,<2", "lightgbm>=4.5,<5", "pydantic>=2.9,<3", "httpx>=0.27,<1", "SQLAlchemy>=2.0,<3", "tzdata>=2025.1", "scipy>=1.14,<2", "joblib>=1.4,<2"]
+dependencies = [
+    "finbalance @ git+https://github.com/Devansh1105/finbalance.git@a1062b7b392eaf53311308c2f63cf748b68bb8cf",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.9,<1", "mypy>=1.14,<3"]
-data = ["baostock>=0.8.9,<1", "akshare>=1.16,<2"]
-postgres = ["psycopg[binary]>=3.2,<4"]
-laya = ["laya==0.4.2"]
 
 [project.scripts]
-ashare-agent = "ashare_agent.cli:main"
+finrecon = "finrecon.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

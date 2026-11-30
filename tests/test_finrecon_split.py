@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -152,3 +154,33 @@ def test_missing_record_raises_on_select():
     )
     with pytest.raises(KeyError):
         select(payload, "dev", {})
+
+
+@pytest.mark.parametrize(
+    "ids, valid",
+    [(["A", "B"], True), (["A", "V"], False), (["A", "B", "B"], False)],
+)
+def test_published_split_requires_exact_roster(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, ids: list[str], valid: bool
+) -> None:
+    pytest.importorskip("finbalance")
+    from finrecon import evaluate
+
+    manifest = [
+        {"record_id": "A", "split": "test"},
+        {"record_id": "B", "split": "test"},
+        {"record_id": "V", "split": "validation"},
+    ]
+    (tmp_path / "split_manifest.jsonl").write_text(
+        "\n".join(map(json.dumps, manifest)), encoding="utf-8"
+    )
+    records_path = tmp_path / "test" / "records.jsonl"
+    records_path.parent.mkdir()
+    records_path.touch()
+    monkeypatch.setattr(evaluate, "DATASET_ROOT", tmp_path)
+    monkeypatch.setattr(evaluate, "load_records", lambda path: [make_record(key) for key in ids])
+    if valid:
+        assert list(evaluate.load_dataset_split("test")) == ids
+    else:
+        with pytest.raises(ValueError, match="exactly match"):
+            evaluate.load_dataset_split("test")

@@ -11,5 +11,8 @@ runs/
 .env
 *.db
 build/
+dist/
+data/finbalance/test/
+data/finbalance/validation/
 pytest-cache-files-*/
 .tmp/
