@@ -1,6 +1,6 @@
 # FinBalance 论文图表
 
-数据取自 GitHub 提交 [8a98d18](https://github.com/schnitzlermandy85-beep/ashare-evidence-agent/tree/8a98d185b8ca5de822f6f5ca73a84f97c908f441/experiments/finbalance_baseline/results)。按题包 ID 核对五组结果与冻结测试集清单，均覆盖相同的 213 包，其中正常包 144、冲突包 69。图中文字为英文。
+数据取自 GitHub 提交 [ea91999](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/ea91999e5c50694934f802c51ac318f714d74288/experiments/finbalance_baseline/results)。按题包 ID 核对五组结果与冻结测试集清单，均覆盖相同的 213 包，其中正常包 144、冲突包 69。图中文字为英文。
 
 ## 图 1　冻结测试集成绩
 

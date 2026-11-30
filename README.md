@@ -46,4 +46,4 @@ finrecon eval --dataset-split test --conditions indexed_decompose_deposit_refund
 python -m pytest
 ```
 
-[旧 A 股研究原型归档](https://github.com/schnitzlermandy85-beep/ashare-evidence-agent/tree/archive/ashare-v0.3)
+[旧 A 股研究原型归档](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/archive/ashare-v0.3)
