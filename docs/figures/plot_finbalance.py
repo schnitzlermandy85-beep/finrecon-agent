@@ -6,7 +6,6 @@ import io
 import json
 from pathlib import Path
 from statistics import mean, median
-import subprocess
 import sys
 from zipfile import ZipFile
 
@@ -17,7 +16,6 @@ import numpy as np
 
 repo = Path(sys.argv[1])
 out = Path(__file__).resolve().parent
-commit = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
 source = repo / "experiments/finbalance_baseline/results"
 labels = ["Qwen2.5-7B direct", "Qwen2.5-7B + Agent", "Qwen3-14B direct",
           "Qwen3-14B + Agent", "GPT-6.2-sol + official Codex CLI"]
@@ -57,7 +55,7 @@ def read_archive(name):
 test = source / "test213"
 runs = [
     read_jsonl(test / "direct/qwen2.5-7b/scores.jsonl"),
-    read_jsonl(test / "agent/qwen2.5-7b-deposit-refunds/scores.jsonl"),
+    read_jsonl(test / "agent/qwen2.5-7b-source-review-bank/scores.jsonl"),
     read_archive("finbalance-test-qwen3-14b-direct-bbaf67c.zip"),
     read_archive("finbalance-test-bbaf67c.zip"),
     read_jsonl(test / "direct/gpt-6.2-sol-medium/scores.jsonl"),
@@ -164,9 +162,8 @@ for i, (ax, (title, denominator)) in enumerate(zip(axes, panels)):
     ax.set_xlabel("Share of group (%)", labelpad=6)
 save(fig, "03-error-breakdown")
 
-link = f"https://github.com/schnitzlermandy85-beep/ashare-evidence-agent/tree/{commit}/experiments/finbalance_baseline/results"
 legend = "# FinBalance 论文图表\n\n"
-legend += f"数据取自 GitHub 提交 [{commit[:7]}]({link})。按题包 ID 核对五组结果与冻结测试集清单，均覆盖相同的 213 包，其中正常包 144、冲突包 69。图中文字为英文。\n\n"
+legend += "数据取自[已发布的实验结果](../../experiments/finbalance_baseline/results/README.md)。按题包 ID 核对五组结果与冻结测试集清单，均覆盖相同的 213 包，其中正常包 144、冲突包 69。图中文字为英文。\n\n"
 legend += "## 图 1　冻结测试集成绩\n\n五种公开配置在全量、正常包和冲突包上的等权均分。直答按模型原始输出评分，Agent 按最终输出评分。\n\n"
 legend += "| 配置 | 全量 | 正常 | 冲突 |\n| --- | ---: | ---: | ---: |\n"
 for label, values in zip(labels, zip(*scores)):

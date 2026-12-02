@@ -56,35 +56,5 @@
     "normal": 27,
     "conflict": 0
   },
-  "paired_baseline": {
-    "commit": "bbaf67c",
-    "scores": {
-      "all": {
-        "old": 71.49,
-        "new": 72.15,
-        "delta": 0.67
-      },
-      "normal": {
-        "old": 59.84,
-        "new": 60.82,
-        "delta": 0.98
-      },
-      "conflict": {
-        "old": 95.8,
-        "new": 95.8,
-        "delta": 0.0
-      }
-    },
-    "packet_outcomes": {
-      "higher": 56,
-      "lower": 1,
-      "unchanged": 156
-    },
-    "token_usage": {
-      "prompt_tokens": 846293,
-      "completion_tokens": 180654,
-      "total_tokens": 1026947
-    }
-  },
   "use_paddleocr": false
 }

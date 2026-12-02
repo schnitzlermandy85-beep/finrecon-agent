@@ -104,24 +104,13 @@ $env:PYTHONPATH = '..\finbalance'
 
 ```
 experiments/finbalance_baseline/
-├── v1_direct_qwen25/
-│   ├── answers/                # 模型原始回答（A.json/B.json）+ _run_meta.json
-│   └── results/diagnosis.json  # 逐项指标、修复记录、两种口径得分
-└── v1_tools_qwen25/            # 旧版脚本跑的 document_search/full_tool_agent 对照
+└── v1_direct_qwen25/
+    ├── answers/                # 模型原始回答（A.json/B.json）+ _run_meta.json
+    └── results/diagnosis.json   # 逐项指标、修复记录、两种口径得分
 ```
 
 ## 结论与下一步
 
 直接作答不可用：**4.21 / 100**，且两个失败点分别是"不做勾稽"和"引用证据不足"。
 
-后续已在 `src/finrecon/` 重做为正式 agent 框架，结果见
-[finrecon 架构与实验契约](../../docs/finrecon_agent_plan.md)：
-
-| 条件 | A | B | 均值 |
-|---|---:|---:|---:|
-| direct（同题面，无工具） | 6.15 | 0.00 | 3.08 |
-| self_check（确定性自查一轮） | 0.00 | 0.00 | 0.00 |
-| tool_agent（勾稽 + 原生工具） | 13.90 | **100.00** | 56.95 |
-| decompose（逐单据抽取 + 规则 + 引擎） | **100.00** | **100.00** | **100.00** |
-
-decompose 的 A 包模型原始输出为 80 分，另 20 分由账务引擎按分录重建报表得到；详见架构文档。
+最新的本地模型 Agent 实验见 [213 包原件核验与银行对账](../../experiments/finbalance_baseline/results/test213/agent/qwen2.5-7b-source-review-bank/README.md)。

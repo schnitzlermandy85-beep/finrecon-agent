@@ -8,14 +8,13 @@ Qwen3-14B BF16 搭配原件核验框架，在同一 213 个冻结测试包上取
 
 在同一 213 包上施加 **2% OCR 字符扰动**后，最新版得分 **64.80**，严格分录覆盖率 **55.16%**。两组均可回查同一份归档 PDF。[OCR 扰动对照与逐包数据](experiments/finbalance_baseline/results/test213/source-review-original-pdf/README.md#2-ocr-扰动对照)
 
-本地 Qwen2.5-7B 搭配 `ca6c0a1` 原件核验框架，在同一测试集上从 **71.49** 提至 **72.15**。新版耗时 52 分 21 秒，共消耗 1,037,359 token。[7B 逐包评分、用量与固定答卷回放](experiments/finbalance_baseline/results/test213/agent/qwen2.5-7b-source-review-bank/README.md)
+本地 Qwen2.5-7B 搭配 `ca6c0a1` 原件核验框架，在同一测试集上取得 **72.15** 分。新版耗时 52 分 21 秒，共消耗 1,037,359 token。[7B 逐包评分、用量与固定答卷回放](experiments/finbalance_baseline/results/test213/agent/qwen2.5-7b-source-review-bank/README.md)
 
-五种历史配置均使用相同的 213 个测试包，其中正常包 144、冲突包 69。直答按原始回复评分，Agent 按最终输出评分。表中分数为项目百分制均分。
+其余基线均使用相同的 213 个测试包，其中正常包 144、冲突包 69。直答按原始回复评分，Agent 按最终输出评分。表中分数为项目百分制均分。
 
 | 配置 | 全量 | 正常包 | 冲突包 |
 | --- | ---: | ---: | ---: |
 | Qwen2.5-7B 直答 | 7.10 | 10.50 | 0.00 |
-| Qwen2.5-7B + 旧版 Agent | 71.49 | 59.84 | 95.80 |
 | Qwen3-14B BF16 直答 | 22.02 | 32.57 | 0.00 |
 | Qwen3-14B BF16 + Agent | 84.16 | 78.59 | 95.80 |
 | GPT-6.2-sol + 官方 Codex CLI  | 66.81 | 53.89 | 93.77 |

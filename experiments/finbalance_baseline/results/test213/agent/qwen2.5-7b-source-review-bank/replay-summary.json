@@ -1,15 +1,5 @@
 {
   "packets_tested": 213,
-  "historical": {
-    "scores": {
-      "all": 71.49,
-      "normal": 59.84,
-      "conflict": 95.8
-    },
-    "strict_coverage": 0.7657038055937643,
-    "exact_match": 1670,
-    "expected_entries": 2181
-  },
   "replay": {
     "original": {
       "arms": {

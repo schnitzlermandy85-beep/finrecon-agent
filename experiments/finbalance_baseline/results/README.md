@@ -23,7 +23,7 @@ Qwen3-14B BF16 使用同一版 Agent、同一张 RTX A6000、相同的 213 个�
 
 | 实验 | 数据与说明 |
 | --- | --- |
-| 7B、14B 和 GPT 历史基线 | [五组成绩、逐包数据与运行成本](test213/README.md#历史基线) |
+| 7B、14B 和 GPT 历史基线 | [成绩、逐包数据与运行成本](test213/README.md#历史基线) |
 | Qwen3-14B BF16 直答 | [逐包数据 ZIP](finbalance-test-qwen3-14b-direct-bbaf67c.zip) |
 | Qwen3-14B BF16 + Agent，历史退款框架 | [逐包数据 ZIP](finbalance-test-bbaf67c.zip) |
 | 历史模块消融与证据不足转复核 | [实验数据与图表](test213/ablation-review/README.md) |

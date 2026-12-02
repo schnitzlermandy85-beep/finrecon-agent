@@ -26,15 +26,13 @@ Qwen3-14B BF16 两次使用同一版框架和同一批可回查 PDF，分别输�
 | 模型直答 | GPT-6.2-sol + 官方 Codex CLI 工具（`medium`） | **66.81** | 53.89 | 93.77 | [JSONL](direct/gpt-6.2-sol-medium/scores.jsonl) |
 | 模型直答 | Qwen `qwen2.5:7b` | **7.10** | 10.50 | 0.00 | [JSONL](direct/qwen2.5-7b/scores.jsonl) |
 | 模型直答 | Qwen3-14B，BF16 | **22.02** | 32.57 | 0.00 | [CSV 与运行设置（ZIP）](../finbalance-test-qwen3-14b-direct-bbaf67c.zip) |
-| Agent 辅助 | Qwen `qwen2.5:7b`，`indexed_decompose_deposit_refunds` | **71.49** | 59.84 | 95.80 | [JSONL](agent/qwen2.5-7b-deposit-refunds/scores.jsonl) |
 | Agent 辅助 | Qwen3-14B，BF16，`indexed_decompose_deposit_refunds` | **84.16** | 78.59 | 95.80 | [CSV 与运行设置（ZIP）](../finbalance-test-bbaf67c.zip) |
 
 ## 运行口径
 
 - GPT-6.2-sol 通过已登录的官方 Codex CLI 逐包独立直答，评分取首份通过工具使用检查的原始答卷。213 份答卷均通过解析。正常包误报 36 个，冲突包漏报 1 个，另有 11 个冲突包代码不匹配。
 - Qwen 直答使用本机 Ollama 的 `qwen2.5:7b`（ID `f82ea83ee029`），与 GPT 直答使用相同题面。每包调用一次，温度 0，上下文 20,480，生成上限 4,096。按原始答卷评分，53 包解析失败，15 包达到生成上限。冲突包中 13 包解析失败，其余 56 包均漏报。逐包文件另含输入与生成 token 数及停止原因。
-- Qwen + Agent 使用[脱敏后的实验代码](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/b3aa66eb940ff69e788a02f52c874fca5cd30572)（归档记录的原提交为 `bbaf67c`），本机 Ollama 模型 `qwen2.5:7b`（ID `f82ea83ee029`），上下文 8,192，温度 0。按 Agent 最终输出评分，包含确定性核对、审计及账务引擎处理。正常包误报 0 个，冲突包漏报 2 个，另有 3 个冲突包代码不匹配。
-- 新版 Qwen + Agent 使用相同本机模型和 8,192 上下文，开启 PDF 文本层回查、终审和银行对账。69 个冲突包均未自动放行。[逐包比较与工具回放](agent/qwen2.5-7b-source-review-bank/README.md)
+- 新版 Qwen + Agent 使用本机 Ollama 模型 `qwen2.5:7b` 和 8,192 上下文，开启 PDF 文本层回查、终审和银行对账。69 个冲突包均未自动放行。[逐包评分与工具回放](agent/qwen2.5-7b-source-review-bank/README.md)
 - 两组 Qwen3-14B 结果使用同一冻结测试集、BF16 和 RTX A6000。直答按原始回复评分，Agent 按最终输出评分。各自的上下文配置和逐包成绩见归档。
 - 各 `scores.jsonl` 每行对应一包，包含 `record_id`、标准冲突标记 `inconsistent`、百分制 `points`、解析状态 `parse_ok` 及逐项 `metrics`。可按 `record_id` 进行配对统计。
 
@@ -48,12 +46,11 @@ Qwen3-14B BF16 两次使用同一版框架和同一批可回查 PDF，分别输�
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | GPT-6.2-sol + 官方 Codex CLI 工具（直答） | 23 分 52 秒 | 4 | 213 | 4,496,733 | 184,424 | 4,681,157 |
 | Qwen2.5-7B 直答 | 1 小时 44 分 00 秒 | 1 | 213 | 1,318,832 | 231,809 | 1,550,641 |
-| Qwen2.5-7B + 旧版 Agent | 1 小时 07 分 53 秒 | 1 | 1,488 | 846,293 | 180,654 | 1,026,947 |
 | Qwen2.5-7B + 原件核验与银行对账 | 52 分 21 秒 | 1 | 1,493 | 856,878 | 180,481 | 1,037,359 |
 | Qwen3-14B BF16 直答 | 至少 26 分 54 秒（仅续跑段有记录） | 12 | 213 | 1,310,738 | 218,557 | 1,529,295 |
 | Qwen3-14B BF16 + Agent | 6 分 20 秒（归档墙钟） | 12 | 1,375 | 757,351 | 70,381 | 827,732 |
 
-- 此前本机三组耗时按检查点及最终结果文件的时间戳计算。旧版 Qwen2.5-7B 直答和 Agent 从 16,384 上下文的首次试跑开始计时。新版从本次首次启动计时。
+- 本机 Qwen2.5-7B 直答从 16,384 上下文的首次试跑开始计时。Qwen2.5-7B 原件核验从本次首次启动计时。
 - Qwen3-14B 直答续跑前已完成 12 包，归档缺少首次启动的时间戳。归档记录续跑段墙钟为 1,613.552 秒，完整耗时未知。[Qwen3-14B 直答归档](../finbalance-test-qwen3-14b-direct-bbaf67c.zip)
 - GPT 的输入 Token 统计包含 Codex CLI 提供的上下文。账单金额、缓存命中及推理 Token 未单独记录。墙钟时间受设备、并发和中断影响。
 
@@ -61,4 +58,4 @@ Qwen3-14B BF16 两次使用同一版框架和同一批可回查 PDF，分别输�
 
 当前模块消融使用 497 个开发验证包，覆盖原始 OCR 与 2% 字符扰动，另含 12 包 GPU 复跑。[最新消融与图表](../source-review-ablation/README.md)
 
-历史基线表保留五组 213 包结果。早期 213 包的 10 组模块消融与证据不足转复核实验见[历史消融档案](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/ca6c0a1abe07c9f82043bbbd2551b3e78ec6c677/experiments/finbalance_baseline/results/test213/ablation-review)。
+早期 213 包的 10 组模块消融与证据不足转复核实验见[历史消融档案](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/ca6c0a1abe07c9f82043bbbd2551b3e78ec6c677/experiments/finbalance_baseline/results/test213/ablation-review)。

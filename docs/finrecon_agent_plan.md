@@ -144,26 +144,7 @@ docs/finrecon_agent_plan.md      本文
 
 ## 十、实测结果
 
-模型 `qwen2.5:7b`（Q4_K_M，`num_ctx=16384`，`temperature=0`），题包 A/B，百分制与已发布基线一致：
-
-| 条件 | A | B | 均值 | 单包耗时 |
-|---|---:|---:|---:|---:|
-| direct | 6.15 | 0.00 | 3.08 | 19s / 15s |
-| self_check | 0.00 | 0.00 | 0.00 | 32s / 16s |
-| tool_agent | 13.90 | 100.00 | 56.95 | 45s / 6s |
-| decompose | **100.00** | **100.00** | **100.00** | 8s / 0s |
-| 网页版 ChatGPT（已发布） | 63.90 | 100.00 | 81.95 | — |
-
-**必须讲清口径**，否则数字会误导：
-
-- `decompose` 的 A 包**模型原始输出是 80 分**（13 笔分录全部与标准答案严格匹配），
-  最后 20 分来自"账务引擎按分录重建资产负债表"，不是模型算的。
-- 工资拆分、完工转出、进项税、凭证链引用、两处科目方向纠正由 `rules.py` 的确定性规则给出，
-  每条都能在单据字段里找到依据（`Gross Pay` / `Transfer Value` / `Tax Amount` / `Batch ID`）。
-- B 包的 100 分来自 `checks.py` 的勾稽结论 + `guards.py` 的"不许否认冲突"，
-  模型自己三次都判成了无冲突。
-
-换句话说：**模型负责抽取与措辞，核算与勾稽由代码负责**。这正是本项目要验证的分工。
+[本地 Qwen2.5-7B 的 213 包逐包评分与运行配置](../experiments/finbalance_baseline/results/test213/agent/qwen2.5-7b-source-review-bank/README.md)
 
 ## 十一、数据划分：dev 用来改，test 只用来打分
 
@@ -191,26 +172,6 @@ docs/finrecon_agent_plan.md      本文
 6. **一旦看了 test 分数并据此改规则，该 test 即作废**，必须重新生成。
 
 清单：`configs/finbalance_split.json`（seed=42）。
-
-### dev 首轮基线（decompose，qwen2.5:7b）
-
-| 分组 | 条数 | 均分 |
-|---|---:|---:|
-| 正常包 | 24 | 41.89 |
-| 冲突包 | 23 | 23.48 |
-| **合计** | **47** | **32.88** |
-
-按冲突代码看：只有 5 类被确定性检查器覆盖（`bank_closing` / `invoice_total` /
-`payment_allocation` / `schedule_rollforward` 拿满 100，`input_tax` / `tax_total` 靠模型自查得 70），
-**其余 18 类没有检查器，直接 0 分**——这是当前最大的单一损失项，占冲突包失分的 78%。
-
-按行业看，正常包差异极大：`manufacturing` 三包 100 / 100 / 49.52，
-而 `subscription_saas` 三包全是 0（ASC 606 分摊与收入确认超出当前规则覆盖面），
-`retail` 三包 30 / 22.86 / 19.24。
-
-> 结论：规则层的"制造业成本链"已经能打，但离通用还差得远。
-> 下一步不是继续调提示词，而是把 23 类冲突代码逐类补上确定性检查器，
-> 并把"数字恒等式"抽成可配置的检查族（见下节）。
 
 ## 十二、规则层（rules.py）
 

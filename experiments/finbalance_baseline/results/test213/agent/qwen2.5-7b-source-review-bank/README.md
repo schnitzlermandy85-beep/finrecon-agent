@@ -1,16 +1,16 @@
 # Qwen2.5-7B 加原件核验与银行对账
 
-使用 [Agent ca6c0a1](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/ca6c0a1abe07c9f82043bbbd2551b3e78ec6c677) 和相同的 FinBalance 冻结测试集，共 213 个题包，其中正常 144 包、冲突 69 包。沿用官方评分器固定版本和项目百分制 v1.0。[旧版 7B 逐包基线](../qwen2.5-7b-deposit-refunds/scores.jsonl) · [评分规则](../../../../../../examples/finbalance_baseline/README.md)
+使用 [Agent ca6c0a1](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/ca6c0a1abe07c9f82043bbbd2551b3e78ec6c677) 和相同的 FinBalance 冻结测试集，共 213 个题包，其中正常 144 包、冲突 69 包。沿用官方评分器固定版本和项目百分制 v1.0。[评分规则](../../../../../../examples/finbalance_baseline/README.md)
 
 ## 端到端结果
 
-| 测试包 | 旧版 Agent | 新版 Agent | 均分差 |
-| --- | ---: | ---: | ---: |
-| 全部（213） | 71.49 | 72.15 | +0.67 |
-| 正常（144） | 59.84 | 60.82 | +0.98 |
-| 冲突（69） | 95.80 | 95.80 | 0.00 |
+| 测试包 | 均分 |
+| --- | ---: |
+| 全部（213） | 72.15 |
+| 正常（144） | 60.82 |
+| 冲突（69） | 95.80 |
 
-均分差用各包分数计算，最终保留两位小数。逐包比较有 56 包提分、1 包降分、156 包持平。新版自动放行 27 个正常包和 0 个冲突包，52 包应用银行对账修复。
+终审自动放行 27 个正常包和 0 个冲突包，52 包应用银行对账修复。
 
 本地 Ollama 模型为 `qwen2.5:7b`（`f82ea83ee029`），上下文 8,192，温度 0，单并发。使用原始 OCR、PDF 文本层、规则路由、终审及银行对账，PaddleOCR 和 Docling 均未启用。调用入口为 `run_source_review(..., use_router=False, use_final_review=True, use_bank_reconciliation=True)`。
 

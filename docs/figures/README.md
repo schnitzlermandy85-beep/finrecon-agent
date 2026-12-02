@@ -1,6 +1,6 @@
 # FinBalance 论文图表
 
-数据取自 GitHub 提交 [ea91999](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/ea91999e5c50694934f802c51ac318f714d74288/experiments/finbalance_baseline/results)。按题包 ID 核对五组结果与冻结测试集清单，均覆盖相同的 213 包，其中正常包 144、冲突包 69。图中文字为英文。
+数据取自[已发布的实验结果](../../experiments/finbalance_baseline/results/README.md)。按题包 ID 核对五组结果与冻结测试集清单，均覆盖相同的 213 包，其中正常包 144、冲突包 69。图中文字为英文。
 
 ## 图 1　冻结测试集成绩
 
@@ -11,7 +11,7 @@
 | 配置 | 全量 | 正常 | 冲突 |
 | --- | ---: | ---: | ---: |
 | Qwen2.5-7B direct | 7.10 | 10.50 | 0.00 |
-| Qwen2.5-7B + Agent | 71.49 | 59.84 | 95.80 |
+| Qwen2.5-7B + Agent | 72.15 | 60.82 | 95.80 |
 | Qwen3-14B direct | 22.02 | 32.57 | 0.00 |
 | Qwen3-14B + Agent | 84.16 | 78.59 | 95.80 |
 | GPT-6.2-sol + 官方 Codex CLI 工具（直答） | 66.81 | 53.89 | 93.77 |
@@ -24,7 +24,7 @@
 
 | 模型 | 题包 | 平均分差 | 中位分差 | 提升包 | 持平包 |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Qwen2.5-7B | Normal packets | +49.33 | +50.91 | 143 | 0 |
+| Qwen2.5-7B | Normal packets | +50.32 | +51.41 | 143 | 0 |
 | Qwen3-14B | Normal packets | +46.02 | +42.17 | 144 | 0 |
 | Qwen2.5-7B | Conflict packets | +95.80 | +100.00 | 67 | 2 |
 | Qwen3-14B | Conflict packets | +95.80 | +100.00 | 67 | 2 |
@@ -35,7 +35,7 @@
 
 三栏分别报告答卷解析失败、正常包冲突误报、冲突包漏报。解析失败另计，该类答卷缺少冲突判断指标，零分也可能有其他原因。
 
-Qwen3-14B 的记录来自两个已发布 BF16 归档。两种模型的直答和 Agent 运行设置各见原始记录。图 2 展示整套配置的配对差异。
+7B Agent 使用原件核验和银行对账的 `ca6c0a1` 结果。Qwen3-14B 的记录来自两个已发布 BF16 归档。两种模型的直答和 Agent 运行设置各见原始记录。图 2 展示整套配置的配对差异。
 
 复现命令为 `python plot_finbalance.py <仓库检出目录>`，需安装 Matplotlib 和 NumPy。
 
