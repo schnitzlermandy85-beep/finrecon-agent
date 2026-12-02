@@ -657,7 +657,7 @@ def _run_indexed_journal(
     client: ChatClient, record: Any, config: AgentConfig, condition: str, *, receivables: str = "off",
     event_ownership: bool = False, payment_evidence: bool = False, settlement_proof: bool = False,
     ranked_omissions: bool = False, manufacturing_release: bool = False, posting_controls: bool = False,
-    deposit_refund_release: bool = False,
+    deposit_refund_release: bool = False, reconciliation: Any = None,
 ) -> AgentResult:
     from finrecon.evidence import PacketEvidence
     from finrecon.invariants import reconcile_evidence, reconcile_with_allocation
@@ -666,7 +666,10 @@ def _run_indexed_journal(
     from finrecon.settlement_proof import plan_settlements
 
     packet = PacketEvidence(record)
-    findings, allocation = (reconcile_with_allocation(packet) if payment_evidence else (reconcile_evidence(packet), []))
+    if reconciliation is not None:
+        findings, allocation = reconciliation
+    else:
+        findings, allocation = (reconcile_with_allocation(packet) if payment_evidence else (reconcile_evidence(packet), []))
     held = {check.document for check in allocation if check.state == CheckState.NEEDS_REVIEW}
     allocation_trace = [check.to_dict() for check in allocation]
     if findings:

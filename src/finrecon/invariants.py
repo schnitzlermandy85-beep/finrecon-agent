@@ -39,6 +39,12 @@ class Identity:
     terms: tuple[tuple[str, int], ...]
     columns: tuple[tuple[str, int], ...] = ()
 
+    def missing_operands(self, doc: DocumentEvidence) -> tuple[str, ...]:
+        fields = (self.target, *(label for label, _ in self.terms))
+        return tuple(label for label in fields if doc.amount(label) is None) + tuple(
+            label for label, _ in self.columns if not doc.column(label)
+        )
+
     def evaluate(self, doc: DocumentEvidence) -> Finding | None:
         target = doc.amount(self.target)
         operands = []
@@ -202,11 +208,8 @@ def _link_match(doc: DocumentEvidence, packet: PacketEvidence) -> Finding | None
     return finding
 
 
-def _transfer(doc: DocumentEvidence, packet: PacketEvidence) -> Finding | None:
-    reference = doc.field("Reference")
-    amount = doc.amount("Amount")
-    if not reference or amount is None:
-        return None
+def transfer_movements(packet: PacketEvidence, reference: str) -> dict[int, list[tuple[str, Decimal]]]:
+    """Return the visible bank movements for an explicit transfer reference."""
     movements = {}
     for bank in packet.by_reference.get(reference.upper(), ()):
         if bank.kind != "bank_statement":
@@ -219,6 +222,15 @@ def _transfer(doc: DocumentEvidence, packet: PacketEvidence) -> Finding | None:
             value = number(raw)
             if value is not None and value:
                 movements.setdefault(1 if value > 0 else -1, []).append((bank.doc_id, value))
+    return movements
+
+
+def _transfer(doc: DocumentEvidence, packet: PacketEvidence) -> Finding | None:
+    reference = doc.field("Reference")
+    amount = doc.amount("Amount")
+    if not reference or amount is None:
+        return None
+    movements = transfer_movements(packet, reference)
     if any(len(movements.get(sign, ())) != 1 for sign in (-1, 1)):
         return None
     outgoing, incoming = movements[-1][0], movements[1][0]
@@ -248,20 +260,26 @@ def _exemption(doc: DocumentEvidence, packet: PacketEvidence) -> Finding | None:
                    evidence=[f"Tax Amount: {doc.field('Tax Amount')}", f"Exemption Status: {status}"])
 
 
-def _jurisdiction(doc: DocumentEvidence, packet: PacketEvidence) -> Finding | None:
-    rate = doc.amount("Tax Rate")
-    actual = doc.amount("Jurisdiction Tax Amount")
+def purchase_tax_sources(doc: DocumentEvidence, packet: PacketEvidence) -> list[DocumentEvidence] | None:
+    """Return possible purchase-tax sources, or None when this check does not apply."""
     treatment = (doc.field("Treatment") or "").casefold()
-    if rate is None or actual is None or doc.field("Tax Regime") != "us_sales_tax" or "purchase" not in treatment:
+    if doc.field("Tax Regime") != "us_sales_tax" or "purchase" not in treatment:
         return None
-    matching = [invoice for invoice in packet.by_type.get("supplier_invoice", ())
-                if (invoice.field("Tax Label") or "").casefold() in {"sales tax", "us sales tax"}
-                and invoice.amount("Tax Rate") == rate and invoice.amount("Tax Amount") is not None]
-    if len(matching) != 1:
+    rate = doc.amount("Tax Rate")
+    if rate is None or doc.amount("Jurisdiction Tax Amount") is None:
+        return []
+    return [invoice for invoice in packet.by_type.get("supplier_invoice", ())
+            if (invoice.field("Tax Label") or "").casefold() in {"sales tax", "us sales tax"}
+            and invoice.amount("Tax Rate") == rate and invoice.amount("Tax Amount") is not None]
+
+
+def _jurisdiction(doc: DocumentEvidence, packet: PacketEvidence) -> Finding | None:
+    matching = purchase_tax_sources(doc, packet)
+    if matching is None or len(matching) != 1:
         return None
     invoice = matching[0]
-    expected = invoice.amount("Tax Amount")
-    if expected is None:
+    expected, actual = invoice.amount("Tax Amount"), doc.amount("Jurisdiction Tax Amount")
+    if expected is None or actual is None:
         return None
     finding = _finding(doc, "jurisdiction_tax_mismatch", expected, actual,
                        [f"{invoice.doc_id} Tax Amount: {invoice.field('Tax Amount')}",

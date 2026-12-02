@@ -16,6 +16,12 @@
 
 [逐包评分与运行配置](experiments/finbalance_baseline/results/test213/README.md) · [论文图表](docs/figures/README.md) · [评分规则与 A/B 开发样例](examples/finbalance_baseline/README.md)
 
+## 原件核验与补证更新
+
+新增 PDF 字段回查、证据等级终审、跨行转账补证和银行流水逐笔对账。终审给出待复核的单据与分录，银行对账修复同时核对原件和账簿，修改后的草稿继续待复核。
+
+在 497 个带 2% OCR 字符扰动的验证包上，使用固定 Qwen3-14B 答卷和原始 PDF，银行补证将均分从 59.50 提至 63.55，严格分录覆盖率从 44.96% 提至 52.16%。这轮验证与上面的冻结测试集结果分别记录。[更新说明、指标和运行方式](docs/finrecon_source_review.md)
+
 ## Agent 流程
 
 ```mermaid

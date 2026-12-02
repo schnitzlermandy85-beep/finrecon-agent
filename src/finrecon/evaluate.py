@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import time
 from collections import Counter, defaultdict, deque
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, replace
 from datetime import datetime
@@ -147,6 +148,7 @@ def evaluate(
     *,
     workers: int = 1,
     resume: bool = False,
+    packet_runner: Callable[[str, str, ChatClient, Any, str, AgentConfig], AgentResult] | None = None,
 ) -> dict[str, Any]:
     if workers < 1:
         raise ValueError("workers must be positive")
@@ -209,7 +211,8 @@ def evaluate(
         for condition in conditions:
             started = time.perf_counter()
             print(f"  [{packet}/{condition}] 推理中…", flush=True)
-            result: AgentResult = run_condition(condition, client, visible, base_prompt, config)
+            result = (packet_runner(packet, condition, client, visible, base_prompt, config) if packet_runner
+                      else run_condition(condition, client, visible, base_prompt, config))
             elapsed = time.perf_counter() - started
             raw_score = score_answer(record, result.text)
             guarded_score = score_answer(record, result.guarded.text)
