@@ -69,16 +69,16 @@ FinRecon 是一个**多单据会计核验系统**。它从发票、付款通知�
 
 ### 运行资源与成本
 
-| 配置 | 并发 | 模型调用 | 输入 token | 输出 token | 总 token | 平均 token / 包 | 整轮耗时 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Qwen3-14B BF16 直答 | 12 | 213 | 1,310,738 | 218,557 | 1,529,295 | 7,180 | 至少 26 分 54 秒 |
-| **Qwen3-14B BF16 + FinRecon** | 12 | 1,383 | 770,422 | 74,397 | **844,819** | **3,966** | **8 分 41 秒** |
-| Qwen2.5-7B 直答 | 1 | 213 | 1,318,832 | 231,809 | 1,550,641 | 7,280 | 1 小时 44 分 |
-| Qwen2.5-7B + FinRecon | 1 | 1,493 | 856,878 | 180,481 | 1,037,359 | 4,870 | 52 分 21 秒 |
-| GPT-6.2-sol + Codex CLI | 4 | 213 | 4,496,733 | 184,424 | 4,681,157 | 21,977 | 23 分 52 秒 |
-| GPT-6.2-sol + FinRecon | 12 | 1,360 | 26,576,432 | 112,996 | 26,689,428 | 125,302 | 25 分 53 秒 + 15 秒回放 |
+| 配置 | 运行环境 | 并发 | 模型调用 | 输入 token | 输出 token | 总 token | 平均 token / 包 | 整轮耗时 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Qwen3-14B BF16 直答 | RTX A6000 | 12 | 213 | 1,310,738 | 218,557 | 1,529,295 | 7,180 | 至少 26 分 54 秒 |
+| **Qwen3-14B BF16 + FinRecon** | RTX A6000 | 12 | 1,383 | 770,422 | 74,397 | **844,819** | **3,966** | **8 分 41 秒** |
+| Qwen2.5-7B 直答 | RTX 5060 | 1 | 213 | 1,318,832 | 231,809 | 1,550,641 | 7,280 | 1 小时 44 分 |
+| Qwen2.5-7B + FinRecon | RTX 5060 | 1 | 1,493 | 856,878 | 180,481 | 1,037,359 | 4,870 | 52 分 21 秒 |
+| GPT-6.2-sol + Codex CLI | Codex CLI | 4 | 213 | 4,496,733 | 184,424 | 4,681,157 | 21,977 | 23 分 52 秒 |
+| GPT-6.2-sol + FinRecon | Codex CLI | 12 | 1,360 | 26,576,432 | 112,996 | 26,689,428 | 125,302 | 25 分 53 秒 + 15 秒回放 |
 
-7B 使用本机 Ollama。两轮墙钟含各自启动后的试跑或中断。14B 使用 RTX A6000，直答耗时仅保留续跑段，14B + FinRecon 的 84.17 分和资源数对应原件核验版，早期版本为 84.16 分。Sol + FinRecon 由 FinRecon 编排、Codex CLI 发起模型请求，基准组复用首次运行的草稿回放账务重建与终审。Codex CLI 的 token 包含会话上下文，Sol + FinRecon 的输入中有 24,097,280 个缓存 token。耗时受设备、并发和计时方式影响。成本表报告可核验的资源用量，实际账单未记录。 [7B 运行口径](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/35118ef4570eca78eecb9f47b8968f63fa235f9d/experiments/finbalance_baseline/results/test213/agent/qwen2.5-7b-source-review-bank) · [14B 运行口径](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/35118ef4570eca78eecb9f47b8968f63fa235f9d/experiments/finbalance_baseline/results/test213/source-review-original-pdf) · [Sol 回放与 token 口径](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/35118ef4570eca78eecb9f47b8968f63fa235f9d/experiments/finbalance_baseline/results/test213/agent/gpt-6.2-sol-source-review)
+RTX 5060 上的两轮 7B 评测耗时包含各自的试跑或中断。14B 使用 RTX A6000，直答耗时仅保留续跑段，14B + FinRecon 的 84.17 分和资源数对应原件核验版，早期版本为 84.16 分。Sol + FinRecon 由 FinRecon 编排、Codex CLI 发起模型请求，基准组复用首次运行的草稿回放账务重建与终审。Codex CLI 的 token 包含会话上下文，Sol + FinRecon 的输入中有 24,097,280 个缓存 token。耗时受设备、并发和计时方式影响。成本表报告可核验的资源用量，实际账单未记录。 [7B 运行口径](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/35118ef4570eca78eecb9f47b8968f63fa235f9d/experiments/finbalance_baseline/results/test213/agent/qwen2.5-7b-source-review-bank) · [14B 运行口径](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/35118ef4570eca78eecb9f47b8968f63fa235f9d/experiments/finbalance_baseline/results/test213/source-review-original-pdf) · [Sol 回放与 token 口径](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/35118ef4570eca78eecb9f47b8968f63fa235f9d/experiments/finbalance_baseline/results/test213/agent/gpt-6.2-sol-source-review)
 
 ### 模块消融
 
