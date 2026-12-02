@@ -40,6 +40,22 @@ class EvidenceGrade(StrEnum):
 
 
 @dataclass(frozen=True)
+class SourceReviewComponents:
+    """Select the source and review stages for controlled comparisons."""
+
+    field_review: bool
+    coverage_recovery: bool
+    terminal_tools: bool
+    transfer_supplement: bool
+    receipt_recovery: bool
+    bank_reconciliation: bool
+
+    def __post_init__(self) -> None:
+        if self.bank_reconciliation and not self.terminal_tools:
+            raise ValueError("Bank reconciliation requires terminal ledger controls")
+
+
+@dataclass(frozen=True)
 class ReviewTask:
     document: str
     issue: str
@@ -656,9 +672,7 @@ def apply_terminal_tools(record: Any, result: AgentResult, accepted: dict[str, s
     }, default=str))
 
 
-def apply_bank_reconciliation(record: Any, result: AgentResult, accepted: dict[str, str],
-                              checks: tuple[SourceCheck, ...], originals: OriginalDocuments,
-                              packet_id: str) -> None:
+def apply_receipt_recovery_hold(result: AgentResult) -> None:
     prior = result.audit["final_evidence_review"]
     receipt_recoveries = [
         trace["document"] for trace in result.audit.get("original_evidence", {}).get("tool_trace", [])
@@ -667,6 +681,13 @@ def apply_bank_reconciliation(record: Any, result: AgentResult, accepted: dict[s
     if receipt_recoveries and prior["auto_release_allowed"]:
         prior.update(status="needs_review", auto_release_allowed=False,
                      receipt_recovery_release_blocker=receipt_recoveries)
+
+
+def apply_bank_reconciliation(record: Any, result: AgentResult, accepted: dict[str, str],
+                              checks: tuple[SourceCheck, ...], originals: OriginalDocuments,
+                              packet_id: str) -> None:
+    apply_receipt_recovery_hold(result)
+    prior = result.audit["final_evidence_review"]
     if prior["status"] != "needs_review" or result.findings:
         return
     controls = (prior.get("tools", {}).get("ledger") or {}).get("controls", ())
@@ -745,14 +766,22 @@ def run_source_review(
     page_budget: int = 24, use_transfer_supplement: bool = True,
     use_field_review: bool = False, use_terminal_tools: bool = False,
     use_bank_reconciliation: bool = False,
+    components: SourceReviewComponents | None = None,
 ) -> AgentResult:
     """Recover document evidence before generation and audit the actual output before release."""
     model = ModelCalls(client, config)
+    enabled = components or SourceReviewComponents(
+        field_review=use_field_review or use_bank_reconciliation,
+        coverage_recovery=use_terminal_tools or use_bank_reconciliation,
+        terminal_tools=use_terminal_tools or use_bank_reconciliation,
+        transfer_supplement=use_transfer_supplement,
+        receipt_recovery=use_bank_reconciliation,
+        bank_reconciliation=use_bank_reconciliation,
+    )
     visible, findings, allocations, pending, accepted, updated, evidence = prepare_source_review(
         record, packet_id, originals, model if use_router else None, page_budget,
-        field_review=use_field_review or use_bank_reconciliation,
-        coverage_review=use_terminal_tools or use_bank_reconciliation,
-        linked_receipt_recovery=use_bank_reconciliation,
+        field_review=enabled.field_review, coverage_review=enabled.coverage_recovery,
+        linked_receipt_recovery=enabled.receipt_recovery,
     )
     result = _run_indexed_journal(
         client, visible, config, "indexed_source_review", receivables="rules", event_ownership=True,
@@ -763,12 +792,15 @@ def run_source_review(
     candidates = result.guarded.submission["entries"]
     result.audit["final_evidence_review"] = _terminal_review(
         visible, result, pending, model if use_final_review else None, use_final_review)
-    if use_transfer_supplement and use_final_review and originals is not None:
+    if enabled.transfer_supplement and use_final_review and originals is not None:
         supplement_terminal_review(visible, result, pending, candidates, originals, packet_id, model)
-    if (use_terminal_tools or use_bank_reconciliation) and use_final_review:
-        apply_terminal_tools(visible, result, accepted, updated)
-        if use_bank_reconciliation and originals is not None:
+    if use_final_review:
+        if enabled.terminal_tools:
+            apply_terminal_tools(visible, result, accepted, updated)
+        if enabled.bank_reconciliation and originals is not None:
             apply_bank_reconciliation(visible, result, accepted, updated, originals, packet_id)
+        elif enabled.receipt_recovery:
+            apply_receipt_recovery_hold(result)
     result.steps += model.calls
     for key, count in model.usage.items():
         result.usage[key] = result.usage.get(key, 0) + count

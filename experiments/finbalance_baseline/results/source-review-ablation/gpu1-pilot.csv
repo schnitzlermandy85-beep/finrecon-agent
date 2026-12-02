@@ -1,0 +1,4 @@
+arm,packets,mean_score,normal_score,conflict_score,strict_coverage,wall_seconds,tokens,bank_repairs_applied,normal_review_packets,conflict_auto_release
+full,12,68.89,53.33,100,0.650887573964497,77.223,110069,7,8,0
+no_bank_reconciliation,12,47.84,46.76,50,0.5384615384615384,62.984,110039,0,8,0
+no_extended_terminal,12,47.78,46.67,50,0.5384615384615384,68.408,110173,0,1,0

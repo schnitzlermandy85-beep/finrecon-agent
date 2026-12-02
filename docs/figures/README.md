@@ -38,3 +38,11 @@
 Qwen3-14B 的记录来自两个已发布 BF16 归档。两种模型的直答和 Agent 运行设置各见原始记录。图 2 展示整套配置的配对差异。
 
 复现命令为 `python plot_finbalance.py <仓库检出目录>`，需安装 Matplotlib 和 NumPy。
+
+## 最新消融图表
+
+新一轮消融使用 497 个验证包，在原始 OCR 和 2% 字符扰动下分别做配对回放。模块图展示均分变化和配对 95% 区间，终审图展示冲突放行、正常包转复核和复读页数。
+
+- [模块消融图](../../experiments/finbalance_baseline/results/source-review-ablation/module-ablation.svg)
+- [终审风险与原件回查成本](../../experiments/finbalance_baseline/results/source-review-ablation/review-and-cost.svg)
+- [逐包数据与实验口径](../../experiments/finbalance_baseline/results/source-review-ablation/README.md)

@@ -22,6 +22,10 @@
 
 在 497 个带 2% OCR 字符扰动的验证包上，使用固定 Qwen3-14B 答卷和原始 PDF，银行补证将均分从 59.50 提至 63.55，严格分录覆盖率从 44.96% 提至 52.16%。这轮验证与上面的冻结测试集结果分别记录。[更新说明、指标和运行方式](docs/finrecon_source_review.md)
 
+## 最新模块消融
+
+在 497 个验证包上分别对原始 OCR 与 2% 字符扰动做七组配对回放，并在 GPU 1 上重生成 12 个专项样例。扰动下，银行逐笔对账与勾稽覆盖回查分别提高 3.85 和 3.61 分。扩展终审把冲突误放从 5 包降到 0 包。[实验说明、数据与图表](experiments/finbalance_baseline/results/source-review-ablation/README.md)
+
 ## Agent 流程
 
 ```mermaid

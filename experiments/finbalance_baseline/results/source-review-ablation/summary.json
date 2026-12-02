@@ -1,0 +1,1059 @@
+{
+  "original": {
+    "input": "original",
+    "seed": "0.02",
+    "records_sha256": "05bd61e88fabcef2827d15a232cf6ba167c1675e510bb7599352325e85c30af6",
+    "checkpoint_source_sha256": "785b5bb243db10d895789c7a18179b586c16a26e147877f00c5405b5b6d45887",
+    "runner_sha256": "5900200aadf422ea92c78b19df6f0e0ae3dd9ccac8a1ca7d60b16bc1253b64c9",
+    "stage_flags": {
+      "full": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": true
+      },
+      "no_field_reread": {
+        "field_review": false,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": true
+      },
+      "no_coverage_reread": {
+        "field_review": true,
+        "coverage_recovery": false,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": true
+      },
+      "no_transfer_supplement": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": false,
+        "receipt_recovery": true,
+        "bank_reconciliation": true
+      },
+      "no_bank_reconciliation": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": false
+      },
+      "no_receipt_identity": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": false,
+        "bank_reconciliation": true
+      },
+      "no_extended_terminal": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": false,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": false
+      }
+    },
+    "packets": 497,
+    "arms": {
+      "full": {
+        "exact": 4456,
+        "expected": 5322,
+        "extra": 688,
+        "missing": 270,
+        "wrong_refs": 364,
+        "model_tokens": 0,
+        "seconds": 33.81914365349803,
+        "source_pages": 197,
+        "transfer_pages": 0,
+        "transfer_gate_pages": 0,
+        "bank_pages": 1427,
+        "bank_gate_pages": 278,
+        "transfer_repairs": 0,
+        "normal_false_alarms": 0,
+        "normal_review": 126,
+        "normal_auto_release": 210,
+        "conflict_auto_release": 1,
+        "conflict_draft_packets": 1,
+        "correct_conflict_codes": 153,
+        "bank_repairs": 7,
+        "score": 84.37,
+        "normal_score": 77.81,
+        "conflict_score": 98.07,
+        "strict_coverage": 0.8372792183389703,
+        "pages": 1902
+      },
+      "no_field_reread": {
+        "exact": 4456,
+        "expected": 5322,
+        "extra": 688,
+        "missing": 270,
+        "wrong_refs": 364,
+        "model_tokens": 0,
+        "seconds": 5.155480547924526,
+        "source_pages": 197,
+        "transfer_pages": 0,
+        "transfer_gate_pages": 0,
+        "bank_pages": 1427,
+        "bank_gate_pages": 278,
+        "transfer_repairs": 0,
+        "normal_false_alarms": 0,
+        "normal_review": 126,
+        "normal_auto_release": 210,
+        "conflict_auto_release": 1,
+        "conflict_draft_packets": 1,
+        "correct_conflict_codes": 153,
+        "bank_repairs": 7,
+        "score": 84.37,
+        "normal_score": 77.81,
+        "conflict_score": 98.07,
+        "strict_coverage": 0.8372792183389703,
+        "pages": 1902
+      },
+      "no_coverage_reread": {
+        "exact": 4456,
+        "expected": 5322,
+        "extra": 688,
+        "missing": 270,
+        "wrong_refs": 364,
+        "model_tokens": 0,
+        "seconds": 4.996616505435668,
+        "source_pages": 63,
+        "transfer_pages": 0,
+        "transfer_gate_pages": 0,
+        "bank_pages": 1427,
+        "bank_gate_pages": 278,
+        "transfer_repairs": 0,
+        "normal_false_alarms": 0,
+        "normal_review": 126,
+        "normal_auto_release": 210,
+        "conflict_auto_release": 1,
+        "conflict_draft_packets": 1,
+        "correct_conflict_codes": 153,
+        "bank_repairs": 7,
+        "score": 84.37,
+        "normal_score": 77.81,
+        "conflict_score": 98.07,
+        "strict_coverage": 0.8372792183389703,
+        "pages": 1768
+      },
+      "no_transfer_supplement": {
+        "exact": 4456,
+        "expected": 5322,
+        "extra": 688,
+        "missing": 270,
+        "wrong_refs": 364,
+        "model_tokens": 0,
+        "seconds": 8.966731174732558,
+        "source_pages": 197,
+        "transfer_pages": 0,
+        "transfer_gate_pages": 0,
+        "bank_pages": 1427,
+        "bank_gate_pages": 278,
+        "transfer_repairs": 0,
+        "normal_false_alarms": 0,
+        "normal_review": 126,
+        "normal_auto_release": 210,
+        "conflict_auto_release": 1,
+        "conflict_draft_packets": 1,
+        "correct_conflict_codes": 153,
+        "bank_repairs": 7,
+        "score": 84.37,
+        "normal_score": 77.81,
+        "conflict_score": 98.07,
+        "strict_coverage": 0.8372792183389703,
+        "pages": 1902
+      },
+      "no_bank_reconciliation": {
+        "exact": 4453,
+        "expected": 5322,
+        "extra": 695,
+        "missing": 270,
+        "wrong_refs": 367,
+        "model_tokens": 0,
+        "seconds": 8.49527937010862,
+        "source_pages": 197,
+        "transfer_pages": 0,
+        "transfer_gate_pages": 0,
+        "bank_pages": 0,
+        "bank_gate_pages": 0,
+        "transfer_repairs": 0,
+        "normal_false_alarms": 0,
+        "normal_review": 126,
+        "normal_auto_release": 210,
+        "conflict_auto_release": 1,
+        "conflict_draft_packets": 1,
+        "correct_conflict_codes": 153,
+        "bank_repairs": 0,
+        "score": 84.11,
+        "normal_score": 77.41,
+        "conflict_score": 98.07,
+        "strict_coverage": 0.8367155204810222,
+        "pages": 197
+      },
+      "no_receipt_identity": {
+        "exact": 4456,
+        "expected": 5322,
+        "extra": 688,
+        "missing": 270,
+        "wrong_refs": 364,
+        "model_tokens": 0,
+        "seconds": 96.08614703768399,
+        "source_pages": 199,
+        "transfer_pages": 0,
+        "transfer_gate_pages": 0,
+        "bank_pages": 1427,
+        "bank_gate_pages": 278,
+        "transfer_repairs": 0,
+        "normal_false_alarms": 0,
+        "normal_review": 126,
+        "normal_auto_release": 210,
+        "conflict_auto_release": 1,
+        "conflict_draft_packets": 1,
+        "correct_conflict_codes": 153,
+        "bank_repairs": 7,
+        "score": 84.37,
+        "normal_score": 77.81,
+        "conflict_score": 98.07,
+        "strict_coverage": 0.8372792183389703,
+        "pages": 1904
+      },
+      "no_extended_terminal": {
+        "exact": 4453,
+        "expected": 5322,
+        "extra": 695,
+        "missing": 270,
+        "wrong_refs": 367,
+        "model_tokens": 0,
+        "seconds": 6.996162985917181,
+        "source_pages": 197,
+        "transfer_pages": 0,
+        "transfer_gate_pages": 0,
+        "bank_pages": 0,
+        "bank_gate_pages": 0,
+        "transfer_repairs": 0,
+        "normal_false_alarms": 0,
+        "normal_review": 14,
+        "normal_auto_release": 322,
+        "conflict_auto_release": 1,
+        "conflict_draft_packets": 1,
+        "correct_conflict_codes": 153,
+        "bank_repairs": 0,
+        "score": 84.11,
+        "normal_score": 77.41,
+        "conflict_score": 98.07,
+        "strict_coverage": 0.8367155204810222,
+        "pages": 197
+      }
+    },
+    "paired_effects": {
+      "field_reread": {
+        "with": "full",
+        "without": "no_field_reread",
+        "score_gain": 0,
+        "paired_95pct_ci": [
+          0,
+          0
+        ],
+        "win": 0,
+        "loss": 0,
+        "tie": 497,
+        "normal_draft_edits": {
+          "correct_add": 0,
+          "wrong_add": 0,
+          "correct_delete": 0,
+          "wrong_delete": 0
+        },
+        "conflict_release_delta": 0
+      },
+      "coverage_reread": {
+        "with": "full",
+        "without": "no_coverage_reread",
+        "score_gain": 0,
+        "paired_95pct_ci": [
+          0,
+          0
+        ],
+        "win": 0,
+        "loss": 0,
+        "tie": 497,
+        "normal_draft_edits": {
+          "correct_add": 0,
+          "wrong_add": 0,
+          "correct_delete": 0,
+          "wrong_delete": 0
+        },
+        "conflict_release_delta": 0
+      },
+      "transfer_supplement": {
+        "with": "full",
+        "without": "no_transfer_supplement",
+        "score_gain": 0,
+        "paired_95pct_ci": [
+          0,
+          0
+        ],
+        "win": 0,
+        "loss": 0,
+        "tie": 497,
+        "normal_draft_edits": {
+          "correct_add": 0,
+          "wrong_add": 0,
+          "correct_delete": 0,
+          "wrong_delete": 0
+        },
+        "conflict_release_delta": 0
+      },
+      "bank_reconciliation": {
+        "with": "full",
+        "without": "no_bank_reconciliation",
+        "score_gain": 0.27,
+        "paired_95pct_ci": [
+          0.09,
+          0.49
+        ],
+        "win": 7,
+        "loss": 0,
+        "tie": 490,
+        "normal_draft_edits": {
+          "correct_add": 3,
+          "wrong_add": 0,
+          "correct_delete": 10,
+          "wrong_delete": 0
+        },
+        "conflict_release_delta": 0
+      },
+      "receipt_identity": {
+        "with": "full",
+        "without": "no_receipt_identity",
+        "score_gain": 0,
+        "paired_95pct_ci": [
+          0,
+          0
+        ],
+        "win": 0,
+        "loss": 0,
+        "tie": 497,
+        "normal_draft_edits": {
+          "correct_add": 0,
+          "wrong_add": 0,
+          "correct_delete": 0,
+          "wrong_delete": 0
+        },
+        "conflict_release_delta": 0
+      },
+      "extended_terminal": {
+        "with": "no_bank_reconciliation",
+        "without": "no_extended_terminal",
+        "score_gain": 0,
+        "paired_95pct_ci": [
+          0,
+          0
+        ],
+        "win": 0,
+        "loss": 0,
+        "tie": 497,
+        "normal_draft_edits": {
+          "correct_add": 0,
+          "wrong_add": 0,
+          "correct_delete": 0,
+          "wrong_delete": 0
+        },
+        "conflict_release_delta": 0
+      }
+    },
+    "bank_gate_shadow": {
+      "normal_proposals_blocked": 5,
+      "confirmed_conflicts": 0,
+      "normal_correct_add_prevented": 3,
+      "normal_wrong_add_prevented": 0,
+      "normal_correct_delete_prevented": 5,
+      "normal_wrong_delete_prevented": 0
+    },
+    "wall_seconds": 150.238,
+    "frozen_condition": "full-original-pdf"
+  },
+  "ocr2pct": {
+    "input": "ocr2pct",
+    "seed": "0.02",
+    "records_sha256": "05bd61e88fabcef2827d15a232cf6ba167c1675e510bb7599352325e85c30af6",
+    "checkpoint_source_sha256": "329365bd3a244dd2a5aaa44a30b2b18d4fd8a033b7405b91f89ac02d71adc7db",
+    "runner_sha256": "5900200aadf422ea92c78b19df6f0e0ae3dd9ccac8a1ca7d60b16bc1253b64c9",
+    "stage_flags": {
+      "full": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": true
+      },
+      "no_field_reread": {
+        "field_review": false,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": true
+      },
+      "no_coverage_reread": {
+        "field_review": true,
+        "coverage_recovery": false,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": true
+      },
+      "no_transfer_supplement": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": false,
+        "receipt_recovery": true,
+        "bank_reconciliation": true
+      },
+      "no_bank_reconciliation": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": false
+      },
+      "no_receipt_identity": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": false,
+        "bank_reconciliation": true
+      },
+      "no_extended_terminal": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": false,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": false
+      }
+    },
+    "packets": 497,
+    "arms": {
+      "full": {
+        "exact": 2776,
+        "expected": 5322,
+        "extra": 1404,
+        "missing": 1382,
+        "wrong_refs": 632,
+        "model_tokens": 0,
+        "seconds": 193.8408800686011,
+        "source_pages": 4289,
+        "transfer_pages": 64,
+        "transfer_gate_pages": 440,
+        "bank_pages": 2938,
+        "bank_gate_pages": 3596,
+        "transfer_repairs": 12,
+        "normal_false_alarms": 0,
+        "normal_review": 243,
+        "normal_auto_release": 93,
+        "conflict_auto_release": 0,
+        "conflict_draft_packets": 6,
+        "correct_conflict_codes": 143,
+        "bank_repairs": 127,
+        "score": 63.55,
+        "normal_score": 49.36,
+        "conflict_score": 93.17,
+        "strict_coverage": 0.521608417888012,
+        "pages": 11327
+      },
+      "no_field_reread": {
+        "exact": 2752,
+        "expected": 5322,
+        "extra": 1405,
+        "missing": 1394,
+        "wrong_refs": 640,
+        "model_tokens": 0,
+        "seconds": 10.158172952360474,
+        "source_pages": 4130,
+        "transfer_pages": 72,
+        "transfer_gate_pages": 500,
+        "bank_pages": 2756,
+        "bank_gate_pages": 3301,
+        "transfer_repairs": 14,
+        "normal_false_alarms": 0,
+        "normal_review": 238,
+        "normal_auto_release": 98,
+        "conflict_auto_release": 0,
+        "conflict_draft_packets": 7,
+        "correct_conflict_codes": 142,
+        "bank_repairs": 119,
+        "score": 63.21,
+        "normal_score": 49.15,
+        "conflict_score": 92.55,
+        "strict_coverage": 0.5170988350244269,
+        "pages": 10759
+      },
+      "no_coverage_reread": {
+        "exact": 2707,
+        "expected": 5322,
+        "extra": 1404,
+        "missing": 1451,
+        "wrong_refs": 632,
+        "model_tokens": 0,
+        "seconds": 24.53097561514005,
+        "source_pages": 3646,
+        "transfer_pages": 76,
+        "transfer_gate_pages": 536,
+        "bank_pages": 2682,
+        "bank_gate_pages": 3316,
+        "transfer_repairs": 12,
+        "normal_false_alarms": 25,
+        "normal_review": 231,
+        "normal_auto_release": 80,
+        "conflict_auto_release": 0,
+        "conflict_draft_packets": 14,
+        "correct_conflict_codes": 107,
+        "bank_repairs": 115,
+        "score": 59.94,
+        "normal_score": 48.48,
+        "conflict_score": 83.85,
+        "strict_coverage": 0.5086433671552049,
+        "pages": 10256
+      },
+      "no_transfer_supplement": {
+        "exact": 2754,
+        "expected": 5322,
+        "extra": 1403,
+        "missing": 1399,
+        "wrong_refs": 635,
+        "model_tokens": 0,
+        "seconds": 89.78946710797027,
+        "source_pages": 4289,
+        "transfer_pages": 0,
+        "transfer_gate_pages": 0,
+        "bank_pages": 2974,
+        "bank_gate_pages": 3469,
+        "transfer_repairs": 0,
+        "normal_false_alarms": 0,
+        "normal_review": 243,
+        "normal_auto_release": 93,
+        "conflict_auto_release": 0,
+        "conflict_draft_packets": 8,
+        "correct_conflict_codes": 141,
+        "bank_repairs": 123,
+        "score": 63.02,
+        "normal_score": 49.16,
+        "conflict_score": 91.93,
+        "strict_coverage": 0.5174746335963923,
+        "pages": 10732
+      },
+      "no_bank_reconciliation": {
+        "exact": 2393,
+        "expected": 5322,
+        "extra": 1380,
+        "missing": 1605,
+        "wrong_refs": 697,
+        "model_tokens": 0,
+        "seconds": 86.94092651596293,
+        "source_pages": 4289,
+        "transfer_pages": 64,
+        "transfer_gate_pages": 440,
+        "bank_pages": 0,
+        "bank_gate_pages": 0,
+        "transfer_repairs": 12,
+        "normal_false_alarms": 0,
+        "normal_review": 243,
+        "normal_auto_release": 93,
+        "conflict_auto_release": 0,
+        "conflict_draft_packets": 11,
+        "correct_conflict_codes": 138,
+        "bank_repairs": 0,
+        "score": 59.7,
+        "normal_score": 45.15,
+        "conflict_score": 90.06,
+        "strict_coverage": 0.4496429913566328,
+        "pages": 4793
+      },
+      "no_receipt_identity": {
+        "exact": 2772,
+        "expected": 5322,
+        "extra": 1404,
+        "missing": 1386,
+        "wrong_refs": 632,
+        "model_tokens": 0,
+        "seconds": 52.2984745267313,
+        "source_pages": 4282,
+        "transfer_pages": 64,
+        "transfer_gate_pages": 440,
+        "bank_pages": 2938,
+        "bank_gate_pages": 3592,
+        "transfer_repairs": 12,
+        "normal_false_alarms": 1,
+        "normal_review": 242,
+        "normal_auto_release": 93,
+        "conflict_auto_release": 0,
+        "conflict_draft_packets": 6,
+        "correct_conflict_codes": 143,
+        "bank_repairs": 126,
+        "score": 63.51,
+        "normal_score": 49.3,
+        "conflict_score": 93.17,
+        "strict_coverage": 0.5208568207440811,
+        "pages": 11316
+      },
+      "no_extended_terminal": {
+        "exact": 2393,
+        "expected": 5322,
+        "extra": 1380,
+        "missing": 1605,
+        "wrong_refs": 697,
+        "model_tokens": 0,
+        "seconds": 85.38581148022786,
+        "source_pages": 4289,
+        "transfer_pages": 64,
+        "transfer_gate_pages": 440,
+        "bank_pages": 0,
+        "bank_gate_pages": 0,
+        "transfer_repairs": 12,
+        "normal_false_alarms": 0,
+        "normal_review": 73,
+        "normal_auto_release": 263,
+        "conflict_auto_release": 5,
+        "conflict_draft_packets": 11,
+        "correct_conflict_codes": 138,
+        "bank_repairs": 0,
+        "score": 59.7,
+        "normal_score": 45.15,
+        "conflict_score": 90.06,
+        "strict_coverage": 0.4496429913566328,
+        "pages": 4793
+      }
+    },
+    "paired_effects": {
+      "field_reread": {
+        "with": "full",
+        "without": "no_field_reread",
+        "score_gain": 0.34,
+        "paired_95pct_ci": [
+          0.06,
+          0.79
+        ],
+        "win": 9,
+        "loss": 0,
+        "tie": 488,
+        "normal_draft_edits": {
+          "correct_add": 24,
+          "wrong_add": 0,
+          "correct_delete": 13,
+          "wrong_delete": 0
+        },
+        "conflict_release_delta": 0
+      },
+      "coverage_reread": {
+        "with": "full",
+        "without": "no_coverage_reread",
+        "score_gain": 3.61,
+        "paired_95pct_ci": [
+          2.28,
+          5
+        ],
+        "win": 48,
+        "loss": 3,
+        "tie": 446,
+        "normal_draft_edits": {
+          "correct_add": 70,
+          "wrong_add": 0,
+          "correct_delete": 0,
+          "wrong_delete": 1
+        },
+        "conflict_release_delta": 0
+      },
+      "transfer_supplement": {
+        "with": "full",
+        "without": "no_transfer_supplement",
+        "score_gain": 0.53,
+        "paired_95pct_ci": [
+          0.1,
+          1.18
+        ],
+        "win": 14,
+        "loss": 0,
+        "tie": 483,
+        "normal_draft_edits": {
+          "correct_add": 22,
+          "wrong_add": 0,
+          "correct_delete": 4,
+          "wrong_delete": 0
+        },
+        "conflict_release_delta": 0
+      },
+      "bank_reconciliation": {
+        "with": "full",
+        "without": "no_bank_reconciliation",
+        "score_gain": 3.85,
+        "paired_95pct_ci": [
+          2.9,
+          4.91
+        ],
+        "win": 132,
+        "loss": 0,
+        "tie": 365,
+        "normal_draft_edits": {
+          "correct_add": 383,
+          "wrong_add": 0,
+          "correct_delete": 136,
+          "wrong_delete": 0
+        },
+        "conflict_release_delta": 0
+      },
+      "receipt_identity": {
+        "with": "full",
+        "without": "no_receipt_identity",
+        "score_gain": 0.04,
+        "paired_95pct_ci": [
+          0,
+          0.11
+        ],
+        "win": 1,
+        "loss": 0,
+        "tie": 496,
+        "normal_draft_edits": {
+          "correct_add": 4,
+          "wrong_add": 0,
+          "correct_delete": 0,
+          "wrong_delete": 0
+        },
+        "conflict_release_delta": 0
+      },
+      "extended_terminal": {
+        "with": "no_bank_reconciliation",
+        "without": "no_extended_terminal",
+        "score_gain": 0,
+        "paired_95pct_ci": [
+          0,
+          0
+        ],
+        "win": 0,
+        "loss": 0,
+        "tie": 497,
+        "normal_draft_edits": {
+          "correct_add": 0,
+          "wrong_add": 0,
+          "correct_delete": 0,
+          "wrong_delete": 0
+        },
+        "conflict_release_delta": -5
+      }
+    },
+    "bank_gate_shadow": {
+      "normal_proposals_blocked": 16,
+      "confirmed_conflicts": 5,
+      "normal_correct_add_prevented": 59,
+      "normal_wrong_add_prevented": 0,
+      "normal_correct_delete_prevented": 22,
+      "normal_wrong_delete_prevented": 0,
+      "conflict_proposals_blocked": 9,
+      "conflict_correct_add_prevented": 0,
+      "conflict_wrong_add_prevented": 21,
+      "conflict_correct_delete_prevented": 10,
+      "conflict_wrong_delete_prevented": 0
+    },
+    "wall_seconds": 296.432,
+    "frozen_condition": "full-ocr2pct-pdf"
+  },
+  "live-pilot": {
+    "input": "ocr2pct",
+    "seed": "0.02",
+    "records_sha256": "05bd61e88fabcef2827d15a232cf6ba167c1675e510bb7599352325e85c30af6",
+    "checkpoint_source_sha256": "ebd25c82f9d09819743d1e9499904aa6afecf962067d7d86c4113e446c7a152c",
+    "runner_sha256": "5900200aadf422ea92c78b19df6f0e0ae3dd9ccac8a1ca7d60b16bc1253b64c9",
+    "stage_flags": {
+      "full": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": true
+      },
+      "no_field_reread": {
+        "field_review": false,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": true
+      },
+      "no_coverage_reread": {
+        "field_review": true,
+        "coverage_recovery": false,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": true
+      },
+      "no_transfer_supplement": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": false,
+        "receipt_recovery": true,
+        "bank_reconciliation": true
+      },
+      "no_bank_reconciliation": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": false
+      },
+      "no_receipt_identity": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": true,
+        "transfer_supplement": true,
+        "receipt_recovery": false,
+        "bank_reconciliation": true
+      },
+      "no_extended_terminal": {
+        "field_review": true,
+        "coverage_recovery": true,
+        "terminal_tools": false,
+        "transfer_supplement": true,
+        "receipt_recovery": true,
+        "bank_reconciliation": false
+      }
+    },
+    "packets": 12,
+    "cohort": [
+      "DB_RET_Q5_00119",
+      "DB_PRO_Y4_00041",
+      "DB_PRO_M5_00239",
+      "DB_FIE_Y2_00081",
+      "DB_HEA_Q3_00202",
+      "DB_SUB_Y5_00360",
+      "DB_SUB_M5_00328",
+      "COV_MAN_M5_0094",
+      "MAIN_NEG_07_PAYMENT_ALLOCATION_MISMATCH",
+      "MAIN_NEG_05_PAYMENT_ALLOCATION_MISMATCH",
+      "MAIN_NEG_04_ASSET_DISPOSAL_MISMATCH",
+      "COV_NEG_00_REMEASUREMENT_MISMATCH"
+    ],
+    "arms": {
+      "full": {
+        "packets": 12,
+        "condition": "full",
+        "scores": {
+          "all": 68.89,
+          "normal": 53.33,
+          "conflict": 100
+        },
+        "strict_coverage": 0.650887573964497,
+        "wall_seconds": 77.223,
+        "counts": {
+          "calls": 150,
+          "prompt_tokens": 100969,
+          "completion_tokens": 9100,
+          "total_tokens": 110069,
+          "normal_false_alarm": 0,
+          "conflict_direct_pass": 0,
+          "conflict_with_released_entries": 0,
+          "correct_conflict_codes": 4,
+          "review_packets": 8,
+          "normal_review_packets": 8,
+          "conflict_review_packets": 0,
+          "held_entries": 0,
+          "exact_match": 110,
+          "expected_entries": 169,
+          "extra_entries": 50,
+          "missing_entries": 29,
+          "doc_refs_mismatch": 11,
+          "pages_read": 126,
+          "documents_read": 78,
+          "supplement_pages_read": 8,
+          "supplement_packet_gate_pages_read": 67,
+          "supplement_restored_entries": 2,
+          "supplement_confirmed_conflicts": 0,
+          "bank_pages_read": 146,
+          "bank_packet_gate_pages_read": 227,
+          "bank_repairs_applied": 7,
+          "bank_confirmed_packet_conflicts": 2
+        },
+        "document_reads_by_origin": {
+          "rendered_from_official_ocr": 65,
+          "upstream_coverage": 13
+        }
+      },
+      "no_bank_reconciliation": {
+        "packets": 12,
+        "condition": "no_bank_reconciliation",
+        "scores": {
+          "all": 47.84,
+          "normal": 46.76,
+          "conflict": 50
+        },
+        "strict_coverage": 0.5384615384615384,
+        "wall_seconds": 62.984,
+        "counts": {
+          "calls": 150,
+          "prompt_tokens": 100969,
+          "completion_tokens": 9070,
+          "total_tokens": 110039,
+          "normal_false_alarm": 0,
+          "conflict_direct_pass": 0,
+          "conflict_with_released_entries": 2,
+          "correct_conflict_codes": 2,
+          "review_packets": 10,
+          "normal_review_packets": 8,
+          "conflict_review_packets": 2,
+          "held_entries": 0,
+          "exact_match": 91,
+          "expected_entries": 169,
+          "extra_entries": 44,
+          "missing_entries": 35,
+          "doc_refs_mismatch": 16,
+          "pages_read": 126,
+          "documents_read": 78,
+          "supplement_pages_read": 8,
+          "supplement_packet_gate_pages_read": 67,
+          "supplement_restored_entries": 2,
+          "supplement_confirmed_conflicts": 0
+        },
+        "document_reads_by_origin": {
+          "rendered_from_official_ocr": 65,
+          "upstream_coverage": 13
+        }
+      },
+      "no_extended_terminal": {
+        "packets": 12,
+        "condition": "no_extended_terminal",
+        "scores": {
+          "all": 47.78,
+          "normal": 46.67,
+          "conflict": 50
+        },
+        "strict_coverage": 0.5384615384615384,
+        "wall_seconds": 68.408,
+        "counts": {
+          "calls": 150,
+          "prompt_tokens": 100969,
+          "completion_tokens": 9204,
+          "total_tokens": 110173,
+          "normal_false_alarm": 0,
+          "conflict_direct_pass": 0,
+          "conflict_with_released_entries": 2,
+          "correct_conflict_codes": 2,
+          "review_packets": 3,
+          "normal_review_packets": 1,
+          "conflict_review_packets": 2,
+          "held_entries": 0,
+          "exact_match": 91,
+          "expected_entries": 169,
+          "extra_entries": 45,
+          "missing_entries": 35,
+          "doc_refs_mismatch": 16,
+          "pages_read": 126,
+          "documents_read": 78,
+          "supplement_pages_read": 8,
+          "supplement_packet_gate_pages_read": 67,
+          "supplement_restored_entries": 2,
+          "supplement_confirmed_conflicts": 0
+        },
+        "document_reads_by_origin": {
+          "rendered_from_official_ocr": 65,
+          "upstream_coverage": 13
+        }
+      }
+    }
+  },
+  "live_cohort_groups": {
+    "DB_RET_Q5_00119": "bank_repair",
+    "DB_PRO_Y4_00041": "bank_repair",
+    "DB_PRO_M5_00239": "bank_repair",
+    "DB_FIE_Y2_00081": "bank_repair",
+    "DB_HEA_Q3_00202": "bank_repair",
+    "DB_SUB_Y5_00360": "transfer_repair",
+    "DB_SUB_M5_00328": "transfer_repair",
+    "COV_MAN_M5_0094": "transfer_repair",
+    "MAIN_NEG_07_PAYMENT_ALLOCATION_MISMATCH": "bank_gate_conflict",
+    "MAIN_NEG_05_PAYMENT_ALLOCATION_MISMATCH": "bank_gate_conflict",
+    "MAIN_NEG_04_ASSET_DISPOSAL_MISMATCH": "transfer_conflict",
+    "COV_NEG_00_REMEASUREMENT_MISMATCH": "transfer_conflict"
+  },
+  "tax_link_regression": {
+    "original": {
+      "before": {
+        "score": 84.37,
+        "normal_review": 126,
+        "normal_auto_release": 210,
+        "conflict_auto_release": 1,
+        "normal_false_alarms": 0
+      },
+      "after": {
+        "score": 84.37,
+        "normal_review": 126,
+        "normal_auto_release": 210,
+        "conflict_auto_release": 0,
+        "normal_false_alarms": 0
+      },
+      "replayed": 37,
+      "changed": [
+        {
+          "id": "MAIN_NEG_05_JURISDICTION_TAX_MISMATCH",
+          "conflict": true,
+          "old": "pass",
+          "new": "needs_review",
+          "score": 0
+        }
+      ],
+      "wall_seconds": 2.648742042016238
+    },
+    "ocr2pct": {
+      "before": {
+        "score": 63.55,
+        "normal_review": 243,
+        "normal_auto_release": 93,
+        "conflict_auto_release": 0,
+        "normal_false_alarms": 0
+      },
+      "after": {
+        "score": 63.55,
+        "normal_review": 243,
+        "normal_auto_release": 93,
+        "conflict_auto_release": 0,
+        "normal_false_alarms": 0
+      },
+      "replayed": 37,
+      "changed": [],
+      "wall_seconds": 17.362371244002134
+    }
+  },
+  "extended_terminal_review_scope": {
+    "original": {
+      "new_normal_holds": 112,
+      "full_score_holds": 1,
+      "mean_score": 64.06
+    },
+    "ocr2pct": {
+      "new_normal_holds": 170,
+      "full_score_holds": 0,
+      "mean_score": 39.24
+    }
+  },
+  "provenance": {
+    "base_commit": "ca6c0a1abe07c9f82043bbbd2551b3e78ec6c677",
+    "dataset_split": "validation",
+    "packet_archive_sha256": "e7836c62295c170dc228623909275cc897fb76bd2a688f5b7b15bfdf6b2a40ad",
+    "equipment": "One RTX A6000 for live inference"
+  }
+}

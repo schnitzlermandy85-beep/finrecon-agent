@@ -36,6 +36,8 @@
 - Qwen3-14B 直答续跑前已完成 12 包，归档缺少首次启动的时间戳。归档记录续跑段墙钟为 1,613.552 秒，完整耗时未知。[Qwen3-14B 直答归档](../finbalance-test-qwen3-14b-direct-bbaf67c.zip)
 - GPT 的输入 Token 统计包含 Codex CLI 提供的上下文。账单金额、缓存命中及推理 Token 未单独记录。墙钟时间受设备、并发和中断影响。
 
-## 补充实验
+## 后续模块消融
 
-[213 包模块消融与证据不足转复核](ablation-review/README.md)汇总了 10 个固定条件的端到端结果，附图表、逐包数据、整轮耗时及 token 用量。
+当前模块消融使用 497 个开发验证包，覆盖原始 OCR 与 2% 字符扰动，另含 12 包 GPU 复跑。[最新消融与图表](../source-review-ablation/README.md)
+
+本页的五组 213 包冻结测试结果沿用上述归档。早期 213 包的 10 组模块消融与证据不足转复核实验见[历史消融档案](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/ca6c0a1abe07c9f82043bbbd2551b3e78ec6c677/experiments/finbalance_baseline/results/test213/ablation-review)。
