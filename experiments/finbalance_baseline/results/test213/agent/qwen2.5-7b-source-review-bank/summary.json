@@ -1,0 +1,90 @@
+{
+  "packets": 213,
+  "condition": "bank-reconciliation-original-pdf",
+  "scores": {
+    "all": 72.15,
+    "normal": 60.82,
+    "conflict": 95.8
+  },
+  "strict_coverage": 0.7666208161393856,
+  "wall_seconds": 3135.818,
+  "counts": {
+    "calls": 1493,
+    "prompt_tokens": 856878,
+    "completion_tokens": 180481,
+    "total_tokens": 1037359,
+    "normal_false_alarm": 0,
+    "conflict_direct_pass": 0,
+    "conflict_with_released_entries": 2,
+    "correct_conflict_codes": 64,
+    "review_packets": 119,
+    "normal_review_packets": 117,
+    "conflict_review_packets": 2,
+    "held_entries": 1,
+    "exact_match": 1672,
+    "expected_entries": 2181,
+    "extra_entries": 1153,
+    "missing_entries": 149,
+    "doc_refs_mismatch": 147,
+    "supplement_pages_read": 0,
+    "supplement_packet_gate_pages_read": 0,
+    "supplement_restored_entries": 0,
+    "supplement_confirmed_conflicts": 0,
+    "bank_pages_read": 1380,
+    "bank_packet_gate_pages_read": 1612,
+    "bank_repairs_applied": 52,
+    "bank_confirmed_packet_conflicts": 0,
+    "pages_read": 80,
+    "documents_read": 65
+  },
+  "document_reads_by_origin": {
+    "rendered_from_official_ocr": 39,
+    "upstream_main": 26
+  },
+  "split": "test",
+  "agent_commit": "ca6c0a1abe07c9f82043bbbd2551b3e78ec6c677",
+  "ocr_noise": 0,
+  "engine": "Ollama qwen2.5:7b f82ea83ee029",
+  "context_tokens": 8192,
+  "use_router": false,
+  "use_final_review": true,
+  "use_bank_reconciliation": true,
+  "use_docling": false,
+  "records_sha256": "04aa2cde4ed40702905a9c74329402a5ff70436c8b5bc3d14f7b87fed61b1092",
+  "elapsed_including_interruptions": 3140.86,
+  "auto_release_by_group": {
+    "normal": 27,
+    "conflict": 0
+  },
+  "paired_baseline": {
+    "commit": "bbaf67c",
+    "scores": {
+      "all": {
+        "old": 71.49,
+        "new": 72.15,
+        "delta": 0.67
+      },
+      "normal": {
+        "old": 59.84,
+        "new": 60.82,
+        "delta": 0.98
+      },
+      "conflict": {
+        "old": 95.8,
+        "new": 95.8,
+        "delta": 0.0
+      }
+    },
+    "packet_outcomes": {
+      "higher": 56,
+      "lower": 1,
+      "unchanged": 156
+    },
+    "token_usage": {
+      "prompt_tokens": 846293,
+      "completion_tokens": 180654,
+      "total_tokens": 1026947
+    }
+  },
+  "use_paddleocr": false
+}

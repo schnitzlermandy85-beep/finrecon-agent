@@ -1,0 +1,181 @@
+{
+  "packets_tested": 213,
+  "historical": {
+    "scores": {
+      "all": 71.49,
+      "normal": 59.84,
+      "conflict": 95.8
+    },
+    "strict_coverage": 0.7657038055937643,
+    "exact_match": 1670,
+    "expected_entries": 2181
+  },
+  "replay": {
+    "original": {
+      "arms": {
+        "all_tools": {
+          "normal_review": 117,
+          "normal_false_alarm": 0,
+          "conflict_auto_release": 0,
+          "correct_conflict_code": 64,
+          "conflict_unreviewed_posting_amount": 0,
+          "exact": 1670,
+          "expected": 2181,
+          "extra": 1220,
+          "missing": 149,
+          "wrong_refs": 147,
+          "pages": 80,
+          "seconds": 7.8607568989973515,
+          "mean_score": 71.49,
+          "strict_coverage": 0.7657,
+          "added_model_tokens": 0,
+          "new_normal_hold_reasons": {},
+          "scores": {
+            "all": 71.49,
+            "normal": 59.85,
+            "conflict": 95.8
+          },
+          "normal_auto_release": 27
+        },
+        "bank": {
+          "normal_review": 117,
+          "normal_false_alarm": 0,
+          "conflict_auto_release": 0,
+          "correct_conflict_code": 64,
+          "conflict_unreviewed_posting_amount": 0,
+          "exact": 1671,
+          "expected": 2181,
+          "extra": 1168,
+          "missing": 149,
+          "wrong_refs": 147,
+          "pages": 3072,
+          "seconds": 86.37213510135189,
+          "correct_add": 1,
+          "wrong_add": 0,
+          "correct_delete": 53,
+          "wrong_delete": 0,
+          "bank_pages": 1380,
+          "bank_packet_gate_pages": 1612,
+          "bank_proposals_blocked_by_packet_gate": 16,
+          "bank_confirmed_packet_conflicts": 0,
+          "bank_scoped_movements": 643,
+          "bank_verified_movements": 449,
+          "bank_repairs_applied": 52,
+          "bank_balance_resolved": 18,
+          "bank_release_changes": 0,
+          "mean_score": 72.01,
+          "strict_coverage": 0.76616,
+          "added_model_tokens": 0,
+          "new_normal_hold_reasons": {},
+          "scores": {
+            "all": 72.01,
+            "normal": 60.61,
+            "conflict": 95.8
+          },
+          "normal_auto_release": 27
+        }
+      },
+      "elapsed_seconds": 94.241,
+      "read_attempts_by_backend": {
+        "pdf_text": 130
+      },
+      "paired_packet_outcomes": {
+        "unchanged": 161,
+        "improved": 52
+      }
+    },
+    "ocr2pct": {
+      "arms": {
+        "all_tools": {
+          "normal_review": 116,
+          "normal_false_alarm": 3,
+          "conflict_auto_release": 0,
+          "correct_conflict_code": 57,
+          "conflict_unreviewed_posting_amount": 0,
+          "exact": 1593,
+          "expected": 2181,
+          "extra": 1201,
+          "missing": 229,
+          "wrong_refs": 143,
+          "pages": 2041,
+          "seconds": 74.55362810217775,
+          "mean_score": 66.87,
+          "strict_coverage": 0.7304,
+          "added_model_tokens": 0,
+          "new_normal_hold_reasons": {},
+          "scores": {
+            "all": 66.87,
+            "normal": 57.38,
+            "conflict": 86.67
+          },
+          "normal_auto_release": 25
+        },
+        "bank": {
+          "normal_review": 116,
+          "normal_false_alarm": 3,
+          "conflict_auto_release": 0,
+          "correct_conflict_code": 62,
+          "conflict_unreviewed_posting_amount": 0,
+          "exact": 1608,
+          "expected": 2181,
+          "extra": 1153,
+          "missing": 217,
+          "wrong_refs": 143,
+          "pages": 5218,
+          "seconds": 85.40886239986867,
+          "correct_add": 15,
+          "wrong_add": 0,
+          "correct_delete": 51,
+          "wrong_delete": 0,
+          "bank_pages": 1422,
+          "bank_packet_gate_pages": 1755,
+          "bank_proposals_blocked_by_packet_gate": 21,
+          "bank_confirmed_packet_conflicts": 5,
+          "bank_scoped_movements": 653,
+          "bank_verified_movements": 455,
+          "bank_repairs_applied": 52,
+          "bank_balance_resolved": 17,
+          "bank_release_changes": 0,
+          "mean_score": 70.04,
+          "strict_coverage": 0.73728,
+          "added_model_tokens": 0,
+          "new_normal_hold_reasons": {},
+          "scores": {
+            "all": 70.04,
+            "normal": 58.61,
+            "conflict": 93.91
+          },
+          "normal_auto_release": 25
+        }
+      },
+      "elapsed_seconds": 160.43,
+      "read_attempts_by_backend": {
+        "pdf_text": 2332
+      },
+      "paired_packet_outcomes": {
+        "unchanged": 156,
+        "improved": 57
+      }
+    }
+  },
+  "protocol": {
+    "draft_commit": "bbaf67c",
+    "replay_commit": "ca6c0a1abe07c9f82043bbbd2551b3e78ec6c677",
+    "draft_condition": "indexed_decompose_deposit_refunds",
+    "model": "qwen2.5:7b",
+    "new_tokens": 0,
+    "noise_seed": "0.02",
+    "paddleocr": false,
+    "docling": false,
+    "first_attempt": "Restarted after a non-scoring diagnostic trace field mismatch",
+    "pdf_assets_by_origin": {
+      "upstream_coverage": 680,
+      "upstream_main": 575,
+      "rendered_from_official_ocr": 2755
+    }
+  },
+  "wall_seconds": 256.631,
+  "elapsed_including_interruptions": 391.948,
+  "started_at_utc": "2026-12-02T09:26:34.469230+00:00",
+  "finished_at_utc": "2026-12-02T09:33:06.416803+00:00"
+}

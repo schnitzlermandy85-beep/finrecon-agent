@@ -15,6 +15,10 @@ Qwen3-14B BF16 使用同一版 Agent、同一张 RTX A6000、相同的 213 个�
 
 两份 CSV 均有 213 条评分记录，可按 `record_id` 对齐。严格覆盖率以标准分录数为分母，要求科目、金额和完整凭证引用同时匹配。冲突误放按终审允许自动放行统计。总 tokens 取输入与输出之和，墙钟为评测阶段耗时。[完整指标与复现](test213/source-review-original-pdf/README.md)
 
+### 本地 Qwen2.5-7B 与原件核验
+
+框架 `ca6c0a1` 在原始 OCR 上取得 **72.15** 分，耗时 **52 分 21 秒**，共消耗 **1,037,359 token**。另提供两种 OCR 条件下的固定答卷对照。[逐包评分、用量和回放](test213/agent/qwen2.5-7b-source-review-bank/README.md)
+
 ### 历史基线与消融
 
 | 实验 | 数据与说明 |

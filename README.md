@@ -4,16 +4,18 @@
 
 ## 冻结测试集结果
 
-最新版原件核验框架在同一 213 个冻结测试包上取得 **84.17** 分，正常包 **78.60**，冲突包 **95.80**。输入为原始 OCR 和可回查 PDF。终审有 54 包待复核，自动放行 92 包，其中有 1 个冲突包。[最新版逐包评分、耗时与 token](experiments/finbalance_baseline/results/test213/source-review-original-pdf/README.md)
+Qwen3-14B BF16 搭配原件核验框架，在同一 213 个冻结测试包上取得 **84.17** 分，正常包 **78.60**，冲突包 **95.80**。输入为原始 OCR 和可回查 PDF。终审有 54 包待复核，自动放行 92 包，其中有 1 个冲突包。[最新版逐包评分、耗时与 token](experiments/finbalance_baseline/results/test213/source-review-original-pdf/README.md)
 
 在同一 213 包上施加 **2% OCR 字符扰动**后，最新版得分 **64.80**，严格分录覆盖率 **55.16%**。两组均可回查同一份归档 PDF。[OCR 扰动对照与逐包数据](experiments/finbalance_baseline/results/test213/source-review-original-pdf/README.md#2-ocr-扰动对照)
+
+本地 Qwen2.5-7B 搭配 `ca6c0a1` 原件核验框架，在同一测试集上从 **71.49** 提至 **72.15**。新版耗时 52 分 21 秒，共消耗 1,037,359 token。[7B 逐包评分、用量与固定答卷回放](experiments/finbalance_baseline/results/test213/agent/qwen2.5-7b-source-review-bank/README.md)
 
 五种历史配置均使用相同的 213 个测试包，其中正常包 144、冲突包 69。直答按原始回复评分，Agent 按最终输出评分。表中分数为项目百分制均分。
 
 | 配置 | 全量 | 正常包 | 冲突包 |
 | --- | ---: | ---: | ---: |
 | Qwen2.5-7B 直答 | 7.10 | 10.50 | 0.00 |
-| Qwen2.5-7B + Agent | 71.49 | 59.84 | 95.80 |
+| Qwen2.5-7B + 旧版 Agent | 71.49 | 59.84 | 95.80 |
 | Qwen3-14B BF16 直答 | 22.02 | 32.57 | 0.00 |
 | Qwen3-14B BF16 + Agent | 84.16 | 78.59 | 95.80 |
 | GPT-6.2-sol + 官方 Codex CLI  | 66.81 | 53.89 | 93.77 |
@@ -43,7 +45,7 @@ flowchart LR
 
 [src/finrecon](src/finrecon) 包含模型客户端、证据与分录规则、审计和评测。[Agent 设计与开发记录](docs/finrecon_agent_plan.md)
 
-## 运行 213 包评测
+## 复现旧版 213 包评测
 
 在仓库根目录使用 Python 3.11+、Git 和已运行的 Ollama。安装时会拉取评测使用的 FinBalance 固定版本。系统的 tar 需要支持 Zstandard 压缩。[数据与解压说明](data/finbalance/README.md)
 
@@ -53,6 +55,8 @@ ollama pull qwen2.5:7b
 tar -xf data/finbalance/test.tar.zst -C data/finbalance test/records.jsonl
 finrecon eval --dataset-split test --conditions indexed_decompose_deposit_refunds --model qwen2.5:7b --num-ctx 8192 --out experiments/finbalance_baseline/runs/test213-qwen25
 ```
+
+新版配置见 [Qwen2.5-7B 原件核验与银行对账](experiments/finbalance_baseline/results/test213/agent/qwen2.5-7b-source-review-bank/README.md)。
 
 加上 `--resume` 并使用同一输出目录和设置可继续未完成的评测。输出包含 `report.md`、`results.json`、答卷和检查点。`--dataset-split test` 会按公开清单校验完整的 213 包。`--dataset-split validation` 使用公开的 497 包验证集。`--split test` 对应历史实验中的 63 包。
 
