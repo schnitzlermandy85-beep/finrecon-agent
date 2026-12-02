@@ -1,42 +1,37 @@
-# FinBalance 实验数据
+# FinRecon 实验索引
 
-[数据划分与来源](../../../data/finbalance/README.md) · [评分规范](../../../examples/finbalance_baseline/README.md) · [全部图表](../../../docs/figures/README.md)
+主评测使用同一批 FinBalance 测试包，共 **213 包**，其中正常包 144 个、冲突包 69 个。各组沿用固定版本的官方评分器和项目百分制。主评测、模块消融与输入扰动各有独立的结果入口。[数据划分](../../../data/finbalance/README.md) · [评分规范](../../../examples/finbalance_baseline/README.md) · [论文图表与版本](../../../docs/figures/README.md)
 
-## 213 包冻结测试
+## 213 包会计核验主评测
 
-### 当前框架与 OCR 扰动
+| 配置 | 全量 / 正常 / 冲突均分 | 严格分录匹配 / 2,181 | 总 token | 逐包结果与配置 |
+| --- | ---: | ---: | ---: | --- |
+| Qwen3-14B BF16 直答 | 22.02 / 32.57 / 0.00 | 589 | 1,529,295 | [逐包 CSV、汇总与运行配置 ZIP](finbalance-test-qwen3-14b-direct-bbaf67c.zip) |
+| **Qwen3-14B BF16 + FinRecon** | **84.17 / 78.60 / 95.80** | **1,832** | **844,819** | [逐包 CSV](test213/source-review-original-pdf/per-packet-scores.csv) · [配置与复现](test213/source-review-original-pdf/README.md) |
+| Qwen2.5-7B 直答 | 7.10 / 10.50 / 0.00 | 125 | 1,550,641 | [逐包 JSONL](test213/direct/qwen2.5-7b/scores.jsonl) · [运行口径](test213/README.md#运行口径) |
+| Qwen2.5-7B + FinRecon | 72.15 / 60.82 / 95.80 | 1,672 | 1,037,359 | [逐包 JSONL](test213/agent/qwen2.5-7b-source-review-bank/scores.jsonl) · [配置与回放](test213/agent/qwen2.5-7b-source-review-bank/README.md) |
+| GPT-6.2-sol + Codex CLI | 66.81 / 53.89 / 93.77 | 655 | 4,681,157 | [逐包 JSONL](test213/direct/gpt-6.2-sol-medium/scores.jsonl) · [运行口径](test213/README.md#运行口径) |
+| GPT-6.2-sol + FinRecon | 91.43 / 89.34 / 95.80 | 1,924 | 26,689,428 | [逐包 CSV](test213/agent/gpt-6.2-sol-source-review/original/per-packet-scores.csv) · [配置与回放口径](test213/agent/gpt-6.2-sol-source-review/README.md) |
 
-Qwen3-14B BF16 与 GPT-6.2-sol 使用同一版 Agent、相同的 213 个题包和可回查 PDF。2% 扰动施加在推理侧 OCR 文本，评分使用同一套答案。两组均包括 144 个正常包和 69 个冲突包。
+分录匹配以 144 个正常包的 2,181 笔标准分录为分母，各组按题包编号对齐。严格匹配要求借贷科目、金额和完整凭证引用一致。解析失败包计 0 分且不贡献匹配数。14B 直答仅记录续跑段耗时，Sol + FinRecon 的主评测保留模型草稿并确定性回放账务流程。成本与放行结果见[项目主表](../../../README.md#会计核验评测)。
 
-| 模型与输入条件 | 均分 | 严格分录覆盖率 | 冲突误放 | 转复核 | 耗时（秒） | 总 tokens | 数据 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 14B · 原始 OCR | 84.17 | 84.00% | 1 | 54 | 521.332 | 844,819 | [逐包 CSV](test213/source-review-original-pdf/per-packet-scores.csv) · [汇总 JSON](test213/source-review-original-pdf/summary.json) |
-| GPT · 原始 OCR | 91.43 | 88.22% | 1 | 19 | 1553.275 + 15.067 | 26,689,428 | [逐包 CSV](test213/agent/gpt-6.2-sol-source-review/original/per-packet-scores.csv) · [汇总 JSON](test213/agent/gpt-6.2-sol-source-review/original/summary.json) |
-| 14B · 2% OCR 扰动 | 64.80 | 55.16% | 1 | 106 | 582.981 | 1,130,806 | [逐包 CSV](test213/source-review-ocr2pct-pdf/per-packet-scores.csv) · [汇总 JSON](test213/source-review-ocr2pct-pdf/summary.json) |
-| GPT · 2% OCR 扰动 | 77.78 | 67.90% | 0 | 80 | 2048.142 | 32,864,484 | [逐包 CSV](test213/agent/gpt-6.2-sol-source-review/ocr2pct/per-packet-scores.csv) · [汇总 JSON](test213/agent/gpt-6.2-sol-source-review/ocr2pct/summary.json) |
+## 模块消融与专项回归
 
-四份 CSV 均有 213 条评分记录，可按 `record_id` 对齐。严格覆盖率以标准分录数为分母，要求科目、金额和完整凭证引用同时匹配。冲突误放按终审允许自动放行统计。GPT 原始组分别记录首次运行与确定性回放的耗时。总 tokens 取输入与输出之和，GPT 的输入含 Codex CLI 上下文。[14B 指标与复现](test213/source-review-original-pdf/README.md) · [GPT 运行口径与 14B 配对对照](test213/agent/gpt-6.2-sol-source-review/README.md)
+| 实验 | 设计 | 数据 |
+| --- | --- | --- |
+| 497 包验证集消融 | 基准文本和 2% 扰动各七组固定答卷回放，另含 12 包 GPU 专项复跑和采购税关联回归 | [说明](source-review-ablation/README.md) · [指标 CSV](source-review-ablation/comparison.csv) · [配对效应 CSV](source-review-ablation/paired-effects.csv) · [汇总 JSON](source-review-ablation/summary.json) · [逐包归档 ZIP](source-review-ablation/run-data.zip) |
+| 213 包历史消融 | 十个条件，覆盖逐笔举证、出账核验、事件归属、制造去重和转复核 | [说明与图表](test213/ablation-review/README.md) · [逐包归档 ZIP](test213/ablation-review/run-data.zip) |
 
-### 本地 Qwen2.5-7B 与原件核验
+## 附加评测：OCR 输入扰动
 
-框架 `ca6c0a1` 在原始 OCR 上取得 **72.15** 分，耗时 **52 分 21 秒**，共消耗 **1,037,359 token**。另提供两种 OCR 条件下的固定答卷对照。[逐包评分、用量和回放](test213/agent/qwen2.5-7b-source-review-bank/README.md)
+在同一批题包上对推理侧单据文本施加 2% 字符扰动，继续使用同一份 PDF 归档。表中两列是各运行口径下的包级均分。
 
-### 历史基线与消融
+| 配置与口径 | 基准文本 | 2% 扰动 | 逐包对照 |
+| --- | ---: | ---: | --- |
+| 14B + FinRecon，端到端 | 84.17 | 64.80 | [基准 CSV](test213/source-review-original-pdf/per-packet-scores.csv) · [扰动 CSV](test213/source-review-ocr2pct-pdf/per-packet-scores.csv) |
+| 7B + FinRecon，固定答卷回放并启用银行对账 | 72.01 | 70.04 | [基准 JSONL](test213/agent/qwen2.5-7b-source-review-bank/replay-original.jsonl) · [扰动 JSONL](test213/agent/qwen2.5-7b-source-review-bank/replay-ocr2pct.jsonl) · [回放汇总](test213/agent/qwen2.5-7b-source-review-bank/replay-summary.json) |
+| Sol + FinRecon，基准组回放、扰动组端到端 | 91.43 | 77.78 | [基准 CSV](test213/agent/gpt-6.2-sol-source-review/original/per-packet-scores.csv) · [扰动 CSV](test213/agent/gpt-6.2-sol-source-review/ocr2pct/per-packet-scores.csv) |
 
-| 实验 | 数据与说明 |
-| --- | --- |
-| 7B、14B 和 GPT 历史基线 | [成绩、逐包数据与运行成本](test213/README.md#历史基线) |
-| Qwen3-14B BF16 直答 | [逐包数据 ZIP](finbalance-test-qwen3-14b-direct-bbaf67c.zip) |
-| Qwen3-14B BF16 + Agent，历史退款框架 | [逐包数据 ZIP](finbalance-test-bbaf67c.zip) |
-| 历史模块消融与证据不足转复核 | [实验数据与图表](test213/ablation-review/README.md) |
+## 历史版本
 
-## 497 包开发验证
-
-当前模块消融使用 497 包固定答卷，在原始 OCR 和 2% OCR 扰动下各做七组对照。另有 12 包 GPU 专项复跑和采购税关联回归。[完整报告](source-review-ablation/README.md)
-
-| 内容 | 数据 |
-| --- | --- |
-| 模块指标与配对分差 | [指标 CSV](source-review-ablation/comparison.csv) · [配对 CSV](source-review-ablation/paired-effects.csv) · [汇总 JSON](source-review-ablation/summary.json) |
-| 逐包评分和增删记录 | [运行数据 ZIP](source-review-ablation/run-data.zip) |
-| 12 包 GPU 专项复跑 | [得分、耗时与 token CSV](source-review-ablation/gpu1-pilot.csv) |
-| 模块与终审图表 | [模块消融](source-review-ablation/module-ablation.svg) · [终审与回查成本](source-review-ablation/review-and-cost.svg) |
+14B + Agent 的早期退款核验框架在 213 包上取得 **84.16** 分，对应历史图 1。当前首页的 **84.17** 来自原件核验版。[早期逐包 ZIP](finbalance-test-bbaf67c.zip) · [两个版本的对照](test213/source-review-original-pdf/README.md) · [历史图表](../../../docs/figures/README.md#历史图表)

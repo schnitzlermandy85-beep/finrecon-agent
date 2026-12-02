@@ -99,15 +99,28 @@ RTX 5060 上的两轮 7B 评测耗时包含各自的试跑或中断。14B 使用
 
 ## 安装与复现
 
-在公开 FinRecon 版本的仓库根目录运行以下命令。需要 Python 3.11+ 和 Git。安装会拉取固定版本的 FinBalance 评分器。
+在仓库根目录使用 Python 3.11+ 和 Git 安装项目。安装会拉取固定版本的 FinBalance 评分器。
 
 ```sh
 python -m pip install -e ".[dev]"
-python -m pytest -q tests/test_finrecon_checks.py tests/test_finrecon_split.py
 ```
 
-- **复现 213 包 Qwen3-14B 结果**。准备支持 Zstandard 的 `tar`、可回查 PDF 归档和兼容 OpenAI 接口的 Qwen3-14B 服务，按实验档案执行。 [运行命令与环境版本](https://github.com/schnitzlermandy85-beep/finrecon-agent/blob/35118ef4570eca78eecb9f47b8968f63fa235f9d/experiments/finbalance_baseline/results/test213/source-review-original-pdf/README.md#复现)
-- **查看单个题包怎么评分**。A/B 开发示例附有题面、模型答卷、标准答案和复算命令。 [A/B 示例与评分规则](examples/finbalance_baseline/README.md)
+### 快速复算 A/B 开发样例
+
+以下命令读取仓库里已有的答卷和标准答案，无需启动模型。解压需要支持 Zstandard 的 `tar`。预期输出为 A 包 **63.90**、B 包 **100.00**、均分 **81.95**。[逐笔分录匹配 JSON](examples/finbalance_baseline/official_scores/A.json) · [题面与评分规则](examples/finbalance_baseline/README.md)
+
+```sh
+tar -xf data/finbalance/validation.tar.zst -C data/finbalance validation/records.jsonl
+python examples/finbalance_baseline/score.py data/finbalance/validation/records.jsonl
+```
+
+### 完整复现 14B 主评测
+
+按 213 包实验说明准备兼容 OpenAI 接口的 Qwen3-14B 服务和 PDF、OCR 依赖，再运行评测脚本。归档包含逐包得分、分录匹配、耗时、token 和运行指纹。[数据归档校验与解压](data/finbalance/README.md) · [14B 完整运行命令](experiments/finbalance_baseline/results/test213/source-review-original-pdf/README.md#复现) · [全部实验与数据入口](experiments/finbalance_baseline/results/README.md)
+
+```sh
+python -m pytest -q tests/test_finrecon_checks.py tests/test_finrecon_split.py
+```
 
 ## 仓库目录
 

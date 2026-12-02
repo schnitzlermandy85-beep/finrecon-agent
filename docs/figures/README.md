@@ -1,8 +1,14 @@
-# FinBalance 论文图表
+# FinRecon 论文图表
 
-数据取自[已发布的实验结果](../../experiments/finbalance_baseline/results/README.md)。按题包 ID 核对五组结果与冻结测试集清单，均覆盖相同的 213 包，其中正常包 144、冲突包 69。图中文字为英文。
+## 当前主评测的数据入口
 
-## 图 1　冻结测试集成绩
+当前主评测覆盖六组配置。14B + FinRecon 原件核验版为 **84.17 分**、严格匹配 **1,832/2,181** 笔分录、总 token **844,819**。对应结果可按 `record_id` 与 14B 直答对齐。[当前主表](../../README.md#会计核验评测) · [实验索引](../../experiments/finbalance_baseline/results/README.md#213-包会计核验主评测) · [14B 逐包 CSV](../../experiments/finbalance_baseline/results/test213/source-review-original-pdf/per-packet-scores.csv)
+
+## 历史图表
+
+以下三个 PDF 和绘图脚本对应发布的五组历史结果。14B + Agent 使用 `bbaf67c` 归档的 **84.16** 分，7B + Agent 使用 `ca6c0a1`。这些图均基于同一批 213 个题包，图中文字为英文。
+
+### 图 1　冻结测试集成绩
 
 [矢量 PDF](01-test-scores.pdf)
 
@@ -16,7 +22,7 @@
 | Qwen3-14B + Agent | 84.16 | 78.59 | 95.80 |
 | GPT-6.2-sol + 官方 Codex CLI 工具（直答） | 66.81 | 53.89 | 93.77 |
 
-## 图 2　Agent 与直答的逐包分差
+### 图 2　Agent 与直答的逐包分差
 
 [矢量 PDF](02-paired-score-gains.pdf)
 
@@ -29,13 +35,11 @@
 | Qwen2.5-7B | Conflict packets | +95.80 | +100.00 | 67 | 2 |
 | Qwen3-14B | Conflict packets | +95.80 | +100.00 | 67 | 2 |
 
-## 图 3　解析失败与冲突误判
+### 图 3　解析失败与冲突误判
 
 [矢量 PDF](03-error-breakdown.pdf)
 
 三栏分别报告答卷解析失败、正常包冲突误报、冲突包漏报。解析失败另计，该类答卷缺少冲突判断指标，零分也可能有其他原因。
-
-7B Agent 使用原件核验和银行对账的 `ca6c0a1` 结果。Qwen3-14B 的记录来自两个已发布 BF16 归档。两种模型的直答和 Agent 运行设置各见原始记录。图 2 展示整套配置的配对差异。
 
 复现命令为 `python plot_finbalance.py <仓库检出目录>`，需安装 Matplotlib 和 NumPy。
 
