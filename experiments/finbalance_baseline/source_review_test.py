@@ -13,11 +13,11 @@ from finrecon.agents import AgentConfig
 from finrecon.clients import OpenAIChatClient
 from finrecon.evaluate import evaluate, load_validation_records
 from finrecon.source_documents import OriginalDocuments
-from finrecon.source_review_eval import _summarize
+from finrecon.source_review_eval import _perturb, _summarize
 
 TEST_SHA256 = "04aa2cde4ed40702905a9c74329402a5ff70436c8b5bc3d14f7b87fed61b1092"
 MODEL = "Qwen3-14B"
-CONDITION = "source-review-bank-tax-link-original-pdf"
+OCR2PCT_SEED = "0.02"
 
 
 def write_json(path: Path, data: dict) -> None:
@@ -26,7 +26,7 @@ def write_json(path: Path, data: dict) -> None:
     temp.replace(path)
 
 
-def export_packet_scores(result: dict, output: Path) -> None:
+def export_packet_scores(result: dict, condition: str, output: Path) -> None:
     target = output / "per-packet-scores.csv"
     temporary = target.with_suffix(".tmp")
     with temporary.open("w", encoding="utf-8", newline="") as f:
@@ -39,7 +39,7 @@ def export_packet_scores(result: dict, output: Path) -> None:
             "balance_sheet_matches", "bank_status",
         ])
         for record_id, packet in result["packets"].items():
-            row = packet["conditions"][CONDITION]
+            row = packet["conditions"][condition]
             agent = row["agent"]
             metrics = row["metrics"] or {}
             usage = agent["usage"]
@@ -64,7 +64,9 @@ def main() -> None:
     parser.add_argument("--assets", type=Path, required=True)
     parser.add_argument("--endpoint", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--input-kind", choices=("original", "ocr2pct"), default="original")
     args = parser.parse_args()
+    condition = f"source-review-bank-tax-link-{args.input_kind}-pdf"
     records_path = args.test / "records.jsonl"
     digest = sha256(records_path.read_bytes()).hexdigest()
     if digest != TEST_SHA256:
@@ -87,10 +89,12 @@ def main() -> None:
     manifest = {
         "split": "test", "packets": 213, "score_rubric": "finbalance-a1062b7-course-v1.0",
         "records_sha256": digest, "assets_manifest_sha256": sha256((args.assets / "asset_manifest.jsonl").read_bytes()).hexdigest(),
-        "source_sha256": versions, "condition": CONDITION, "model": MODEL,
-        "ocr": "original", "pdf_originals": True, "structured_tables": False, "workers": 12,
+        "source_sha256": versions, "condition": condition, "model": MODEL,
+        "ocr": args.input_kind, "pdf_originals": True, "structured_tables": False, "workers": 12,
         "terminal_tools": True, "transfer_supplement": True, "bank_reconciliation": True,
     }
+    if args.input_kind == "ocr2pct":
+        manifest["ocr_perturbation"] = {"rate": 0.02, "seed": OCR2PCT_SEED}
     args.output.mkdir(parents=True, exist_ok=True)
     manifest_path = args.output / "source-review-run.json"
     if manifest_path.exists() and json.loads(manifest_path.read_text(encoding="utf-8")) != manifest:
@@ -99,20 +103,26 @@ def main() -> None:
     print(f"Verified 213 test packs, {len(originals.assets)} original PDF manifest entries", flush=True)
 
     def run(packet, method, client, visible, prompt, config):
+        if args.input_kind == "ocr2pct":
+            visible = _perturb(visible, packet, OCR2PCT_SEED)
         return source_review.run_source_review(visible, packet, client, config, originals, use_router=False,
                                                use_bank_reconciliation=True)
 
-    result = evaluate(records, [CONDITION], OpenAIChatClient(MODEL, args.endpoint), AgentConfig(),
+    result = evaluate(records, [condition], OpenAIChatClient(MODEL, args.endpoint), AgentConfig(),
                       args.output, workers=12, resume=(args.output / "checkpoint/run.json").is_file(),
                       packet_runner=run)
-    summary = {**_summarize(result, CONDITION, args.output), **manifest}
+    summary = {**_summarize(result, condition, args.output), **manifest}
     safety = {"normal_auto_release": 0, "conflict_auto_release": 0}
+    missed_conflicts = 0
     for packet in result["packets"].values():
-        review = packet["conditions"][CONDITION]["agent"]["audit"]["final_evidence_review"]
+        row = packet["conditions"][condition]
+        review = row["agent"]["audit"]["final_evidence_review"]
         key = "conflict_auto_release" if packet["inconsistent"] else "normal_auto_release"
         safety[key] += bool(review["auto_release_allowed"])
+        missed_conflicts += bool(row["metrics"]["missed_inconsistency"])
     summary["release_safety"] = safety
-    export_packet_scores(result, args.output)
+    summary["counts"]["missed_conflicts"] = missed_conflicts
+    export_packet_scores(result, condition, args.output)
     write_json(args.output / "summary.json", summary)
     print(json.dumps(summary, ensure_ascii=False), flush=True)
 

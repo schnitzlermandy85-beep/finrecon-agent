@@ -6,6 +6,8 @@
 
 最新版原件核验框架在同一 213 个冻结测试包上取得 **84.17** 分，正常包 **78.60**，冲突包 **95.80**。输入为原始 OCR 和可回查 PDF。终审有 54 包待复核，自动放行 92 包，其中有 1 个冲突包。[最新版逐包评分、耗时与 token](experiments/finbalance_baseline/results/test213/source-review-original-pdf/README.md)
 
+在同一 213 包上施加 **2% OCR 字符扰动**后，最新版得分 **64.80**，严格分录覆盖率 **55.16%**。两组均可回查同一份归档 PDF。[OCR 扰动对照与逐包数据](experiments/finbalance_baseline/results/test213/source-review-original-pdf/README.md#2-ocr-扰动对照)
+
 五种历史配置均使用相同的 213 个测试包，其中正常包 144、冲突包 69。直答按原始回复评分，Agent 按最终输出评分。表中分数为项目百分制均分。
 
 | 配置 | 全量 | 正常包 | 冲突包 |

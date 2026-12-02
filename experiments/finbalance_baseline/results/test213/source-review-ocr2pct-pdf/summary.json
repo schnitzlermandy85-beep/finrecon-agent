@@ -1,0 +1,76 @@
+{
+  "packets": 213,
+  "condition": "source-review-bank-tax-link-ocr2pct-pdf",
+  "scores": {
+    "all": 64.8,
+    "normal": 50.86,
+    "conflict": 93.91
+  },
+  "strict_coverage": 0.5515818431911967,
+  "wall_seconds": 582.981,
+  "counts": {
+    "calls": 1691,
+    "prompt_tokens": 1026215,
+    "completion_tokens": 104591,
+    "total_tokens": 1130806,
+    "normal_false_alarm": 3,
+    "conflict_direct_pass": 1,
+    "conflict_with_released_entries": 3,
+    "correct_conflict_codes": 62,
+    "review_packets": 106,
+    "normal_review_packets": 104,
+    "conflict_review_packets": 2,
+    "held_entries": 0,
+    "exact_match": 1203,
+    "expected_entries": 2181,
+    "extra_entries": 665,
+    "missing_entries": 404,
+    "doc_refs_mismatch": 329,
+    "pages_read": 1796,
+    "documents_read": 1166,
+    "supplement_pages_read": 28,
+    "supplement_packet_gate_pages_read": 217,
+    "supplement_restored_entries": 7,
+    "supplement_confirmed_conflicts": 0,
+    "bank_pages_read": 1221,
+    "bank_packet_gate_pages_read": 1482,
+    "bank_repairs_applied": 46,
+    "bank_confirmed_packet_conflicts": 5,
+    "missed_conflicts": 3
+  },
+  "document_reads_by_origin": {
+    "upstream_coverage": 194,
+    "upstream_main": 170,
+    "rendered_from_official_ocr": 802
+  },
+  "split": "test",
+  "score_rubric": "finbalance-a1062b7-course-v1.0",
+  "records_sha256": "04aa2cde4ed40702905a9c74329402a5ff70436c8b5bc3d14f7b87fed61b1092",
+  "assets_manifest_sha256": "382dc283fcba2ca62e7db52db1cd664dbe60970b3580ff6c4928a6f102b28401",
+  "source_sha256": {
+    "source_review.py": "64a6cc8c49f36c8a57849386ca43946b701846baba6d534c4307bc8b6991cba1",
+    "final_tools.py": "f3f1a5870094edcde7d0e1fd5b5cb4dd73a06b32b717109e4bdccd785570405c",
+    "source_checks.py": "69dd75be0b8ff381adb72b00f3b64e554ce486101bb019bcc76a8acae5dd526e",
+    "bank_reconciliation.py": "b8b3c09e3ce817422fae2e55a7e8555212a1f7559738ffdbb5c05d60f58e4514",
+    "source_documents.py": "88b06bea431997e20f2b69fce128eedbcf84575207ff682795218ca7c0bafa5d",
+    "transfer_supplement.py": "3d363458455e06c5d0e9e49245d9fb5b9bb12a6ba87622965e04eaece2468059",
+    "agents.py": "a5dc82d46ddfbf516ac8c4ecf0b99487493725c2b950e900a3de7db2cb92cb13",
+    "evaluate.py": "c0a805ee4500b7b8e757c44306522cc7028efbeef60209bd5182f2f4af8ce0a3"
+  },
+  "model": "Qwen3-14B",
+  "ocr": "ocr2pct",
+  "pdf_originals": true,
+  "structured_tables": false,
+  "workers": 12,
+  "terminal_tools": true,
+  "transfer_supplement": true,
+  "bank_reconciliation": true,
+  "ocr_perturbation": {
+    "rate": 0.02,
+    "seed": "0.02"
+  },
+  "release_safety": {
+    "normal_auto_release": 37,
+    "conflict_auto_release": 1
+  }
+}
