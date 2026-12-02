@@ -1,0 +1,36 @@
+# FinBalance 实验数据
+
+[数据划分与来源](../../../data/finbalance/README.md) · [评分规范](../../../examples/finbalance_baseline/README.md) · [全部图表](../../../docs/figures/README.md)
+
+## 213 包冻结测试
+
+### 当前框架与 OCR 扰动
+
+Qwen3-14B BF16 使用同一版 Agent、同一张 RTX A6000、相同的 213 个题包和可回查 PDF。2% 扰动施加在推理侧 OCR 文本，评分使用同一套答案。两组均包括 144 个正常包和 69 个冲突包。
+
+| 输入条件 | 均分 | 严格分录覆盖率 | 冲突误放 | 转复核 | 耗时 | 总 tokens | 数据 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 原始 OCR | 84.17 | 84.00% | 1 | 54 | 521.332 秒 | 844,819 | [逐包 CSV](test213/source-review-original-pdf/per-packet-scores.csv) · [汇总 JSON](test213/source-review-original-pdf/summary.json) |
+| 2% OCR 扰动 | 64.80 | 55.16% | 1 | 106 | 582.981 秒 | 1,130,806 | [逐包 CSV](test213/source-review-ocr2pct-pdf/per-packet-scores.csv) · [汇总 JSON](test213/source-review-ocr2pct-pdf/summary.json) |
+
+两份 CSV 均有 213 条评分记录，可按 `record_id` 对齐。严格覆盖率以标准分录数为分母，要求科目、金额和完整凭证引用同时匹配。冲突误放按终审允许自动放行统计。总 tokens 取输入与输出之和，墙钟为评测阶段耗时。[完整指标与复现](test213/source-review-original-pdf/README.md)
+
+### 历史基线与消融
+
+| 实验 | 数据与说明 |
+| --- | --- |
+| 7B、14B 和 GPT 历史基线 | [五组成绩、逐包数据与运行成本](test213/README.md#历史基线) |
+| Qwen3-14B BF16 直答 | [逐包数据 ZIP](finbalance-test-qwen3-14b-direct-bbaf67c.zip) |
+| Qwen3-14B BF16 + Agent，历史退款框架 | [逐包数据 ZIP](finbalance-test-bbaf67c.zip) |
+| 历史模块消融与证据不足转复核 | [实验数据与图表](test213/ablation-review/README.md) |
+
+## 497 包开发验证
+
+当前模块消融使用 497 包固定答卷，在原始 OCR 和 2% OCR 扰动下各做七组对照。另有 12 包 GPU 专项复跑和采购税关联回归。[完整报告](source-review-ablation/README.md)
+
+| 内容 | 数据 |
+| --- | --- |
+| 模块指标与配对分差 | [指标 CSV](source-review-ablation/comparison.csv) · [配对 CSV](source-review-ablation/paired-effects.csv) · [汇总 JSON](source-review-ablation/summary.json) |
+| 逐包评分和增删记录 | [运行数据 ZIP](source-review-ablation/run-data.zip) |
+| 12 包 GPU 专项复跑 | [得分、耗时与 token CSV](source-review-ablation/gpu1-pilot.csv) |
+| 模块与终审图表 | [模块消融](source-review-ablation/module-ablation.svg) · [终审与回查成本](source-review-ablation/review-and-cost.svg) |

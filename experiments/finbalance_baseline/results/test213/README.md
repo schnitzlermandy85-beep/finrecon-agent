@@ -1,12 +1,15 @@
-# FinBalance 冻结测试集基线
+# FinBalance 213 包冻结测试结果
 
 使用仓库的 `data/finbalance/test.tar.zst` 共 213 个题包，含 144 个正常包与 69 个冲突包。所有基线用 FinBalance 官方评分器 `a1062b7` 及项目百分制 v1.0，题包等权。测试时以 `Packet` 代替原题包 ID，模型接收任务要求和题包 OCR，标准答案仅在评分阶段使用。[数据说明](../../../../data/finbalance/README.md) · [评分规范](../../../../examples/finbalance_baseline/README.md)
 
 ## 最新原件核验框架
 
-Qwen3-14B BF16 使用原始 OCR 与归档 PDF，取得 **84.17** 分，正常包 **78.60**，冲突包 **95.80**。本次运行耗时 521.332 秒，消耗 844,819 token，54 包待复核，1 个冲突包被自动放行。[逐包结果、终审处置与复现](source-review-original-pdf/README.md)
+Qwen3-14B BF16 两次使用同一版框架和同一批可回查 PDF，分别输入原始和扰动 OCR 文本。[完整指标、终审处置与复现](source-review-original-pdf/README.md) · [实验数据总览](../README.md)
 
-同一框架在 **2% OCR 扰动**下取得 **64.80** 分，严格分录覆盖率 **55.16%**。耗时 582.981 秒，消耗 1,130,806 token，106 包待复核，1 个冲突包被自动放行。[原始与扰动对照](source-review-original-pdf/README.md#2-ocr-扰动对照) · [扰动组逐包得分](source-review-ocr2pct-pdf/per-packet-scores.csv)
+| 输入条件 | 全量（213） | 正常（144） | 冲突（69） | 严格覆盖率 | 逐包及汇总 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 原始 OCR | **84.17** | 78.60 | 95.80 | 84.00% | [CSV](source-review-original-pdf/per-packet-scores.csv) · [JSON](source-review-original-pdf/summary.json) |
+| 2% OCR 扰动 | **64.80** | 50.86 | 93.91 | 55.16% | [CSV](source-review-ocr2pct-pdf/per-packet-scores.csv) · [JSON](source-review-ocr2pct-pdf/summary.json) |
 
 ## 历史基线
 
