@@ -10,7 +10,7 @@ from typing import Any
 
 from finrecon.evidence import PacketEvidence
 from finrecon.guards import EMPTY_BALANCE_SHEET
-from finrecon.invariants import FORMULAS, IDENTITIES, LINKS
+from finrecon.invariants import FORMULAS, IDENTITIES, LINKS, purchase_tax_sources
 from finrecon.journal import INVOICE_TYPES, JournalPlan
 from finrecon.source_checks import EvidenceState, SourceCheck, monetary_amount
 from finrecon.tools import check_ledger
@@ -33,6 +33,21 @@ _CONTROL_ACCOUNTS = {"Accounts Receivable", "Accounts Payable"}
 
 def _check(doc: str, code: str, state: str, missing: tuple[str, ...] = (), **evidence: Any) -> dict:
     return {"document": doc, "check": code, "state": state, "missing": list(missing), **evidence}
+
+
+def inspect_purchase_tax_links(packet: PacketEvidence) -> list[dict]:
+    checks = []
+    for doc in packet.by_type["tax_regime_notice"]:
+        matches = purchase_tax_sources(doc, packet)
+        if matches is None:
+            continue
+        missing = () if len(matches) == 1 else ("unique supplier invoice for the purchase-tax notice",)
+        problem = LINKS[doc.kind](doc, packet) if not missing else None
+        checks.append(_check(doc.doc_id, "purchase_tax_source_link",
+                             "needs_review" if missing else "conflict" if problem else "pass", missing,
+                             related_documents=[item.doc_id for item in matches],
+                             finding=problem.to_dict() if problem else None))
+    return checks
 
 
 def inspect_packet(packet: PacketEvidence, source: tuple[SourceCheck, ...],

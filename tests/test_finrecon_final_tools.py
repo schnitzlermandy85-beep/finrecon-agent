@@ -2,10 +2,13 @@ from dataclasses import dataclass
 from decimal import Decimal
 from types import SimpleNamespace
 
+from finrecon.agents import AgentResult
 from finrecon.evidence import PacketEvidence
 from finrecon.final_tools import inspect_packet, reconcile_ledger, verify_postings
+from finrecon.guards import EMPTY_BALANCE_SHEET, Guarded
 from finrecon.journal import JournalPlan
 from finrecon.source_checks import check_source_documents
+from finrecon.source_review import apply_terminal_tools
 
 
 @dataclass
@@ -66,3 +69,24 @@ def test_ledger_control_requires_account_currency_and_period(monkeypatch):
     assert control["document"] == "D001"
     assert control["difference"] == "-10.00"
     assert control["participating_entries"] == [0]
+
+
+def test_ambiguous_purchase_tax_holds_the_packet_without_a_bank_difference(monkeypatch):
+    tax_notice = Document("D015", "tax_regime_notice",
+                          "Tax Regime: us_sales_tax\nTreatment: Purchase sales tax\n"
+                          "Tax Rate: 6.25%\nJurisdiction Tax Amount: $0.01")
+    invoices = [Document(key, "supplier_invoice", "Tax Label: US Sales Tax\nTax Rate: 6.25%\n"
+                         "Tax Amount: $10.00") for key in ("D016", "D003")]
+    record = SimpleNamespace(documents=[tax_notice, *invoices], metadata={}, allowed_accounts=[])
+    monkeypatch.setattr("finrecon.final_tools.check_ledger",
+                        lambda record, entries: {"ok": True, "reconstructed_balance_sheet": EMPTY_BALANCE_SHEET})
+    audit = {"final_evidence_review": {"status": "pass", "auto_release_allowed": True}}
+    result = AgentResult("unit_test", "", Guarded({"entries": [], "balance_sheet": EMPTY_BALANCE_SHEET}, ""),
+                         audit=audit)
+    apply_terminal_tools(record, result, {}, ())
+    terminal = audit["final_evidence_review"]
+    assert terminal["status"] == "needs_review"
+    assert terminal["auto_release_allowed"] is False
+    blocker, = terminal["tools"]["release_blockers"]
+    assert blocker["check"] == "purchase_tax_source_link"
+    assert blocker["related_documents"] == ["D016", "D003"]

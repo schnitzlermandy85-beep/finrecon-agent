@@ -2,6 +2,12 @@
 
 使用仓库的 `data/finbalance/test.tar.zst` 共 213 个题包，含 144 个正常包与 69 个冲突包。所有基线用 FinBalance 官方评分器 `a1062b7` 及项目百分制 v1.0，题包等权。测试时以 `Packet` 代替原题包 ID，模型接收任务要求和题包 OCR，标准答案仅在评分阶段使用。[数据说明](../../../../data/finbalance/README.md) · [评分规范](../../../../examples/finbalance_baseline/README.md)
 
+## 最新原件核验框架
+
+Qwen3-14B BF16 使用原始 OCR 与归档 PDF，取得 **84.17** 分，正常包 **78.60**，冲突包 **95.80**。本次运行耗时 521.332 秒，消耗 844,819 token，54 包待复核，1 个冲突包被自动放行。[逐包结果、终审处置与复现](source-review-original-pdf/README.md)
+
+## 历史基线
+
 | 分组 | 模型与运行方式 | 全量（213） | 正常（144） | 冲突（69） | 逐包评分 |
 | --- | --- | ---: | ---: | ---: | --- |
 | 模型直答 | GPT-6.2-sol + 官方 Codex CLI 工具（`medium`） | **66.81** | 53.89 | 93.77 | [JSONL](direct/gpt-6.2-sol-medium/scores.jsonl) |
@@ -40,4 +46,4 @@
 
 当前模块消融使用 497 个开发验证包，覆盖原始 OCR 与 2% 字符扰动，另含 12 包 GPU 复跑。[最新消融与图表](../source-review-ablation/README.md)
 
-本页的五组 213 包冻结测试结果沿用上述归档。早期 213 包的 10 组模块消融与证据不足转复核实验见[历史消融档案](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/ca6c0a1abe07c9f82043bbbd2551b3e78ec6c677/experiments/finbalance_baseline/results/test213/ablation-review)。
+上表保留五组历史 213 包结果。早期 213 包的 10 组模块消融与证据不足转复核实验见[历史消融档案](https://github.com/schnitzlermandy85-beep/finrecon-agent/tree/ca6c0a1abe07c9f82043bbbd2551b3e78ec6c677/experiments/finbalance_baseline/results/test213/ablation-review)。

@@ -16,10 +16,10 @@ from finrecon.bank_reconciliation import reconcile_bank_movements
 from finrecon.checks import Finding
 from finrecon.clients import ChatClient
 from finrecon.evidence import DocumentEvidence, PacketEvidence
-from finrecon.final_tools import inspect_packet, reconcile_ledger, verify_postings
+from finrecon.final_tools import inspect_packet, inspect_purchase_tax_links, reconcile_ledger, verify_postings
 from finrecon.guards import coerce, parse_submission_object
 from finrecon.invariants import (
-    FORMULAS, IDENTITIES, LINKS, purchase_tax_sources, reconcile_with_allocation, transfer_movements,
+    FORMULAS, IDENTITIES, LINKS, reconcile_with_allocation, transfer_movements,
 )
 from finrecon.journal import JournalPlan
 from finrecon.source_checks import AmountRead, EvidenceState, SourceCheck, check_source_documents, monetary_amount
@@ -487,11 +487,9 @@ def _supplement_packet_gate(
     uncertain.update(c.document for c in allocations if c.state == "needs_review")
     link_gaps = {}
     if require_jurisdiction_link:
-        for doc in reference.by_type["tax_regime_notice"]:
-            matches = purchase_tax_sources(doc, reference)
-            if matches is not None and len(matches) != 1:
-                uncertain.add(doc.doc_id)
-                link_gaps[doc.doc_id] = [item.doc_id for item in matches]
+        link_gaps = {row["document"]: row["related_documents"] for row in inspect_purchase_tax_links(reference)
+                     if row["state"] == "needs_review"}
+        uncertain.update(link_gaps)
     status = "conflict" if findings else "unresolved" if uncertain else "verified"
     return findings, {"status": status, "pages_read": pages_read, "unread_documents": missing,
                       "unresolved_documents": sorted(uncertain),
@@ -650,6 +648,7 @@ def apply_terminal_tools(record: Any, result: AgentResult, accepted: dict[str, s
                 for d in result.audit.get("transfer_supplement", {}).get("decisions", ()) if d["entry"] in restored}
     trusted = {doc for doc, backend in accepted.items() if backend == "pdf_text"}
     coverage = inspect_packet(packet, checks, trusted, resolved_transfers=set(verified))
+    coverage.extend(inspect_purchase_tax_links(packet))
     rows, business_events = verify_postings(packet, entries, plan, result.audit, verified)
     source_verified = {c.document_id for c in checks if c.state is EvidenceState.PASS}
     source_verified -= {c.document_id for c in checks if c.state is not EvidenceState.PASS}
