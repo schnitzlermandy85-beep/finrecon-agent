@@ -6,14 +6,16 @@
 
 ### 当前框架与 OCR 扰动
 
-Qwen3-14B BF16 使用同一版 Agent、同一张 RTX A6000、相同的 213 个题包和可回查 PDF。2% 扰动施加在推理侧 OCR 文本，评分使用同一套答案。两组均包括 144 个正常包和 69 个冲突包。
+Qwen3-14B BF16 与 GPT-6.2-sol 使用同一版 Agent、相同的 213 个题包和可回查 PDF。2% 扰动施加在推理侧 OCR 文本，评分使用同一套答案。两组均包括 144 个正常包和 69 个冲突包。
 
-| 输入条件 | 均分 | 严格分录覆盖率 | 冲突误放 | 转复核 | 耗时 | 总 tokens | 数据 |
+| 模型与输入条件 | 均分 | 严格分录覆盖率 | 冲突误放 | 转复核 | 耗时（秒） | 总 tokens | 数据 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 原始 OCR | 84.17 | 84.00% | 1 | 54 | 521.332 秒 | 844,819 | [逐包 CSV](test213/source-review-original-pdf/per-packet-scores.csv) · [汇总 JSON](test213/source-review-original-pdf/summary.json) |
-| 2% OCR 扰动 | 64.80 | 55.16% | 1 | 106 | 582.981 秒 | 1,130,806 | [逐包 CSV](test213/source-review-ocr2pct-pdf/per-packet-scores.csv) · [汇总 JSON](test213/source-review-ocr2pct-pdf/summary.json) |
+| 14B · 原始 OCR | 84.17 | 84.00% | 1 | 54 | 521.332 | 844,819 | [逐包 CSV](test213/source-review-original-pdf/per-packet-scores.csv) · [汇总 JSON](test213/source-review-original-pdf/summary.json) |
+| GPT · 原始 OCR | 91.43 | 88.22% | 1 | 19 | 1553.275 + 15.067 | 26,689,428 | [逐包 CSV](test213/agent/gpt-6.2-sol-source-review/original/per-packet-scores.csv) · [汇总 JSON](test213/agent/gpt-6.2-sol-source-review/original/summary.json) |
+| 14B · 2% OCR 扰动 | 64.80 | 55.16% | 1 | 106 | 582.981 | 1,130,806 | [逐包 CSV](test213/source-review-ocr2pct-pdf/per-packet-scores.csv) · [汇总 JSON](test213/source-review-ocr2pct-pdf/summary.json) |
+| GPT · 2% OCR 扰动 | 77.78 | 67.90% | 0 | 80 | 2048.142 | 32,864,484 | [逐包 CSV](test213/agent/gpt-6.2-sol-source-review/ocr2pct/per-packet-scores.csv) · [汇总 JSON](test213/agent/gpt-6.2-sol-source-review/ocr2pct/summary.json) |
 
-两份 CSV 均有 213 条评分记录，可按 `record_id` 对齐。严格覆盖率以标准分录数为分母，要求科目、金额和完整凭证引用同时匹配。冲突误放按终审允许自动放行统计。总 tokens 取输入与输出之和，墙钟为评测阶段耗时。[完整指标与复现](test213/source-review-original-pdf/README.md)
+四份 CSV 均有 213 条评分记录，可按 `record_id` 对齐。严格覆盖率以标准分录数为分母，要求科目、金额和完整凭证引用同时匹配。冲突误放按终审允许自动放行统计。GPT 原始组分别记录首次运行与确定性回放的耗时。总 tokens 取输入与输出之和，GPT 的输入含 Codex CLI 上下文。[14B 指标与复现](test213/source-review-original-pdf/README.md) · [GPT 运行口径与 14B 配对对照](test213/agent/gpt-6.2-sol-source-review/README.md)
 
 ### 本地 Qwen2.5-7B 与原件核验
 

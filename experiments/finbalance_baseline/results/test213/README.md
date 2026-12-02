@@ -11,6 +11,15 @@ Qwen3-14B BF16 两次使用同一版框架和同一批可回查 PDF，分别输�
 | 原始 OCR | **84.17** | 78.60 | 95.80 | 84.00% | [CSV](source-review-original-pdf/per-packet-scores.csv) · [JSON](source-review-original-pdf/summary.json) |
 | 2% OCR 扰动 | **64.80** | 50.86 | 93.91 | 55.16% | [CSV](source-review-ocr2pct-pdf/per-packet-scores.csv) · [JSON](source-review-ocr2pct-pdf/summary.json) |
 
+## GPT-6.2-sol 原件核验
+
+| 输入条件 | 全量（213） | 正常（144） | 冲突（69） | 严格覆盖率 | 逐包及汇总 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 原始 OCR | **91.43** | 89.34 | 95.80 | 88.22% | [CSV](agent/gpt-6.2-sol-source-review/original/per-packet-scores.csv) · [JSON](agent/gpt-6.2-sol-source-review/original/summary.json) |
+| 2% OCR 扰动 | **77.78** | 70.75 | 92.46 | 67.90% | [CSV](agent/gpt-6.2-sol-source-review/ocr2pct/per-packet-scores.csv) · [JSON](agent/gpt-6.2-sol-source-review/ocr2pct/summary.json) |
+
+原始组复用 GPT 草稿完成确定性回放。扰动组使用完整账务依赖端到端运行。[配对对照、耗时与用量](agent/gpt-6.2-sol-source-review/README.md)
+
 ## 本地 Qwen2.5-7B 原件核验
 
 使用框架 `ca6c0a1`，输入原始 OCR 和可回查 PDF。
@@ -38,7 +47,7 @@ Qwen3-14B BF16 两次使用同一版框架和同一批可回查 PDF，分别输�
 
 [论文图表](../../../../docs/figures/README.md) · [A/B 公开开发样例](../../../../examples/finbalance_baseline/README.md)
 
-## 耗时与 Token 用量
+## 基线耗时与 Token 用量
 
 最终耗时按首次创建运行检查点到最终结果写入的墙钟时间计算，包含中断、等待、续跑以及因上下文设置调整而重启的试跑。Token 与模型调用数取纳入最终评分的 213 条记录。
 
@@ -52,7 +61,7 @@ Qwen3-14B BF16 两次使用同一版框架和同一批可回查 PDF，分别输�
 
 - 本机 Qwen2.5-7B 直答从 16,384 上下文的首次试跑开始计时。Qwen2.5-7B 原件核验从本次首次启动计时。
 - Qwen3-14B 直答续跑前已完成 12 包，归档缺少首次启动的时间戳。归档记录续跑段墙钟为 1,613.552 秒，完整耗时未知。[Qwen3-14B 直答归档](../finbalance-test-qwen3-14b-direct-bbaf67c.zip)
-- GPT 的输入 Token 统计包含 Codex CLI 提供的上下文。账单金额、缓存命中及推理 Token 未单独记录。墙钟时间受设备、并发和中断影响。
+- GPT 历史直答的输入 Token 统计包含 Codex CLI 提供的上下文。该运行的账单金额、缓存命中及推理 Token 未单独记录。墙钟时间受设备、并发和中断影响。
 
 ## 后续模块消融
 
